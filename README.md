@@ -67,7 +67,7 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 
 ### Interactive Client & Staff Prototype (Live Web App)
 
-[![Launch Live Interactive Prototype](https://img.shields.io/badge/Launch_Live_Interactive_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.compet_progress_prototype.html)
+[![Launch Live Interactive Prototype](https://img.shields.io/badge/Launch_Live_Interactive_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/pet_progress_prototype.html)
 
 [![Interactive Pet Service Progress Prototype Preview](diagrams/17_interactive_progress_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html)
 
@@ -123,7 +123,7 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 
 ### Interactive staff-operations_prototype Console (Live Web App)
 
-[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff-operations_prototype.html)
+[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/staff-operations_prototype.html)
 
 [![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png?v=2)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
 
