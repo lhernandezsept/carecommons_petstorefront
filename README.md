@@ -10,7 +10,7 @@
 ---
 
 ### 🧭 Interactive Multi-Silo Workflow & Governance Navigator
-> **[Launch Live Workflow & Role-Access Navigator →](https://lhernandezsept.github.io/petpetcare_commons_storefront/)** *(Cmd + Click or middle-click to open in a new tab)*  
+> **[Launch Live Workflow & Role-Access Navigator →](https://lhernandezsept.github.io/petcarecommons_petstorefront/)** *(Cmd + Click or middle-click to open in a new tab)*  
 > Filter operations by **First-Pass Yield**, **Route Sequence**, **Zero-Slack Capacity**, or **COPQ**; simulate **Frontline**, **QA/Compliance**, and **Executive** access scopes; and submit workflow improvement suggestions directly to the Business Owner review queue.
 
 * **First-Pass Yield & Bottlenecks:** [`data/ops_fpy_bottlenecks.csv`](data/ops_fpy_bottlenecks.csv) • [`sql/10_fpy_bottleneck_analytics.sql`](sql/10_fpy_bottleneck_analytics.sql)
@@ -20,21 +20,21 @@
 
 ## 🚀 Interactive Operational Prototypes (Quick-Jump Hub)
 
-Explore all four live, browser-based operational workflows hosted on **[GitHub Pages Prototype Hub](https://lhernandezsept.github.io/petpetcare_commons_storefront/)**:
+Explore all four live, browser-based operational workflows hosted on **[GitHub Pages Prototype Hub](https://lhernandezsept.github.io/petcarecommons_petstorefront/)**:
 
 | Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
 | :--- | :--- | :--- | :--- |
-| **1. Daily Operations Pulse: Service Checkout & Escalation Hub** | [**Launch Ops & Escalation Hub**](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
-| **2. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
-| **3. Daily Transport & Driver Dispatch** | [**Launch Transport Console**](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/driver_route_prototype.html) | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | `data/transport_samples/` |
+| **1. Daily Operations Pulse: Service Checkout & Escalation Hub** | [**Launch Ops & Escalation Hub**](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
+| **2. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
+| **3. Daily Transport & Driver Dispatch** | [**Launch Transport Console**](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/driver_route_prototype.html) | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | `data/transport_samples/` |
 | **4. Transport Sequence Validation** | **[View Statistical Chart](diagrams/19_transport_sequence_validation.png)** | [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py) | [`transport_route_performance_eval.csv`](data/transport_samples/transport_route_performance_eval.csv) |
-| **5. Assigned Floor Regiments & Roster** | [**Launch Storefront Console**](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/staff_operations_prototype.html) | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
+| **5. Assigned Floor Regiments & Roster** | [**Launch Storefront Console**](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff_operations_prototype.html) | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
 
 ---
 
 ## Multi-Silo Operational Visibility & Escalation Pipeline (2026)
 
-[![Launch Live Ops & Escalation Hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/ops_escalation_hub.html)
+[![Launch Live Ops & Escalation Hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/ops_escalation_hub.html)
 
 ![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png?v=2)
 
@@ -67,9 +67,9 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 
 ### Interactive Client & Staff Prototype (Live Web App)
 
-[![Launch Live Interactive Prototype](https://img.shields.io/badge/Launch_Live_Interactive_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/pet_progress_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.compet_progress_prototype.html)
+[![Launch Live Interactive Prototype](https://img.shields.io/badge/Launch_Live_Interactive_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/pet_progress_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.compet_progress_prototype.html)
 
-[![Interactive Pet Service Progress Prototype Preview](diagrams/17_interactive_progress_ui.png)](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/pet_progress_prototype.html)
+[![Interactive Pet Service Progress Prototype Preview](diagrams/17_interactive_progress_ui.png)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/pet_progress_prototype.html)
 
 *Click the badge or preview image above to launch the live interactive **Client View / Staff View** prototype.*
 
@@ -95,11 +95,11 @@ End-to-end route optimization and driver dispatch workflow anchored at our **Por
 
 ### Interactive Driver Route & Dispatch Console (Live Web App)
 
-[![Launch Live Transport Prototype](https://img.shields.io/badge/Launch_Live_Transport_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/driver_route_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/driver_route_prototype.html)
+[![Launch Live Transport Prototype](https://img.shields.io/badge/Launch_Live_Transport_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/driver_route_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/driver_route_prototype.html)
 
 ![Daily Transport & Driver Dispatch UI Preview](diagrams/18_transport_dispatch_ui.png)
 
-### [Drivers View](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/driver_route_prototype.html)
+### [Drivers View](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/driver_route_prototype.html)
 
 Interactive mobile-ready driver dispatch console with pre-departure manifest locks, crate capacity telemetry, and sequential stop execution (`ARRIVED` → `PET_BOARDED` → `COMPLETED`).
 
@@ -123,9 +123,9 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 
 ### Interactive Storefront Navigation & Oversight Console (Live Web App)
 
-[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/staff_operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff_operations_prototype.html)
+[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff_operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff_operations_prototype.html)
 
-[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png?v=2)](https://lhernandezsept.github.io/petpetcare_commons_storefront/prototype/staff_operations_prototype.html)
+[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png?v=2)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff_operations_prototype.html)
 
 *Click the badge or preview image above to launch the live interactive **Storefront View** console.*
 
