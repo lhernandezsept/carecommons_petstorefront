@@ -24,17 +24,17 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 | Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
 | :--- | :--- | :--- | :--- |
-| **1. manager-queue_ops_escalation_hub** | [**Launch manager-queue_ops_escalation_hub**](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
+| **1. manager-queue_ops_escalation_hub** | [**Launch manager-queue_ops_escalation_hub**](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
 | **2. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
 | **3. Daily Transport & Driver Dispatch** | [**Launch Transport Console**](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/driver_route_prototype.html) | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | `data/transport_samples/` |
 | **4. Transport Sequence Validation** | **[View Statistical Chart](diagrams/19_transport_sequence_validation.png)** | [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py) | [`transport_route_performance_eval.csv`](data/transport_samples/transport_route_performance_eval.csv) |
-| **5. Assigned Floor Regiments & Roster** | [**Launch Storefront Console**](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff_operations_prototype.html) | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
+| **5. Assigned Floor Regiments & Roster** | [**Launch Storefront Console**](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff-operations_prototype.html) | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
 
 ---
 
 ## Multi-Silo Operational Visibility & Escalation Pipeline (2026)
 
-[![Launch Live manager-queue_ops_escalation_hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/ops_escalation_hub.html)
+[![Launch Live manager-queue_ops_escalation_hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/manager-queue_ops_escalation_hub.html)
 
 ![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png?v=2)
 
@@ -119,13 +119,13 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 ### Key Deliverables
 
 - **Relational Schema & Compliance View:** [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) — PostgreSQL DDL enforcing sanitation/alert status constraints and `vw_manager_shift_compliance` progress rollups.
-- **Interactive Staff & Manager Console:** [`prototype/staff_operations_prototype.html`](prototype/staff_operations_prototype.html) — Standalone web app with **Storefront View** operational controls, live completion progress bars, **Live Operational Roster (Saturday, Dec 13, 2026)**, **Next-Day Published Logistics (Sunday, Dec 14, 2026)**, and SQL audit logging.
+- **Interactive Staff & Manager Console:** [`prototype/staff-operations_prototype.html`](prototype/staff-operations_prototype.html) — Standalone web app with **Storefront View** operational controls, live completion progress bars, **Live Operational Roster (Saturday, Dec 13, 2026)**, **Next-Day Published Logistics (Sunday, Dec 14, 2026)**, and SQL audit logging.
 
 ### Interactive staff-operations_prototype Console (Live Web App)
 
-[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff_operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff_operations_prototype.html)
+[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff-operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](https://https://github.comstaff-operations_prototype.html)
 
-[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png?v=2)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff_operations_prototype.html)
+[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png?v=2)](https://lhernandezsept.github.io/petcarecommons_petstorefront/prototype/staff-operations_prototype.html)
 
 *Click the badge or preview image above to launch the live interactive **Storefront View** console.*
 

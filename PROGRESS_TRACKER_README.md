@@ -27,7 +27,7 @@ This module upgrades static end-of-day pet care reports into an **interactive, m
 
 ## Multi-Silo Operational Governance Log (`data/daily_ops_log.csv`)
 
-Captures shift-level operational throughput, First-Pass Yield (FPY), rework labor, and Cost of Poor Quality (COPQ) across all five facility silos (`Daycare Floor`, `Grooming Bay`, `Boarding Wing`, `Transport Dispatch`, and `Front Desk / Storefront`). Feeds `scripts/generate_silo_summaries.py`, `prototype/ops_escalation_hub.html`, and `sql/daily_ops_governance.sql` (`vw_daily_ops_financial_impact`).
+Captures shift-level operational throughput, First-Pass Yield (FPY), rework labor, and Cost of Poor Quality (COPQ) across all five facility silos (`Daycare Floor`, `Grooming Bay`, `Boarding Wing`, `Transport Dispatch`, and `Front Desk / Storefront`). Feeds `scripts/generate_silo_summaries.py`, `prototype/manager-queue_ops_escalation_hub.html`, and `sql/daily_ops_governance.sql` (`vw_daily_ops_financial_impact`).
 
 ### Table Field Specifications
 
