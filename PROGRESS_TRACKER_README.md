@@ -82,7 +82,7 @@ Verifies actual employee clock-in/clock-out punches against scheduled floor rost
 
 ## Workflow Filter Analytics Datasets (`ops_fpy_bottlenecks.csv` & `ops_zero_slack_capacity.csv`)
 
-Powers the four operational filter modes across the **Multi-Silo Workflow & Governance Navigator** and **Ops & Escalation Hub**:
+Powers the four operational filter modes across the **executive- audit & operational navigator** and **manager-queue_ops_escalation_hub**:
 1. **First-Pass Yield (`data/ops_fpy_bottlenecks.csv` / `sql/10_fpy_bottleneck_analytics.sql`):** Tracks `units_inspected`, `first_pass_units`, `fpy_pct`, and `governance_tier`.
 2. **Bottlenecks (`data/ops_fpy_bottlenecks.csv` / `vw_fpy_and_bottleneck_filter`):** Isolates `is_bottleneck = TRUE`, `bottleneck_type`, `queue_delay_mins`, and `rework_mins`.
 3. **Route Sequence (`data/transport_samples/transport_route_performance_eval.csv`):** Validates `IN_ORDER` vs. out-of-order route duration variance.
