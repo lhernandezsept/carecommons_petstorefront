@@ -126,10 +126,61 @@
       </div>
       <a id="repoRootLink" class="btn" href="#" target="_blank" rel="noopener">View GitHub Repository</a>
     </header>
-<!-- 2. FULL-WIDTH TOP BANNER: ⚡ Active Service Alert Pulse -->
-<section class="pulse-banner" style="margin-bottom: 18px;">
-  <!-- Paste your entire ⚡ Active Service Alert Pulse block here -->
-</section>
+    <!-- ⚡ Active Service Alert Pulse (Positioned Above Filter & Role Controls) -->
+    <section id="indexActiveServicePulse" style="max-width:1200px; margin:16px auto 18px auto; padding:14px 16px; border-radius:12px; background:#fff; border:1px solid #e2e8f0; border-left:5px solid #f59e0b; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:15px; color:#0f172a;">⚡ Active Service Alert Pulse</strong>
+          <span style="font-size:12.5px; color:#475569; margin-left:8px;">Out-of-window check-ins, cancellations, route SLA &amp; med/grooming/quiet suites</span>
+        </div>
+        <a href="prototype/staff-operations_prototype.html?role=owner#alert-pulse-queue" style="font-size:13px; font-weight:700; color:#2563eb; text-decoration:none;">Open Out-of-Window Review Queue →</a>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr; gap:8px;">
+        <a href="prototype/staff-operations_prototype.html?role=owner&pet=PET-112" style="display:flex; justify-content:space-between; padding:8px 12px; border-radius:8px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; font-size:13px; font-weight:600; text-decoration:none;">
+          <span><strong>LATE CHECK-IN (+45m):</strong> Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM</span><span>Review →</span>
+        </a>
+        <a href="prototype/staff-operations_prototype.html?role=owner&pet=PET-084" style="display:flex; justify-content:space-between; padding:8px 12px; border-radius:8px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; font-size:13px; font-weight:600; text-decoration:none;">
+          <span><strong>EARLY PICKUP (-90m):</strong> Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM</span><span>Review →</span>
+        </a>
+        <a href="prototype/staff-operations_prototype.html?role=owner&pet=PET-140" style="display:flex; justify-content:space-between; padding:8px 12px; border-radius:8px; background:#fee2e2; color:#991b1b; border:1px solid #ef4444; font-size:13px; font-weight:600; text-decoration:none;">
+          <span><strong>SAME-DAY CANCELLATION:</strong> Rocky (PET-140) • Cancelled 07:10 AM (Weather / Travel)</span><span>Review →</span>
+        </a>
+        <a href="prototype/driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:8px 12px; border-radius:8px; background:#ecfdf5; color:#065f46; border:1px solid #10b981; font-size:13px; font-weight:600; text-decoration:none;">
+          <span><strong>🚐 Route SLA Status (VAN-02 • RTE-2026-02):</strong> ✅ On Schedule (Within 15m SLA) • Crates: 4/6</span><span>View Driver Map →</span>
+        </a>
+        <a href="prototype/staff-operations_prototype.html?zone=Med+%26+Grooming" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 12px; border-radius:8px; background:#e0f2fe; color:#075985; border:1px solid #38bdf8; font-size:13px; font-weight:600; text-decoration:none;">
+          <span><strong>🩺 Med, Grooming &amp; Quiet Suites (2/4 • 50%):</strong> Luna (Grooming Stn 1) • Cleo (Quiet Suite) • 2 Buffer Held</span>
+          <span>Filter Suites / Groom →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 1 & 2. Filter Workflow & Role-Based Authorization Controls -->
+    <section class="controls">
+      <div class="control-group">
+        <label>1. Filter Workflow by Operational Metric</label>
+        <div class="pill-row" id="metricPills">
+          <button type="button" class="pill active" data-metric="all">All Multi-Silo Flows</button>
+          <button type="button" class="pill" data-metric="fpy">First-Pass Yield &amp; Bottlenecks</button>
+          <button type="button" class="pill" data-metric="transport">Route Delay &amp; Sequence</button>
+          <button type="button" class="pill" data-metric="capacity">Zero-Slack Capacity &amp; Roster</button>
+          <button type="button" class="pill" data-metric="copq">COPQ &amp; Executive Escalation</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>2. Simulate Role-Based Authorization</label>
+        <div class="pill-row" id="rolePills">
+          <button type="button" class="pill role-active" data-role="Staff">Frontline Staff</button>
+          <button type="button" class="pill" data-role="Manager">Manager / Ops Lead</button>
+          <button type="button" class="pill" data-role="Quality">QA / Compliance</button>
+          <button type="button" class="pill" data-role="exec">Executive / Business Owner</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+
     <section class="controls">
       <div class="control-group">
         <label>1. Filter Workflow by Operational Metric</label>
