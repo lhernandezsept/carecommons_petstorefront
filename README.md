@@ -32,7 +32,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 ---
 
-## Multi-Silo Operational Visibility & Escalation Pipeline (2026)
+##  manager-queue_ops_escalation_hub Pipeline (2026)
 
 [![Launch Live manager-queue_ops_escalation_hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/manager-queue_ops_escalation_hub.html)
 
