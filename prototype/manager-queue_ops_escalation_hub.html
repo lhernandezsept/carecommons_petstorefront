@@ -3,402 +3,829 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Charter Overview | PRJ-104</title>
+  <title>manager-queue_ops_escalation_hub | Portfolio Prototype</title>
   <style>
     :root {
-      --bg-shell: #0b1120;
-      --bg-panel: #111827;
-      --bg-card-dark: #162033;
-      --border-dark: #1f2937;
-      --text-light: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-blue: #3b82f6;
-      --accent-blue-soft: rgba(59, 130, 246, 0.15);
-      --brief-bg: #ffffff;
-      --brief-surface: #f8fafc;
-      --brief-border: #e2e8f0;
-      --brief-text: #0f172a;
-      --brief-subtext: #475569;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-300: #cbd5e1;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
-    body { background-color: var(--bg-shell); color: var(--text-light); padding: 24px; line-height: 1.5; }
-    .container { max-width: 1220px; margin: 0 auto; }
-
-    /* Header & Buttons */
-    .top-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
-    .top-header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    .top-header p { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .btn { padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border-dark); background: var(--bg-panel); color: var(--text-light); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease; }
-    .btn:hover { border-color: var(--accent-blue); background: var(--bg-card-dark); }
-    .btn-primary { background: var(--accent-blue); border-color: var(--accent-blue); color: #ffffff; }
-    .btn-primary:hover { background: #2563eb; }
-
-    /* Filter & View Mode Control Strip */
-    .control-bar { background: var(--bg-panel); border: 1px solid var(--border-dark); border-radius: 12px; padding: 16px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-    @media (max-width: 768px) { .control-bar { grid-template-columns: 1fr; } }
-    .control-group-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 10px; }
-    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill { padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 500; background: var(--bg-card-dark); border: 1px solid var(--border-dark); color: var(--text-muted); cursor: pointer; }
-    .pill.active { background: var(--accent-blue-soft); border-color: var(--accent-blue); color: #93c5fd; font-weight: 600; }
-
-    /* KPI Authorization Strip */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-card { background: var(--bg-panel); border: 1px solid var(--border-dark); border-radius: 10px; padding: 14px 16px; }
-    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 6px; }
-    .kpi-value { font-size: 1.05rem; font-weight: 700; color: var(--text-light); }
-    .kpi-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
-
-    /* Executive Charter Light Sheet */
-    .charter-sheet { background: var(--brief-bg); color: var(--brief-text); border-radius: 14px; padding: 28px 32px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); }
-    .sheet-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--brief-border); padding-bottom: 18px; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
-    .sheet-title-group h2 { font-size: 1.35rem; font-weight: 700; }
-    .sheet-meta { font-size: 0.88rem; color: var(--brief-subtext); margin-top: 4px; }
-    .id-badge { display: inline-flex; align-items: center; gap: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; }
-
-    /* Status Badges */
-    .status-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
-    .status-approved { background: #dcfce7; color: #15803d; }
-    .status-review { background: #fef3c7; color: #b45309; }
-    .status-scheduled { background: #f1f5f9; color: #475569; }
-
-    /* Purpose & Scope Boxes */
-    .two-col { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; margin-bottom: 26px; }
-    @media (max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
-    .section-box { background: var(--brief-surface); border: 1px solid var(--brief-border); border-radius: 10px; padding: 16px 18px; }
-    .section-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brief-subtext); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .schema-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; background: #e2e8f0; color: #334155; padding: 2px 6px; border-radius: 4px; text-transform: none; letter-spacing: 0; }
-
-    .scope-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 600px) { .scope-split { grid-template-columns: 1fr; } }
-    .scope-list { list-style: none; font-size: 0.86rem; }
-    .scope-list li { margin-bottom: 6px; padding-left: 18px; position: relative; }
-    .scope-in li::before { content: "✓"; position: absolute; left: 0; color: #16a34a; font-weight: 700; }
-    .scope-out li::before { content: "✕"; position: absolute; left: 0; color: #dc2626; font-weight: 700; }
-
-    /* Tables & Sign-off Footer */
-    .table-block { margin-bottom: 24px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; border: 1px solid var(--brief-border); border-radius: 8px; overflow: hidden; }
-    th { background: #f1f5f9; text-align: left; padding: 10px 14px; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brief-subtext); border-bottom: 1px solid var(--brief-border); }
-    td { padding: 11px 14px; border-bottom: 1px solid var(--brief-border); vertical-align: top; }
-    tr:last-child td { border-bottom: none; }
-    .hub-link { color: #2563eb; font-weight: 600; text-decoration: none; font-size: 0.82rem; }
-    .hub-link:hover { text-decoration: underline; }
-
-    .signoff-footer { display: flex; justify-content: space-between; align-items: center; background: var(--brief-surface); border: 1px solid var(--brief-border); border-radius: 10px; padding: 14px 18px; margin-top: 8px; flex-wrap: wrap; gap: 12px; }
-    .signoff-note { font-size: 0.84rem; color: var(--brief-subtext); }
-    .approve-btn { background: #16a34a; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-    .approve-btn:disabled { background: #94a3b8; cursor: default; }
-
-    body.client-mode .schema-tag { display: none; }
-
-    @media print {
-      body { background: #ffffff; padding: 0; }
-      .top-header, .control-bar, .kpi-grid, .approve-btn { display: none !important; }
-      .charter-sheet { box-shadow: none; padding: 0; }
-      .schema-tag { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--slate-900);
+      color: #fff;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; color: #94a3b8; font-size: 13px; }
+    .back-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--slate-600); text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--slate-600); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 180px;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--slate-800);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--slate-900);
+      color: #fff;
+      box-shadow: 0 2px 4px rgba(15,23,42,0.15);
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: var(--slate-600); }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .GREEN { background: var(--green-bg); color: var(--green); }
+    .YELLOW { background: var(--amber-bg); color: var(--amber); }
+    .RED { background: var(--red-bg); color: var(--red); }
+    .sor-box {
+      border: 1px solid var(--slate-300);
+      border-left: 5px solid var(--red);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fffafb;
+      margin-top: 14px;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .opt-card {
+      background: #fff;
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .btn-approve {
+      background: var(--slate-900);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    select.status-sim {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-300);
+      font-weight: 700;
+      font-size: 12px;
     }
   </style>
 </head>
-<body class="client-mode">
-  <div class="container">
-    <!-- Top Header -->
-    <div class="top-header">
-      <div>
-        <h1>project charter & governance overview</h1>
-        <p>Relational single-record executive brief bound to primary <code style="color:#93c5fd;">project_id</code>.</p>
-      </div>
-      <div class="header-actions">
-        <a href="manager-queue_ops_escalation_hub.html" class="btn">Open Live Ops Hub →</a>
-        <button class="btn btn-primary" onclick="window.print()">Export Locked PDF</button>
-      </div>
-    </div>
+<body>
+<div id="nav-breadcrumb" style="background:#0f172a;color:#f8fafc;padding:8px 18px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">&larr; Back to executive- audit &amp; operational navigator</a><span id="nav-context-badge" style="color:#94a3b8;font-size:12px;"></span><script>
+(function(){
+  const q = new URLSearchParams(location.search);
+  const r = (q.get("role") || "").toLowerCase();
+  const m = (q.get("metric") || "").toLowerCase();
+  const badge = document.getElementById("nav-context-badge");
+  if (badge && (r || m)) {
+    badge.textContent = "Context: " + [r ? "Role=" + r.toUpperCase() : "", m ? "Metric=" + m.toUpperCase() : ""].filter(Boolean).join(" | ");
+  }
+  if (!r) return;
 
-    <!-- Control Strip -->
-    <div class="control-bar">
-      <div>
-        <div class="control-group-label">1. Active Relational Record (project_id)</div>
-        <div class="pill-row">
-          <button class="pill active">PRJ-104 • QA & Ops Governance Rollout</button>
-        </div>
-      </div>
-      <div>
-        <div class="control-group-label">2. Presentation View Mode</div>
-        <div class="pill-row">
-          <button id="btn-client-mode" class="pill active" onclick="setViewMode('client')">Client Presentation</button>
-          <button id="btn-audit-mode" class="pill" onclick="setViewMode('audit')">Schema & Audit Trace</button>
-        </div>
-      </div>
-    </div>
+  const ROLE_KEYWORDS = {
+    frontline: ["staff", "frontline", "driver", "client", "support", "floor"],
+    qa:        ["qa", "compliance", "audit", "manager", "supervisor", "storefront"],
+    exec:      ["exec", "executive", "owner", "leadership", "senior", "manager"]
+  };
+  const targets = ROLE_KEYWORDS[r] || [];
 
-    <!-- KPI Summary Strip -->
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Charter Status</div>
-        <div class="kpi-value" id="kpi-status">—</div>
-        <div class="kpi-sub" id="kpi-client">—</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Sponsor & Lead</div>
-        <div class="kpi-value" id="kpi-sponsor">—</div>
-        <div class="kpi-sub" id="kpi-pm">—</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Target Delivery Window</div>
-        <div class="kpi-value" id="kpi-timeline">—</div>
-        <div class="kpi-sub">Baseline schedule locked</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Sign-Off & Milestones</div>
-        <div class="kpi-value" id="kpi-signoff-count">—</div>
-        <div class="kpi-sub" id="kpi-milestone-count">—</div>
-      </div>
-    </div>
+  window.addEventListener("DOMContentLoaded", () => {
+    const candidates = Array.from(document.querySelectorAll("button, [role=tab], .tab, .toggle-btn, .view-btn"));
+    for (const kw of targets) {
+      const match = candidates.find(el => {
+        if (el.closest("#nav-breadcrumb")) return false;
+        const txt = (el.textContent || "").toLowerCase();
+        const attr = ((el.dataset.view || "") + " " + (el.dataset.role || "") + " " + (el.id || "")).toLowerCase();
+        return txt.includes(kw) || attr.includes(kw);
+      });
+      if (match) {
+        match.click();
+        break;
+      }
+    }
+  });
+})();
 
-    <!-- Executive Charter Sheet -->
-    <main class="charter-sheet">
-      <div class="sheet-header">
-        <div class="sheet-title-group">
-          <h2 id="charter-title">—</h2>
-          <div class="sheet-meta" id="charter-subtitle">—</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span class="id-badge" id="charter-id-badge">PRJ-104</span>
-          <span class="status-pill status-approved" id="charter-status-pill">Approved</span>
-        </div>
-      </div>
+const DEFAULT_FLEX_EVENTS = [
+  { id: "CAP-297", shift: "AM", mins: 20, donor: "Yard C", receiving: "Transport Dispatch", staff: "STF-03", units: 4, unitLabel: "crates cleared", otSaved: 22.00 },
+  { id: "CAP-298", shift: "AM", mins: 15, donor: "Yard A", receiving: "Front Desk", staff: "STF-04", units: 3, unitLabel: "check-ins cleared", otSaved: 16.50 },
+  { id: "CAP-299", shift: "PM", mins: 20, donor: "Yard B", receiving: "Grooming Bay", staff: "STF-02", units: 5, unitLabel: "grooms cleared", otSaved: 22.00 },
+  { id: "CAP-300", shift: "PM", mins: 15, donor: "Yard A", receiving: "Quiet Suites", staff: "STF-01", units: 2, unitLabel: "suite resets", otSaved: 18.50 }
+];
 
-      <!-- Zones 1 & 2: Purpose & Scope -->
-      <div class="two-col">
-        <div class="section-box">
-          <div class="section-title">
-            <span>1. Business Case & Purpose</span>
-            <span class="schema-tag">projects.business_case</span>
-          </div>
-          <p id="charter-business-case" style="font-size:0.9rem;"></p>
-        </div>
+function getDonorFlexEvents() {
+  return JSON.parse(localStorage.getItem("chispa_donor_flex_events") || "null") || DEFAULT_FLEX_EVENTS;
+}
 
-        <div class="section-box">
-          <div class="section-title">
-            <span>2. Scope Boundaries</span>
-            <span class="schema-tag">scope_items [FK: project_id]</span>
-          </div>
-          <div class="scope-split">
-            <div>
-              <div style="font-size:0.75rem; font-weight:700; color:#15803d; margin-bottom:6px;">IN-SCOPE</div>
-              <ul class="scope-list scope-in" id="in-scope-list"></ul>
-            </div>
-            <div>
-              <div style="font-size:0.75rem; font-weight:700; color:#dc2626; margin-bottom:6px;">OUT-OF-SCOPE</div>
-              <ul class="scope-list scope-out" id="out-scope-list"></ul>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Zone 3: Objectives -->
-      <div class="table-block">
-        <div class="section-title">
-          <span>3. Measurable Objectives & Success Criteria</span>
-          <span class="schema-tag">objectives WHERE project_id = 'PRJ-104'</span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Objective</th>
-              <th>Baseline</th>
-              <th>Target</th>
-              <th>Verification Method</th>
-            </tr>
-          </thead>
-          <tbody id="objectives-tbody"></tbody>
-        </table>
-      </div>
+function prefillDonorYard(yardName) {
+  const form = document.getElementById("microBurstQuickForm");
+  if (form) form.style.display = "grid";
+  const donorSelect = document.getElementById("mbDonor");
+  if (donorSelect) donorSelect.value = yardName;
+}
 
-      <!-- Zone 4: Milestones -->
-      <div class="table-block">
-        <div class="section-title">
-          <span>4. Key Milestones & Deliverables</span>
-          <span class="schema-tag">milestones WHERE project_id = 'PRJ-104'</span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Milestone</th>
-              <th>Deliverable Artifact</th>
-              <th>Target Date</th>
-              <th>Owner</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="milestones-tbody"></tbody>
-        </table>
-      </div>
+function toggleMicroBurstForm() {
+  const form = document.getElementById("microBurstQuickForm");
+  if (form) form.style.display = form.style.display === "none" ? "grid" : "none";
+}
 
-      <!-- Zone 5: Governance & Sign-Off -->
-      <div class="table-block" style="margin-bottom:12px;">
-        <div class="section-title">
-          <span>5. Governance & Stakeholder Sign-Off</span>
-          <span class="schema-tag">stakeholders WHERE project_id = 'PRJ-104'</span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Stakeholder</th>
-              <th>Role</th>
-              <th>Authority</th>
-              <th>Sign-Off Status</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="stakeholders-tbody"></tbody>
-        </table>
-      </div>
+function logNewMicroBurst(e) {
+  e.preventDefault();
+  const events = getDonorFlexEvents();
+  const nextNum = 297 + events.length;
+  const shift = document.getElementById("mbShift").value;
+  const mins = parseInt(document.getElementById("mbMins").value, 10) || 20;
+  const donor = document.getElementById("mbDonor").value;
+  const receiving = document.getElementById("mbReceiving").value;
+  const staff = document.getElementById("mbStaff").value;
+  const units = parseInt(document.getElementById("mbUnits").value, 10) || 3;
+  const otSaved = mins === 20 ? 22.00 : 16.50;
 
-      <!-- Sign-Off Action Bar -->
-      <div class="signoff-footer">
-        <div class="signoff-note">
-          Baseline governance record locked to <strong>PRJ-104</strong>. Export PDF for permanent archival.
-        </div>
-        <button id="approve-btn" class="approve-btn" onclick="approvePendingStakeholder()">
-          Record Final Client Sign-Off
+  events.push({
+    id: "CAP-" + nextNum,
+    shift,
+    mins,
+    donor,
+    receiving,
+    staff,
+    units,
+    unitLabel: "units cleared",
+    otSaved
+  });
+
+  localStorage.setItem("chispa_donor_flex_events", JSON.stringify(events));
+  renderInteractiveDonorFlex();
+  if (typeof renderKPIs === "function") renderKPIs();
+}
+
+function resetDonorFlexEvents() {
+  localStorage.removeItem("chispa_donor_flex_events");
+  renderInteractiveDonorFlex();
+  if (typeof renderKPIs === "function") renderKPIs();
+}
+
+
+function syncDonorFlexToTopKpis() {
+  if (typeof currentTab !== "undefined" && currentTab !== "manager") return;
+  const events = getDonorFlexEvents();
+  const totalUnits = events.reduce((sum, ev) => sum + Number(ev.units || 0), 0);
+  const totalMins = events.reduce((sum, ev) => sum + Number(ev.mins || 0), 0);
+  const totalOt = events.reduce((sum, ev) => sum + Number(ev.otSaved || 0), 0).toFixed(2);
+
+  const kpiContainer = document.getElementById("kpiRow") || document.querySelector(".kpi-grid, .kpis");
+  if (!kpiContainer) return;
+
+  let tile = document.getElementById("kpiDonorFlexTile");
+  if (!tile) {
+    tile = document.createElement("div");
+    tile.id = "kpiDonorFlexTile";
+    tile.className = kpiContainer.firstElementChild ? kpiContainer.firstElementChild.className : "kpi-card";
+    tile.style.cssText = "border-left:4px solid #0284c7; background:#f0f9ff;";
+    kpiContainer.appendChild(tile);
+  }
+
+  tile.innerHTML = `
+    <div style="font-size:11.5px; font-weight:700; color:#0369a1; text-transform:uppercase;">⚡ Donor Flex OT Saved</div>
+    <div style="font-size:20px; font-weight:800; color:#0f172a; margin:2px 0;">$${totalOt}</div>
+    <div style="font-size:11.5px; color:#475569;">${totalUnits} units cleared • ${totalMins}m flex</div>
+  `;
+}
+
+function renderInteractiveDonorFlex() {
+  const card = document.getElementById("manager-donor-flex-card");
+  if (!card) return;
+
+  const events = getDonorFlexEvents();
+  const totalUnits = events.reduce((sum, ev) => sum + Number(ev.units || 0), 0);
+  const totalMins = events.reduce((sum, ev) => sum + Number(ev.mins || 0), 0);
+  const totalOt = events.reduce((sum, ev) => sum + Number(ev.otSaved || 0), 0).toFixed(2);
+  const isCustom = events.length > DEFAULT_FLEX_EVENTS.length;
+  syncDonorFlexToTopKpis();
+
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+      <strong style="font-size:15px; color:#0f172a;">⚡ Zero-Slack Donor Flex Rule &amp; Throughput (Sat, Dec 13, 2026)</strong>
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#e0f2fe; color:#075985;">
+          Donor Flex Rule: ${events.length} Micro-Bursts Active • $${totalOt} OT Avoided
+        </span>
+        <button type="button" onclick="toggleMicroBurstForm()"
+          style="padding:5px 11px; border-radius:8px; border:none; background:#0284c7; color:#ffffff; font-size:12px; font-weight:700; cursor:pointer;">
+          + Log Live Micro-Burst
         </button>
       </div>
-    </main>
+    </div>
+
+    <div style="padding:8px 10px; border-radius:8px; background:#f0f9ff; border:1px solid #bae6fd; font-size:12px; color:#0c4a6e; margin-bottom:10px;">
+      <strong>Governance Rule (IL § 25.120):</strong> Trigger 15–20m micro-bursts from low-density donor yards only when receiving zone utilization exceeds <strong>90%</strong> and donor yard supervision ratios remain intact.
+    </div>
+
+    ${(() => {
+      const yCounts = JSON.parse(localStorage.getItem("chispa_live_yard_counts") || "null") || {
+        "Yard A": { current: 7, max: 8, seniorHold: true },
+        "Yard B": { current: 10, max: 12, seniorHold: false },
+        "Yard C": { current: 8, max: 10, seniorHold: false },
+        "Puppy Pen": { current: 5, max: 6, seniorHold: false }
+      };
+      const order = ["Yard C", "Yard B", "Puppy Pen", "Yard A"];
+      const pills = order.map(name => {
+        const y = yCounts[name];
+        const pct = Math.round((y.current / y.max) * 100);
+        const slack = Math.max(0, y.max - y.current);
+        const isHeld = y.seniorHold && pct >= 85 || slack <= 0;
+        if (isHeld) {
+          return `<span style="padding:3px 9px; border-radius:999px; border:1px solid #fca5a5; background:#fee2e2; color:#991b1b; font-weight:700;">🔒 ${name} (${y.current}/${y.max} • ${pct}% — Hold: ${slack === 0 ? 'At Cap' : 'High Senior/Med Density'})</span>`;
+        }
+        return `<button type="button" onclick="prefillDonorYard('${name}')" title="Click to pre-fill ${name} as donor" style="padding:3px 9px; border-radius:999px; border:1px solid #86efac; background:#dcfce7; color:#166534; font-weight:700; cursor:pointer;">✅ ${name} (${y.current}/${y.max} • ${pct}% — ${slack} Slot${slack === 1 ? '' : 's'} Slack)</button>`;
+      }).join("");
+
+      return `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; margin-bottom:10px; font-size:11.5px;">
+        <span style="font-weight:700; color:#0f172a;">🟢 Eligible Donor Yards (IL § 25.120 Live Slack Check):</span>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">${pills}</div>
+      </div>`;
+    })()}
+
+    <form id="microBurstQuickForm" onsubmit="logNewMicroBurst(event)"
+      style="display:none; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px; padding:10px; margin-bottom:10px; border-radius:8px; background:#f8fafc; border:1.5px dashed #38bdf8; align-items:end;">
+      <div>
+        <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:3px;">Shift &amp; Duration</label>
+        <div style="display:flex; gap:4px;">
+          <select id="mbShift" style="padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; width:50%;">
+            <option value="AM">AM</option>
+            <option value="PM" selected>PM</option>
+          </select>
+          <select id="mbMins" style="padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; width:50%;">
+            <option value="15">15m</option>
+            <option value="20" selected>20m</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:3px;">Donor Zone (Slack)</label>
+        <select id="mbDonor" style="width:100%; padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+          <option value="Yard A">Yard A (Small/Senior)</option>
+          <option value="Yard B">Yard B (Medium)</option>
+          <option value="Yard C" selected>Yard C (Large Breed)</option>
+          <option value="Puppy Pen">Puppy Pen</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:3px;">Receiving Bottleneck (&gt;90%)</label>
+        <select id="mbReceiving" style="width:100%; padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+          <option value="Front Desk">Front Desk / Checkout</option>
+          <option value="Grooming Bay" selected>Grooming Bay</option>
+          <option value="Transport Dispatch">Transport Dispatch</option>
+          <option value="Quiet Suites">Quiet Suites</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:3px;">Flex Staff &amp; Units</label>
+        <div style="display:flex; gap:4px;">
+          <select id="mbStaff" style="padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; width:62%;">
+            <option value="STF-01">STF-01 (Maya)</option>
+            <option value="STF-02">STF-02 (Devon)</option>
+            <option value="STF-03" selected>STF-03 (Carlos)</option>
+            <option value="STF-04">STF-04 (Elena)</option>
+          </select>
+          <input id="mbUnits" type="number" min="1" max="15" value="4" style="padding:5px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; width:38%;" />
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="submit" style="flex:1; padding:6px 10px; border-radius:6px; border:none; background:#059669; color:#fff; font-size:12px; font-weight:700; cursor:pointer;">✓ Save Burst</button>
+        <button type="button" onclick="toggleMicroBurstForm()" style="padding:6px 8px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; font-size:12px; cursor:pointer;">✕</button>
+      </div>
+    </form>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; font-size:12px; margin-bottom:8px;">
+      ${events.map(ev => `
+        <div style="padding:8px 10px; border-radius:8px; background:${Number(ev.id.replace('CAP-','')) > 300 ? '#ecfdf5' : '#f8fafc'}; border:1px solid ${Number(ev.id.replace('CAP-','')) > 300 ? '#6ee7b7' : '#e2e8f0'};">
+          <strong>${ev.id} (${ev.shift} • ${ev.mins}m):</strong> ${ev.donor} → ${ev.receiving} (${ev.staff}) • <strong>${ev.units} ${ev.unitLabel}</strong>
+        </div>
+      `).join("")}
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:#475569;">
+      <span>Total: <strong>${totalUnits} Backlog Units Cleared</strong> across <strong>${totalMins} Flex Mins</strong> (IL § 25.120 Ratios Maintained)</span>
+      <div style="display:flex; align-items:center; gap:12px;">
+        ${isCustom ? `<button type="button" onclick="resetDonorFlexEvents()" style="background:none; border:none; color:#dc2626; font-size:12px; font-weight:600; cursor:pointer; text-decoration:underline;">Reset Demo Bursts</button>` : ""}
+        <a href="../data/ops_zero_slack_capacity.csv" target="_blank" style="font-weight:600; color:#2563eb; text-decoration:none;">Inspect CSV Dataset →</a>
+      </div>
+    </div>
+  `;
+}
+
+window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex === "function") renderInteractiveDonorFlex(); });
+</script></div>
+
+  <header>
+    <div>
+      <h1>📊 manager-queue_ops_escalation_hub</h1>
+      <p><strong>Daily Operations Pulse:</strong> Single Source of Truth (data/daily_ops_log.csv) → Siloed Department Visibility &amp; Executive Trade-Offs</p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="../diagrams/hub_and_spoke_ops_governance.svg" target="_blank" class="back-link" style="background:#1e293b; border-color:#475569;">📊 View Architecture Diagram</a>
+      <a href="../index.html" class="back-link">← Back to Portfolio</a>
+    </div>
+  </header>
+
+  <div class="container">
+    
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('floor', this)">1. Service Checkout &amp; Support Pulse</button>
+      <button class="tab-btn" onclick="switchTab('manager', this)">2. Manager KPI &amp; Pulse</button>
+      <button class="tab-btn" onclick="switchTab('exec', this)">3. Senior Leadership SOR Rollup</button>
+    </div>
+
+    <div class="panel" id="viewPanel"></div>
   </div>
   <script>
-    const ACTIVE_PROJECT_ID = "PRJ-104";
+    const opsData = [
+      { id: "OPS-101", shift: "AM", zone: "Daycare Floor", booking: "BK-901", pet: "PET-501 (Barnaby)", invoice: "INV-2026-501", status: "GREEN", blocker: "Standard group rotation; cleared for enrichment add-on", owner: "Floor Lead (Maya)", eta: "On Track", clientImpact: "No", script: "✅ Ready for checkout: [Pet] had a great playgroup session—all care logs & belongings are packed at the front desk.", units: 48, firstPass: 48, reworkMins: 0, copq: 0.00 },
+      { id: "OPS-102", shift: "AM", zone: "Grooming Bay", booking: "BK-902", pet: "PET-502 (Luna)", invoice: "INV-2026-502", status: "YELLOW", blocker: "Dryer station 2 thermostat drift; bath/trim running +25 mins", owner: "Groom Lead (Elena)", eta: "11:45 AM", clientImpact: "Yes", script: "🎄 Holiday Grooming Rush: Luna’s bath is done; we’re finishing on low heat for safety (ready at 11:45 AM) with a complimentary nail grind.", units: 14, firstPass: 12, reworkMins: 25, copq: 15.00 },
+      { id: "OPS-103", shift: "AM", zone: "Boarding Wing", booking: "BK-903", pet: "PET-503 (Mateo)", invoice: "INV-2026-503", status: "GREEN", blocker: "AM feeding & medication logs verified 100% on schedule", owner: "Boarding Lead (Sam)", eta: "On Track", clientImpact: "No", script: "✅ Ready for checkout: [Pet] had a great playgroup session—all care logs & belongings are packed at the front desk.", units: 32, firstPass: 32, reworkMins: 0, copq: 0.00 },
+      { id: "OPS-104", shift: "AM", zone: "Transport Dispatch", booking: "BK-904", pet: "PET-504 (Cleo)", invoice: "INV-2026-504", status: "RED", blocker: "Portage Park route detour + van ramp latch check; pickup delayed", owner: "Dispatch (Lis)", eta: "10:30 AM", clientImpact: "Yes", script: "❄️ Winter Transit Buffer: Van #02 completed its safety check and is pacing carefully via Portage Park (updated curbside ETA: 10:30 AM).", units: 18, firstPass: 15, reworkMins: 40, copq: 35.00 },
+      { id: "OPS-105", shift: "PM", zone: "Front Desk / Storefront", booking: "BK-902", pet: "PET-502 (Luna)", invoice: "INV-2026-502", status: "YELLOW", blocker: "Live progress cutoff alert triggered; complimentary nail grind issued", owner: "Storefront (Jordan)", eta: "12:00 PM", clientImpact: "Yes", script: "📸 Progress Cutoff Script: We’ve completed your service add-on and waived today’s rush window fee—ready for pickup at 12:00 PM.", units: 45, firstPass: 42, reworkMins: 15, copq: 25.00 },
+      { id: "OPS-106", shift: "PM", zone: "Health & Isolation", booking: "BK-905", pet: "PET-067 (Gigi)", invoice: "INV-2026-505", status: "YELLOW", blocker: "Not feeling well (mild lethargy/appetite dip); moved to Quiet Observation Suite & owner check-in sent", owner: "Care Lead (Maya)", eta: "11:30 AM", clientImpact: "Yes", script: "🩺 Health Observation Hold: Gigi had a mild appetite dip, so she’s resting comfortably in our Quiet Suite—our lead is reviewing vitals before 11:30 AM discharge.", units: 12, firstPass: 11, reworkMins: 15, copq: 0.00 }
+    ];
 
-    const CHARTER_DB = {
-      projects: [
-        {
-          project_id: "PRJ-104",
-          project_name: "Multi-Shift QA & Operations Governance Rollout",
-          client_name: "Client Sponsor Organization",
-          sponsor: "Chris M. (QA Director)",
-          pm: "Lisbeth H.",
-          timeline: "Jan 15 – Feb 28, 2027",
-          status: "Active Baseline",
-          business_case:
-            "Consolidate multi-shift operational logs, escalation queues, and QA sign-offs into a single relational source of truth to eliminate handoff gaps, enforce SLA compliance, and streamline executive reporting."
-        }
-      ],
-      scope_items: [
-        { project_id: "PRJ-104", type: "in", label: "Relational PostgreSQL / JSON schema for shift & escalation tracking" },
-        { project_id: "PRJ-104", type: "in", label: "Manager KPI & Pulse governance hub with variance rollups" },
-        { project_id: "PRJ-104", type: "in", label: "Role-based authorization views for Floor, QA, and Executive teams" },
-        { project_id: "PRJ-104", type: "out", label: "Legacy ERP payroll & billing system integration" },
-        { project_id: "PRJ-104", type: "out", label: "Retroactive digitization of closed paper logs" }
-      ],
-      objectives: [
-        { project_id: "PRJ-104", goal: "Reduce shift-handoff & variance review time", baseline: "45 min / shift", target: "≤ 10 min / shift", verification: "Hub check-in & review timestamp audit" },
-        { project_id: "PRJ-104", goal: "Eliminate fragmented tracking spreadsheets", baseline: "4 separate logs", target: "1 unified relational hub", verification: "Schema foreign-key validation check" },
-        { project_id: "PRJ-104", goal: "Maintain out-of-window SLA escalation visibility", baseline: "Manual end-of-day recap", target: "Real-time queue flagging", verification: "Escalation hub alert log" }
-      ],
-      milestones: [
-        { project_id: "PRJ-104", name: "M1: Relational Schema & Charter Lock", deliverable: "Data Model + Signed Charter", link: "", due: "2027-01-15", owner: "Lisbeth H.", status: "Complete" },
-        { project_id: "PRJ-104", name: "M2: Manager Escalation Hub Prototype", deliverable: "manager-queue_ops_escalation_hub.html", link: "manager-queue_ops_escalation_hub.html", due: "2027-02-05", owner: "Lisbeth H.", status: "In Review" },
-        { project_id: "PRJ-104", name: "M3: Floor Rollout & Governance SOP", deliverable: "Production Release + Handoff SOP", link: "", due: "2027-02-28", owner: "Chris M.", status: "Scheduled" }
-      ],
-      stakeholders: [
-        { project_id: "PRJ-104", name: "Chris M.", role: "QA & Operations Director", authority: "Technical Approver", status: "Approved", date: "2026-12-24" },
-        { project_id: "PRJ-104", name: "Client Executive Sponsor", role: "Business Owner", authority: "Final Approver", status: "Pending", date: "—" }
-      ]
+    
+    const petCheckoutData = [
+      { id: "CHK-501", pet: "Barnaby (PET-501)", bkg: "BK-901", loc: "Staging Crate 01", staff: "STF-02 (Devon K.)", gear: "✅ Leash, Harness & Bowl Packed", billing: "PAID ($74.00 • +$22 Nail Grind)", release: "Owner Pickup (04:15 PM)", sanitation: "Yard B Verified", status: "GREEN", script: "✅ Ready for checkout: Barnaby had a great playgroup session—all care logs & belongings are packed at the front desk." },
+      { id: "CHK-502", pet: "Luna (PET-502)", bkg: "BK-902", loc: "Grooming Station 2", staff: "STF-03 (Elena S.)", gear: "⏳ Drying Coat (+25m Low Heat)", billing: "CREDIT (-$15.00 COPQ • Free Grind)", release: "Owner Pickup (11:45 AM)", sanitation: "Dryer 2 Calibrated", status: "YELLOW", script: "🎄 Holiday Grooming Rush: Luna’s bath is done; we’re finishing on low heat for safety (ready at 11:45 AM) with a complimentary nail grind." },
+      { id: "CHK-503", pet: "Mateo (PET-503)", bkg: "BK-903", loc: "Yard A (Small & Senior)", staff: "STF-01 (Maya R.)", gear: "💊 Insulin Vial + Ramp Log Verified", billing: "PAID ($78.00)", release: "Authorized Agent: J. Morales (05:30 PM)", sanitation: "Yard A Compliant", status: "GREEN", script: "💊 Protocol Verified: 09:00 AM insulin & mobility ramp logged on schedule; authorized pickup ID pre-verified." },
+      { id: "CHK-504", pet: "Cleo (PET-504)", bkg: "BK-904", loc: "Van #02 (Crate 04)", staff: "DRV-02 (Marcus T.)", gear: "✅ Carrier & Anxiety Cover Secured", billing: "PAID ($40.00)", release: "Van #02 PM Drop-Off (10:30 AM)", sanitation: "Van 02 Latch Checked", status: "RED", script: "❄️ Winter Transit Buffer: Van #02 completed its safety check and is pacing carefully via Portage Park (updated curbside ETA: 10:30 AM)." },
+      { id: "CHK-505", pet: "Gigi (PET-067)", bkg: "BK-905", loc: "Quiet Observation Suite", staff: "STF-01 (Maya R.)", gear: "🩺 Vitals Log + Owner Meds Packed", billing: "HOLD — MGR REVIEW", release: "Owner Wellness Consult (11:30 AM)", sanitation: "Isolation Washdown Queued", status: "RED", script: "🩺 Health Observation Hold: Gigi had a mild appetite dip, so she’s resting comfortably in our Quiet Suite—our Care Lead is updating you now." }
+    ];
+
+    function togglePetRelease(idx) {
+      const p = petCheckoutData[idx];
+      if (p.status === "RELEASED") {
+        p.status = "GREEN";
+        p.sanitation = "Run Disinfected & Ready";
+      } else {
+        p.status = "RELEASED";
+        p.sanitation = "✅ Disinfected & Logged (IL § 25.120)";
+      }
+      renderAll();
+    }
+
+    let currentTab = "floor";
+    let sorApproved = false;
+
+    function updateStatus(idx, newStatus) {
+      opsData[idx].status = newStatus;
+      if (newStatus === "GREEN") {
+        opsData[idx].eta = "Cleared";
+        opsData[idx].clientImpact = "No";
+      } else {
+        opsData[idx].clientImpact = "Yes";
+      }
+      renderAll();
+    }
+
+    function renderKPIs() {
+      const totalUnits = opsData.reduce((s, r) => s + r.units, 0);
+      const firstPass = opsData.reduce((s, r) => s + r.firstPass, 0);
+      const fpy = ((firstPass / totalUnits) * 100).toFixed(1);
+      const reworkHrs = (opsData.reduce((s, r) => s + r.reworkMins, 0) / 60).toFixed(1);
+      const copq = opsData.reduce((s, r) => s + r.copq, 0).toFixed(2);
+      const activeHolds = opsData.filter(r => r.status !== "GREEN").length;
+
+      const kpiTarget = document.getElementById("kpiGrid");
+      if (!kpiTarget) return;
+      kpiTarget.innerHTML =
+        '<div class="kpi-card"><div class="kpi-label">Shift Throughput</div><div class="kpi-val">' + totalUnits + ' Tasks</div><div class="kpi-sub">Care stages, med logs & stops (5 zones)</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">First-Pass Yield (FPY)</div><div class="kpi-val" style="color:var(--green)">' + fpy + '%</div><div class="kpi-sub">' + firstPass + ' of ' + totalUnits + ' on-time & protocol-compliant</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Rework Labor & COPQ</div><div class="kpi-val" style="color:var(--amber)">$' + copq + '</div><div class="kpi-sub">' + reworkHrs + ' hrs rework labor logged</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Active Holds (Y/R)</div><div class="kpi-val" style="color:' + (activeHolds > 0 ? 'var(--red)' : 'var(--green)') + '">' + activeHolds + ' Active</div><div class="kpi-sub">Toggle row status below to simulate</div></div>' +
+        '<div class="kpi-card" style="grid-column: 1 / -1; background:#eff6ff; border-color:#bfdbfe;"><div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#1e3a8a;"><span>👔 Manager Biosecurity &amp; 8 Ill. Adm. Code § 25.120 Compliance</span><span>3 / 4 Audits Verified (75%)</span></div><div style="height:8px;background:#dbeafe;border-radius:999px;overflow:hidden;margin:6px 0;"><div style="width:75%;height:100%;background:#2563eb;"></div></div><div class="kpi-sub">Play-yard sanitation logs, alert broadcasts &amp; shift sign-offs synced from Storefront Console</div></div>';
+    }
+    function renderPanel() {
+      const panel = document.getElementById("viewPanel");
+      const visibleData = typeof getFilteredData === "function" ? getFilteredData() : opsData;
+      const holds = visibleData.filter(r => r.status !== "GREEN");
+
+      if (currentTab === "floor") {
+        let rows = visibleData.map(r => { const i = opsData.indexOf(r); return (
+          '<tr>' +
+            '<td><strong>' + r.shift + '</strong></td>' +
+            '<td><strong>' + r.zone + '</strong> <span style="font-size:11px;color:#475569;font-weight:600;">(' + ((r.firstPass/r.units)*100).toFixed(1) + '% FPY)</span><br><span style="font-size:12px;color:var(--slate-600)">' + r.pet + '</span></td>' +
+            '<td><span class="pill ' + r.status + '">' + r.status + '</span></td>' +
+            '<td><select class="sim-select" onchange="updateStatus(' + i + ', this.value)">' +
+              '<option value="GREEN"' + (r.status === "GREEN" ? " selected" : "") + '>GREEN</option>' +
+              '<option value="YELLOW"' + (r.status === "YELLOW" ? " selected" : "") + '>YELLOW</option>' +
+              '<option value="RED"' + (r.status === "RED" ? " selected" : "") + '>RED</option>' +
+            '</select></td>' +
+            '<td><div>' + r.blocker + '</div><div style="margin-top:5px;padding:5px 8px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;font-size:11.5px;color:#78350f;">' + (r.script || "") + '</div></td>' +
+            '<td><strong>' + r.owner + '</strong><br><span style="font-size:12px;color:var(--slate-600)">ETA: ' + r.eta + '</span></td>' +
+          '</tr>'); }
+        ).join("");
+
+        const clientHolds = holds.filter(r => r.clientImpact === "Yes");
+        let supportRows = holds.map(r =>
+          '<tr><td><span class="pill ' + r.status + '">' + r.status + '</span></td><td><strong>' + r.zone + '</strong> (' + r.booking + ' / ' + r.pet + ')</td><td><code>' + r.invoice + '</code></td><td>' + r.blocker + '</td><td><strong>' + r.owner + '</strong> • ETA: ' + r.eta + '</td></tr>'
+        ).join("");
+
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>Service Checkout &amp; Live Handoff Board (3-Min Shift-Change Huddle)</strong><div style="font-size:12.5px;color:var(--slate-600)">Live checkout readiness, status simulation, and customer-safe holiday front-desk scripts.</div></div></div>' +
+          '<div style="margin-bottom:10px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:12px; color:#1e293b;">' +
+            '<div style="font-weight:800; margin-bottom:4px; color:#0f172a;">🗣️ Front Desk Talking Points (Customer-Safe Scripts):</div>' +
+            '<ul style="margin:0 0 0 18px; padding:0; line-height:1.45;">' +
+              '<li><strong>Grooming (+25m):</strong> “Luna’s bath is done; we’re finishing her coat on low heat for safety (ready at 12:55 PM) with a complimentary nail grind.”</li>' +
+              '<li><strong>Van #02 Route Hold:</strong> “Van #02 completed its pre-trip safety check and is en route via Portage Park; updated curbside arrival is within 15 mins.”</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div style="margin-bottom:16px; padding:10px 12px; background:#fffbeb; border:1px solid #fde68a; border-radius:8px;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">' +
+              '<strong style="font-size:12.5px; color:#92400e;">🎄 Holiday Customer-Safe Script Generator (Checkout &amp; Support Holds):</strong>' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                '<select id="hubHolidaySelect" onchange="updateHubHolidayScript()" style="padding:4px 8px; border:1px solid #f59e0b; border-radius:6px; font-size:12px; font-weight:700; background:#ffffff; color:#0f172a;">' +
+                  '<option value="BOARDING_WAITLIST">Holiday Boarding Waitlist (50-Unit Cap Reached)</option>' +
+                  '<option value="BOARDING_PEAK">Peak Holiday Boarding Check-In &amp; Quiet Settling</option>' +
+                  '<option value="GROOM_RUSH">Holiday Grooming Rush (+25m Low-Heat Finish)</option>' +
+                  '<option value="WINTER_TRANSIT">Chicago Winter Weather / Van #02 Safety Buffer</option>' +
+                  '<option value="MED_HOLIDAY">Holiday Senior &amp; Medication Protocol Reassurance</option>' +
+                  '<option value="LATE_PICKUP">Holiday Eve Early Close &amp; Grace Window Reminder</option>' +
+                '</select>' +
+                '<button type="button" id="hubCopyBtn" onclick="copyHubHolidayScript()" style="background:#b45309; color:#ffffff; border:none; border-radius:6px; padding:4px 10px; font-weight:700; font-size:12px; cursor:pointer;">📋 Copy Script</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="hubHolidayPreview" style="padding:6px 8px; background:#ffffff; border:1px solid #fcd34d; border-radius:6px; font-size:12px; color:#1e293b; font-style:italic;">“Our 50-unit holiday boarding suites are currently at full safety capacity for those dates, so we’ve added [Pet Name] to our priority waitlist—we’ll notify you immediately if a suite opens and can also reserve daytime daycare or flexible drop-off windows in the meantime.”</div>' +
+          '</div>' +
+          '<div style="margin-bottom:16px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:12px; color:#1e293b;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">' +
+              '<strong style="font-size:12.5px; color:#0f172a;">📝 Storefront Shift Handoff Notes (<span id="hubNoteCount">2</span> Logged):</strong>' +
+              '<button type="button" onclick="resetHubShiftNotes()" style="background:#e2e8f0; color:#334155; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">↺ Reset Demo Notes</button>' +
+            '</div>' +
+            '<div id="hubNotesList" style="margin-bottom:8px; line-height:1.5; color:#334155;">' +
+              '<div>• <strong>09:15 AM (STF-02):</strong> Called Luna’s owner; approved 12:55 PM pickup &amp; nail grind credit.</div>' +
+              '<div>• <strong>09:40 AM (STF-04):</strong> Van #02 ramp latch verified; Logan Square stop alerted via SMS.</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px;">' +
+              '<input id="hubNoteInput" type="text" placeholder="Add 1-line shift handoff note (e.g., 10:15 AM — Owner confirmed ETA)..." style="flex:1; padding:5px 8px; border:1px solid #94a3b8; border-radius:6px; font-size:12px;" />' +
+              '<button type="button" onclick="addHubShiftNote()" style="background:#0f172a; color:#ffffff; border:none; border-radius:6px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer;">+ Log Handoff Note</button>' +
+            '</div>' +
+          '</div>' +
+          '<table style="margin-bottom:24px;"><thead><tr><th>Shift</th><th>Checkout / Zone</th><th>Status</th><th>Simulate</th><th>Operational Status &amp; Front-Desk / Holiday Script</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<div class="panel-header" style="padding-top:18px; border-top:2px solid #e2e8f0;"><div><strong>🐾 Pet-Level Service Checkout &amp; Discharge Readiness Board</strong><div style="font-size:12.5px;color:var(--slate-600)">Tracks live pet location, assigned staff owner, belongings/meds reconciliation, billing/credit gate, release authorization &amp; IL § 25.120 sanitation reset.</div></div><span class="pill GREEN">' + petCheckoutData.filter(p => p.status === "GREEN" || p.status === "RELEASED").length + ' / ' + petCheckoutData.length + ' Cleared / Released</span></div>' +
+          '<table style="margin-bottom:24px;"><thead><tr><th>Pet &amp; Booking</th><th>Live Location &amp; Staff</th><th>Belongings, Meds &amp; Sanitation</th><th>Billing / Credit Gate</th><th>Release Authorization</th><th>Checkout Gate &amp; Script</th><th>Action</th></tr></thead><tbody>' +
+          petCheckoutData.map((p, idx) => {
+            const isRel = p.status === "RELEASED";
+            return '<tr style="' + (isRel ? 'opacity:0.65;background:#f8fafc;' : '') + '"><td><strong>' + p.pet + '</strong><br><span style="font-size:11.5px;color:#64748b;">' + p.bkg + '</span></td><td><strong>' + p.loc + '</strong><br><span style="font-size:11.5px;color:#475569;">Owner: ' + p.staff + '</span></td><td style="font-size:12px;">' + p.gear + '<br><span style="font-size:11px;color:#64748b;">Biosecurity: ' + p.sanitation + '</span></td><td style="font-size:12px;font-weight:600;">' + p.billing + '</td><td style="font-size:12px;">' + p.release + '</td><td><span class="pill ' + (isRel ? "GREEN" : p.status) + '">' + p.status + '</span><div style="margin-top:4px;font-size:11.5px;color:#334155;">' + p.script + '</div></td><td><button onclick="togglePetRelease(' + idx + ')" style="padding:5px 9px;border-radius:6px;border:1px solid #cbd5e1;background:' + (isRel ? '#e2e8f0' : '#0f172a') + ';color:' + (isRel ? '#334155' : '#ffffff') + ';font-size:11.5px;font-weight:700;cursor:pointer;">' + (isRel ? '↺ Undo' : '✓ Release') + '</button></td></tr>';
+          }).join("") + '</tbody></table>' +
+          '<div class="panel-header" style="padding-top:18px; border-top:2px solid #e2e8f0;"><div><strong>Support Silos &amp; Storefront Client Pulse (Active YELLOW / RED Holds)</strong><div style="font-size:12.5px;color:var(--slate-600)">Isolates active QA, Grooming, Health &amp; Dispatch holds requiring owner turnaround updates or recovery credits.</div></div><span class="pill ' + (holds.length ? 'YELLOW' : 'GREEN') + '">' + holds.length + ' Active Holds (' + clientHolds.length + ' Client-Impacting)</span></div>' +
+          (holds.length === 0 ? '<p>All zones GREEN. No active support silo holds or client turnaround delays.</p>' : '<table><thead><tr><th>Severity</th><th>Zone &amp; Booking</th><th>Invoice Ref</th><th>Action Required &amp; Client Impact</th><th>Owner &amp; ETA</th></tr></thead><tbody>' + supportRows + '</tbody></table>');
+      } else if (currentTab === "manager") {
+        let zoneRows = visibleData.map(r =>
+          '<tr><td><strong>' + r.zone + '</strong> (' + r.shift + ')</td><td><span class="pill ' + r.status + '">' + r.status + '</span></td><td>' + r.firstPass + ' / ' + r.units + ' (<strong>' + ((r.firstPass/r.units)*100).toFixed(1) + '%</strong>)</td><td>' + r.reworkMins + ' mins</td><td><strong>$' + r.copq.toFixed(2) + '</strong></td><td>' + r.owner + '</td></tr>'
+        ).join("");
+
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>👔 Manager Operational KPI &amp; Quality Governance Pulse</strong><div style="font-size:12.5px;color:var(--slate-600)">Shift throughput, First-Pass Yield (FPY), rework labor drain, and COPQ exposure across all active zones.</div></div><span class="pill YELLOW">8 Ill. Adm. Code § 25.120 Audited</span></div>' +
+          '<div class="kpi-grid" id="kpiGrid" style="margin-bottom:14px;"></div>' +
+          '<p style="margin:0 0 18px 2px; font-size:12.5px; color:#475569;"><strong>Metric Definition (Animal Care Governance):</strong> <em>Tasks</em> = scheduled care milestones, feeding/medication logs, grooming stages, sanitation checks, and transport stops. <em>First-Pass Yield (FPY)</em> = completed on schedule under 8 Ill. Adm. Code § 25.120 with zero rework or client recovery credits.</p>' +
+          '<table><thead><tr><th>Zone &amp; Shift</th><th>Status</th><th>First-Pass Yield (FPY)</th><th>Rework Labor</th><th>COPQ Leakage</th><th>Accountable Lead</th></tr></thead><tbody>' + zoneRows + '</tbody></table>';
+        panel.innerHTML += '<div style="max-width:1100px; margin:20px auto 32px; padding:20px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; font-family:-apple-system,BlinkMacSystemFont,sans-serif;">     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">       <div>         <strong style="font-size:16px; color:#0f172a;">⏱️ Shift Attendance &amp; Timecard Verification (<code>vw_staff_attendance_compliance</code>)</strong>         <div style="font-size:12.5px; color:#475569;">Cross-checks scheduled roster assignments against POS clock-in/out punches &amp; Illinois ODRISA meal-break rules (&ge;20 mins).</div>       </div>       <span style="background:#dcfce7; color:#166534; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;">4/4 Shifts Verified • MGR-01 Sign-Off</span>     </div>     <div style="overflow-x:auto;">       <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">         <thead>           <tr style="background:#f1f5f9; color:#475569; border-bottom:1px solid #cbd5e1;">             <th style="padding:8px;">Staff ID &amp; Role</th>             <th style="padding:8px;">Assigned Zone</th>             <th style="padding:8px;">Clock In / Out</th>             <th style="padding:8px;">Meal Break</th>             <th style="padding:8px;">Variance</th>             <th style="padding:8px;">Governance Gate</th>           </tr>         </thead>         <tbody>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-01</strong> • Senior Care Specialist</td>             <td style="padding:8px;">Yard A (Small &amp; Senior &le;25 lbs)</td>             <td style="padding:8px;">07:26 AM – 04:02 PM (8.00h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+6m</td>             <td style="padding:8px;"><span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">COMPLIANT</span></td>           </tr>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-02</strong> • Playgroup Floor Lead</td>             <td style="padding:8px;">Yard B (Medium 26–60 lbs)</td>             <td style="padding:8px;">08:12 AM – 04:30 PM (7.80h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">-12m (Donor Covered)</td>             <td style="padding:8px;"><span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">FLAG_LATE_ARRIVAL</span></td>           </tr>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-03</strong> • Grooming &amp; Sanitation Tech</td>             <td style="padding:8px;">Grooming Bay &amp; Isolation</td>             <td style="padding:8px;">08:58 AM – 05:55 PM (8.42h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+27m (COPQ Rework)</td>             <td style="padding:8px;"><span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">FLAG_UNAPPROVED_OT</span></td>           </tr>           <tr>             <td style="padding:8px;"><strong>STF-04</strong> • Lead Transport &amp; Float</td>             <td style="padding:8px;">               <a href="driver_route_prototype.html" style="color:#2563eb; font-weight:700; text-decoration:none;">                 🚐 Portage Park Dispatch Hub (Route Delay &amp; Sequence →)               </a>             </td>             <td style="padding:8px;">06:55 AM – 03:30 PM (8.00h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+5m</td>             <td style="padding:8px;"><span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">COMPLIANT</span></td>           </tr>         </tbody>       </table>     </div>   </div>';
+        panel.innerHTML += '<div id="manager-donor-flex-card" style="max-width:1100px; margin:16px auto; padding:16px; border-radius:10px; background:#ffffff; border:1px solid #38bdf8; box-shadow:0 1px 2px rgba(0,0,0,0.05);"></div>';
+        renderInteractiveDonorFlex();
+        renderKPIs();
+      } else if (currentTab === "exec") {
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>Senior Leadership Executive Rollup & Escalation Protocol (SOR)</strong><div style="font-size:12.5px;color:var(--slate-600)">Separates minor self-correctable variance from high-COPQ leaks requiring executive sign-off.</div></div><span class="pill ' + (sorApproved ? 'GREEN' : 'RED') + '">' + (sorApproved ? 'Escalation Approved' : '1 Decision Pending') + '</span></div>' +
+          '<p style="margin-top:0;font-size:13.5px;"><strong>Governance Filter:</strong> Grooming dryer thermostat drift ($15 COPQ) and Transport ramp latch ($35 COPQ) are flagged for targeted CAPA maintenance; Daycare sensory split ($0 COPQ) remains within manageable floor variance.</p>' +
+          '<div class="sor-box">' +
+            '<strong>Executive Escalation (Situation → Options → Recommendation)</strong>' +
+            '<p style="font-size:13.5px;margin:6px 0;"><strong>Situation:</strong> Recurring Grooming dryer thermostat drift is causing +25 min delays and complimentary service credits ($40/day cumulative COPQ).</p>' +
+            '<div class="opt-grid">' +
+              '<div class="opt-card"><strong>Option A (Protect Timeline):</strong><br>Authorize $280 same-day HVAC/appliance tech dispatch during PM shift gap. Zero lost bookings tomorrow.</div>' +
+              '<div class="opt-card"><strong>Option B (Protect Budget):</strong><br>Wait for standard Tuesday vendor window ($0 rush fee) and cap Grooming bay at 80% capacity for 48 hours.</div>' +
+            '</div>' +
+            '<p style="font-size:13.5px;margin:8px 0 12px;"><strong>Recommendation:</strong> Approve <strong>Option A</strong>—$280 repair pays back in 7 days of avoided COPQ credits while protecting peak holiday grooming revenue.</p>' +
+            '<button class="btn-approve" onclick="sorApproved=true;renderAll();">' + (sorApproved ? 'Option A Approved — Dispatched to Maintenance' : 'Approve Option A') + '</button>' +
+          '</div>';
+      }
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPanel();
+      renderHubSavedNotes();
+    }
+
+
+    const HUB_HOLIDAY_SCRIPTS = {
+      BOARDING_WAITLIST: "Our 50-unit holiday boarding suites are currently at full safety capacity for those dates, so we’ve added [Pet Name] to our priority waitlist—we’ll notify you immediately if a suite opens and can also reserve daytime daycare or flexible drop-off windows in the meantime.",
+      BOARDING_PEAK: "Welcome in! We’re at full holiday capacity today, so we’re settling [Pet Name] into their pre-assigned biosecurity suite first for a calm transition—you’ll receive your first live check-in photo within 45 minutes.",
+      GROOM_RUSH: "[Pet Name]’s holiday bath is complete! To keep their coat safe and stress-free during our peak schedule, we’re finishing on low heat for a [ETA] pickup—and we’ve included a complimentary nail grind.",
+      WINTER_TRANSIT: "Our Portage Park dispatch van completed its winter safety inspection and is pacing carefully for Chicago road conditions—your updated curbside window is [ETA], and [Pet Name] is cozy and secure onboard.",
+      MED_HOLIDAY: "Even during our holiday rush, [Pet Name] is in our dedicated Small & Senior care cohort—their [Time] medication and mobility ramp protocol are logged and verified on schedule.",
+      LATE_PICKUP: "Quick holiday hours reminder: our storefront closes at [Time] today for holiday eve. If travel runs behind, just reply here so our on-duty lead can coordinate your grace-window handoff smoothly."
     };
 
-    function renderCharter(projectId) {
-      const project = CHARTER_DB.projects.find((p) => p.project_id === projectId);
-      if (!project) return;
-
-      const scope = CHARTER_DB.scope_items.filter((s) => s.project_id === projectId);
-      const objectives = CHARTER_DB.objectives.filter((o) => o.project_id === projectId);
-      const milestones = CHARTER_DB.milestones.filter((m) => m.project_id === projectId);
-      const stakeholders = CHARTER_DB.stakeholders.filter((st) => st.project_id === projectId);
-
-      // Header & KPI Strip
-      document.getElementById("charter-title").textContent = project.project_name;
-      document.getElementById("charter-subtitle").textContent = `${project.client_name} • Project Lead: ${project.pm}`;
-      document.getElementById("charter-id-badge").textContent = project.project_id;
-      document.getElementById("charter-business-case").textContent = project.business_case;
-
-      document.getElementById("kpi-status").textContent = project.status;
-      document.getElementById("kpi-client").textContent = project.client_name;
-      document.getElementById("kpi-sponsor").textContent = project.sponsor;
-      document.getElementById("kpi-pm").textContent = `PM: ${project.pm}`;
-      document.getElementById("kpi-timeline").textContent = project.timeline;
-
-      const approvedCount = stakeholders.filter((s) => s.status === "Approved").length;
-      const completedMilestones = milestones.filter((m) => m.status === "Complete").length;
-      document.getElementById("kpi-signoff-count").textContent = `${approvedCount} of ${stakeholders.length} Signed Off`;
-      document.getElementById("kpi-milestone-count").textContent = `${completedMilestones} of ${milestones.length} Milestones Complete`;
-
-      const allApproved = approvedCount === stakeholders.length;
-      const statusPill = document.getElementById("charter-status-pill");
-      statusPill.textContent = allApproved ? "Fully Approved" : "Awaiting Client Sign-Off";
-      statusPill.className = `status-pill ${allApproved ? "status-approved" : "status-review"}`;
-
-      const approveBtn = document.getElementById("approve-btn");
-      if (allApproved) {
-        approveBtn.textContent = "✓ Charter Approved";
-        approveBtn.disabled = true;
-      }
-
-      // Scope Lists
-      document.getElementById("in-scope-list").innerHTML = scope.filter((s) => s.type === "in").map((s) => `<li>${s.label}</li>`).join("");
-      document.getElementById("out-scope-list").innerHTML = scope.filter((s) => s.type === "out").map((s) => `<li>${s.label}</li>`).join("");
-
-      // Objectives Table
-      document.getElementById("objectives-tbody").innerHTML = objectives
-        .map((o) => `<tr><td><strong>${o.goal}</strong></td><td>${o.baseline}</td><td><strong>${o.target}</strong></td><td>${o.verification}</td></tr>`)
-        .join("");
-
-      // Milestones Table
-      document.getElementById("milestones-tbody").innerHTML = milestones
-        .map((m) => {
-          const badgeClass = m.status === "Complete" ? "status-approved" : m.status === "In Review" ? "status-review" : "status-scheduled";
-          const artifactHtml = m.link ? `<a href="${m.link}" class="hub-link">${m.deliverable} →</a>` : m.deliverable;
-          return `<tr><td><strong>${m.name}</strong></td><td>${artifactHtml}</td><td>${m.due}</td><td>${m.owner}</td><td><span class="status-pill ${badgeClass}">${m.status}</span></td></tr>`;
-        })
-        .join("");
-
-      // Stakeholders Table
-      document.getElementById("stakeholders-tbody").innerHTML = stakeholders
-        .map((st) => {
-          const badgeClass = st.status === "Approved" ? "status-approved" : "status-review";
-          return `<tr><td><strong>${st.name}</strong></td><td>${st.role}</td><td>${st.authority}</td><td><span class="status-pill ${badgeClass}">${st.status}</span></td><td>${st.date}</td></tr>`;
-        })
-        .join("");
-    }
-
-    function setViewMode(mode) {
-      const clientBtn = document.getElementById("btn-client-mode");
-      const auditBtn = document.getElementById("btn-audit-mode");
-      if (mode === "client") {
-        document.body.classList.add("client-mode");
-        clientBtn.classList.add("active");
-        auditBtn.classList.remove("active");
-      } else {
-        document.body.classList.remove("client-mode");
-        auditBtn.classList.add("active");
-        clientBtn.classList.remove("active");
+    function updateHubHolidayScript() {
+      const sel = document.getElementById("hubHolidaySelect");
+      const prev = document.getElementById("hubHolidayPreview");
+      if (sel && prev && HUB_HOLIDAY_SCRIPTS[sel.value]) {
+        prev.textContent = "“" + HUB_HOLIDAY_SCRIPTS[sel.value] + "”";
       }
     }
 
-    function approvePendingStakeholder() {
-      const today = new Date().toISOString().split("T")[0];
-      CHARTER_DB.stakeholders.forEach((st) => {
-        if (st.project_id === ACTIVE_PROJECT_ID && st.status === "Pending") {
-          st.status = "Approved";
-          st.date = today;
-        }
+    function copyHubHolidayScript() {
+      const sel = document.getElementById("hubHolidaySelect");
+      const btn = document.getElementById("hubCopyBtn");
+      if (!sel || !HUB_HOLIDAY_SCRIPTS[sel.value]) return;
+      navigator.clipboard.writeText(HUB_HOLIDAY_SCRIPTS[sel.value]);
+      if (btn) {
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => { btn.textContent = "📋 Copy Script"; }, 1800);
+      }
+    }
+
+
+    const HUB_NOTES_KEY = "chispa360_hub_handoff_notes_v1";
+
+    function renderHubSavedNotes() {
+      const list = document.getElementById("hubNotesList");
+      const cnt = document.getElementById("hubNoteCount");
+      if (!list) return;
+      const saved = JSON.parse(localStorage.getItem(HUB_NOTES_KEY) || "[]");
+      saved.forEach(item => {
+        const row = document.createElement("div");
+        row.setAttribute("data-saved", "1");
+        row.innerHTML = "• <strong>" + item.ts + " (Handoff):</strong> " + item.text.replace(/</g, "&lt;");
+        list.appendChild(row);
       });
-      renderCharter(ACTIVE_PROJECT_ID);
+      if (cnt) cnt.textContent = String(list.children.length);
     }
 
-    renderCharter(ACTIVE_PROJECT_ID);
+    function addHubShiftNote() {
+      const inp = document.getElementById("hubNoteInput");
+      if (!inp || !inp.value.trim()) return;
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const saved = JSON.parse(localStorage.getItem(HUB_NOTES_KEY) || "[]");
+      saved.push({ ts: now, text: inp.value.trim() });
+      localStorage.setItem(HUB_NOTES_KEY, JSON.stringify(saved));
+      renderAll();
+    }
+
+    function resetHubShiftNotes() {
+      localStorage.removeItem(HUB_NOTES_KEY);
+      renderAll();
+    }
+
+    function renderAll() { renderKPIs(); renderPanel(); }
+    renderAll();
   </script>
+<script id="hide-daily-pulse-outreach">
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("div, section, aside, p").forEach(el => {
+    const txt = el.textContent || "";
+    if ((txt.includes("Owner Review & Outreach Output") || txt.includes("Owner Review &amp; Outreach Output")) && el.children.length <= 6) {
+      const box = el.closest("#manager-owner-outreach-panel, div[style], section, aside") || el;
+      if (!box.textContent.includes("Daily Operations Pulse") && !box.textContent.includes("Service Checkout")) {
+        box.remove();
+      } else {
+        el.remove();
+      }
+    }
+  });
+});
+</script>
+<script id="manager-route-sla-badge">
+function renderManagerRouteSlaBadge() {
+  // Check localStorage for any live route SLA delay state from driver/staff consoles
+  const routeState = JSON.parse(localStorage.getItem("chispa_van02_sla") || "null") || {
+    vehicle: "VAN-02",
+    manifest: "RTE-2026-02",
+    crates: "4/6",
+    delayedStops: 0,
+    maxDelayMins: 0
+  };
+
+  const isDelayed = routeState.delayedStops > 0 || routeState.maxDelayMins > 15;
+
+  // Target Tab 2 (Manager KPI & Pulse) panel first, fallback to KPI container
+  const kpiSection =
+    document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi'], [id*='kpi']") ||
+    Array.from(document.querySelectorAll("section, div")).find(el =>
+      el.textContent && el.textContent.includes("Manager KPI") && el.querySelectorAll("div").length > 2
+    ) ||
+    document.querySelector("main, .container");
+
+  if (!kpiSection) return;
+
+  let badgeWrap = document.getElementById("manager-route-sla-wrap");
+  if (!badgeWrap) {
+    badgeWrap = document.createElement("div");
+    badgeWrap.id = "manager-route-sla-wrap";
+    badgeWrap.style.cssText = "display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:12px 0; padding:10px 14px; border-radius:10px; border:1px solid; font-size:13px;";
+    kpiSection.prepend(badgeWrap);
+  }
+
+  if (isDelayed) {
+    badgeWrap.style.background = "#fef3c7";
+    badgeWrap.style.borderColor = "#f59e0b";
+    badgeWrap.style.color = "#92400e";
+  } else {
+    badgeWrap.style.background = "#ecfdf5";
+    badgeWrap.style.borderColor = "#10b981";
+    badgeWrap.style.color = "#065f46";
+  }
+
+  const statusPill = isDelayed
+    ? `⚠️ ${routeState.delayedStops} Stop Delayed (>${routeState.maxDelayMins || 15}m)`
+    : `✅ On Schedule (Within 15m SLA)`;
+
+  badgeWrap.innerHTML = `
+    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="font-weight:700;">🚐 Route SLA Status:</span>
+      <span style="padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background:${isDelayed ? '#fde68a' : '#d1fae5'}; color:${isDelayed ? '#78350f' : '#064e3b'};">
+        ${routeState.vehicle} (${routeState.manifest}) • ${statusPill}
+      </span>
+      <span style="font-size:12px; opacity:0.9;">Crates: ${routeState.crates} • Hub: Portage Park (60641)</span>
+    </div>
+    <a href="driver_route_prototype.html?vehicle=VAN-02&role=manager#route-map"
+       style="padding:5px 11px; border-radius:8px; background:${isDelayed ? '#d97706' : '#059669'}; color:#ffffff; font-size:12px; font-weight:600; text-decoration:none; white-space:nowrap;">
+      Inspect Live Driver Map →
+    </a>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderManagerRouteSlaBadge();
+  window.addEventListener("storage", renderManagerRouteSlaBadge);
+  document.querySelectorAll("button, [role='tab']").forEach(tab => {
+    tab.addEventListener("click", () => setTimeout(renderManagerRouteSlaBadge, 60));
+  });
+});
+</script>
+<script id="manager-variances-kpi-sync">
+function renderManagerVariancesKpiCard() {
+  const allPetIds = ["PET-112", "PET-084", "PET-140"];
+  const resolved = JSON.parse(localStorage.getItem("chispa_resolved_pets") || "[]");
+  const pendingCount = allPetIds.filter(id => !resolved.includes(id)).length;
+  const resolvedCount = allPetIds.length - pendingCount;
+  const pctResolved = Math.round((resolvedCount / allPetIds.length) * 100);
+
+  // Locate Tab 2 (Manager KPI & Pulse) panel
+  const kpiSection =
+    document.querySelector("#tab-manager-kpi, #manager-kpi, [data-tab-panel='manager-kpi'], [id*='kpi']") ||
+    Array.from(document.querySelectorAll("section, div")).find(el =>
+      el.textContent && el.textContent.includes("Manager KPI") && el.querySelectorAll("div").length > 2
+    ) ||
+    document.querySelector("main, .container");
+
+  if (!kpiSection) return;
+
+  // Place alongside existing KPI cards grid if present, otherwise right under the Route SLA badge
+  const kpiGrid = Array.from(kpiSection.querySelectorAll("div")).find(el =>
+    getComputedStyle(el).display === "grid" && el.children.length >= 2
+  );
+
+  let card = document.getElementById("manager-variances-kpi-card");
+  if (!card) {
+    card = document.createElement("div");
+    card.id = "manager-variances-kpi-card";
+    card.style.cssText = "padding:14px 16px; border-radius:12px; background:#ffffff; border:1px solid #f59e0b; box-shadow:0 1px 2px rgba(0,0,0,0.05); display:flex; flex-direction:column; justify-content:space-between; gap:8px; margin:10px 0;";
+
+    if (kpiGrid) {
+      kpiGrid.appendChild(card);
+    } else {
+      const routeWrap = document.getElementById("manager-route-sla-wrap");
+      if (routeWrap && routeWrap.parentElement) {
+        routeWrap.insertAdjacentElement("afterend", card);
+      } else {
+        kpiSection.prepend(card);
+      }
+    }
+  }
+
+  const isClear = pendingCount === 0;
+  card.style.borderColor = isClear ? "#10b981" : "#f59e0b";
+
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+      <span style="font-size:14px; font-weight:700; color:#111827;">⚠️ Variances & Cancellations</span>
+      <span style="font-size:15px; font-weight:800; color:${isClear ? '#059669' : '#d97706'};">
+        ${isClear ? '0 Pending' : `${pendingCount} Pending`}
+      </span>
+    </div>
+    <div style="width:100%; height:8px; border-radius:999px; background:#fef3c7; overflow:hidden;">
+      <div style="width:${isClear ? 100 : Math.max(15, pctResolved)}%; height:100%; background:${isClear ? '#10b981' : '#f97316'}; transition:width 0.3s ease;"></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:#4b5563;">
+      <span>${resolvedCount}/${allPetIds.length} Dispositioned (Late Check-In, Early Pickup, Cancel)</span>
+      <a href="staff-operations_prototype.html?role=owner#alert-pulse-queue"
+         style="font-weight:600; color:#2563eb; text-decoration:none; white-space:nowrap;">
+        Review Floor Queue →
+      </a>
+    </div>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderManagerVariancesKpiCard();
+  window.addEventListener("storage", renderManagerVariancesKpiCard);
+  document.querySelectorAll("button, [role='tab']").forEach(tab => {
+    tab.addEventListener("click", () => setTimeout(renderManagerVariancesKpiCard, 60));
+  });
+});
+</script>
 </body>
 </html>
