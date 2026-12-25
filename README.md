@@ -36,11 +36,11 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 [![Launch Live manager-queue_ops_escalation_hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/manager-queue_ops_escalation_hub.html)
 
-![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png?v=2)
+![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png)
 
 ### Interactive manager-queue_ops_escalation_hub (Live Web App)
 
-![Interactive manager-queue_ops_escalation_hub UI Preview](diagrams/22_ops_escalation_hub_ui.png?v=5)
+![Interactive manager-queue_ops_escalation_hub UI Preview](diagrams/22_ops_escalation_hub_ui.png)
 
 
 **Daily Operations Pulse — Siloed Department Visibility & Executive Escalation:**
@@ -125,7 +125,7 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 
 [![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/staff-operations_prototype.html)
 
-[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png?v=2)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
+[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
 
 *Click the badge or preview image above to launch the live interactive **Storefront View** console.*
 
