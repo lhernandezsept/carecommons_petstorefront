@@ -628,52 +628,77 @@ window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex
       }
     }
 
-    function copyHubHolidayScript() {
+        function copyHubHolidayScript() {
       const sel = document.getElementById("hubHolidaySelect");
       const btn = document.getElementById("hubCopyBtn");
       if (!sel || !HUB_HOLIDAY_SCRIPTS[sel.value]) return;
-      navigator.clipboard.writeText(HUB_HOLIDAY_SCRIPTS[sel.value]);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(HUB_HOLIDAY_SCRIPTS[sel.value]);
+      }
       if (btn) {
-        btn.textContent = "✅ Copied!";
-        setTimeout(() => { btn.textContent = "📋 Copy Script"; }, 1800);
+        const orig = btn.textContent;
+        btn.textContent = "✓ Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
       }
     }
 
-
-    const HUB_NOTES_KEY = "chispa360_hub_handoff_notes_v1";
+    const DEFAULT_SHIFT_NOTES = [
+      "<strong>09:15 AM (STF-02):</strong> Called Luna’s owner; approved 12:55 PM pickup &amp; nail grind credit.",
+      "<strong>09:40 AM (STF-04):</strong> Van #02 ramp latch verified; Logan Square stop alerted via SMS."
+    ];
+    let hubShiftNotes = [...DEFAULT_SHIFT_NOTES];
 
     function renderHubSavedNotes() {
-      const list = document.getElementById("hubNotesList");
-      const cnt = document.getElementById("hubNoteCount");
-      if (!list) return;
-      const saved = JSON.parse(localStorage.getItem(HUB_NOTES_KEY) || "[]");
-      saved.forEach(item => {
-        const row = document.createElement("div");
-        row.setAttribute("data-saved", "1");
-        row.innerHTML = "• <strong>" + item.ts + " (Handoff):</strong> " + item.text.replace(/</g, "&lt;");
-        list.appendChild(row);
-      });
-      if (cnt) cnt.textContent = String(list.children.length);
+      const listEl = document.getElementById("hubNotesList");
+      const countEl = document.getElementById("hubNoteCount");
+      if (!listEl) return;
+      listEl.innerHTML = hubShiftNotes.map(n => "<div>• " + n + "</div>").join("");
+      if (countEl) countEl.textContent = hubShiftNotes.length;
     }
 
     function addHubShiftNote() {
-      const inp = document.getElementById("hubNoteInput");
-      if (!inp || !inp.value.trim()) return;
+      const input = document.getElementById("hubNoteInput");
+      if (!input || !input.value.trim()) return;
       const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const saved = JSON.parse(localStorage.getItem(HUB_NOTES_KEY) || "[]");
-      saved.push({ ts: now, text: inp.value.trim() });
-      localStorage.setItem(HUB_NOTES_KEY, JSON.stringify(saved));
-      renderAll();
+      hubShiftNotes.unshift("<strong>" + now + " (MGR):</strong> " + input.value.trim());
+      input.value = "";
+      renderHubSavedNotes();
     }
 
     function resetHubShiftNotes() {
-      localStorage.removeItem(HUB_NOTES_KEY);
-      renderAll();
+      hubShiftNotes = [...DEFAULT_SHIFT_NOTES];
+      renderHubSavedNotes();
     }
 
-    function renderAll() { renderKPIs(); renderPanel(); }
+    let donorFlexApproved = false;
+    function renderInteractiveDonorFlex() {
+      const card = document.getElementById("manager-donor-flex-card");
+      if (!card) return;
+      card.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+          '<strong style="font-size:14px;color:#0f172a;">🔄 Donor-Department Cross-Flexing (Grooming Bay &amp; Yard B Relief)</strong>' +
+          '<span class="pill ' + (donorFlexApproved ? "GREEN" : "YELLOW") + '">' + (donorFlexApproved ? "Flex Active (STF-04 Assigned)" : "1 Float Recommended") + '</span>' +
+        '</div>' +
+        '<p style="margin:0 0 10px;font-size:12.5px;color:#475569;">Reassign <strong>STF-04 (Lead Transport &amp; Float)</strong> during the 11:00 AM–12:30 PM mid-day route window to clear Grooming Station 2 low-heat drying backlog (+25m delay) and cover Yard B break relief.</p>' +
+        '<button type="button" onclick="donorFlexApproved=!donorFlexApproved;renderInteractiveDonorFlex();" style="background:' + (donorFlexApproved ? "#16a34a" : "#0284c7") + ';color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">' + (donorFlexApproved ? "✓ Donor Flex Active — Click to Release" : "Approve Donor-Department Flex") + '</button>';
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderPanel();
+      renderHubSavedNotes();
+    }
+
     renderAll();
+    .sim-select { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--slate-300); font-weight: 700; font-size: 12px; }
+    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .opt-card { background: #fff; border: 1px solid var(--slate-300); border-radius: 8px; padding: 12px; font-size: 13px; }
+    .btn-approve { background: var(--slate-900); color: #fff; border: none; padding: 9px 16px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer; }
+
   </script>
+</body>
+</html>
+
 <script id="hide-daily-pulse-outreach">
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("div, section, aside, p").forEach(el => {
