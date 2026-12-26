@@ -162,6 +162,10 @@
       font-weight: 700;
       font-size: 12px;
     }
+    .sim-select { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--slate-300); font-weight: 700; font-size: 12px; }
+    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .opt-card { background: #fff; border: 1px solid var(--slate-300); border-radius: 8px; padding: 12px; font-size: 13px; }
+    .btn-approve { background: var(--slate-900); color: #fff; border: none; padding: 9px 16px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -690,10 +694,6 @@ window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex
     }
 
     renderAll();
-    .sim-select { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--slate-300); font-weight: 700; font-size: 12px; }
-    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
-    .opt-card { background: #fff; border: 1px solid var(--slate-300); border-radius: 8px; padding: 12px; font-size: 13px; }
-    .btn-approve { background: var(--slate-900); color: #fff; border: none; padding: 9px 16px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer; }
 
   </script>
 </body>
