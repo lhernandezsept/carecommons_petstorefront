@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>executive- audit &amp; operational navigator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; max-width: 760px; margin-top: 4px; }
+    .controls {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .controls { grid-template-columns: 1fr; } }
+    .control-group label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.pill {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    button.pill.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    button.pill.role-active { background: rgba(168, 85, 247, 0.18); border-color: var(--purple); color: #e9d5ff; font-weight: 600; }
+    .workspace { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
+    .flow-board, .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .board-header { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 0.85rem; color: var(--muted); }
+    .legend { display: flex; gap: 12px; font-size: 0.78rem; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+    .hub-spoke-grid { display: grid; grid-template-columns: 1fr 44px 1.05fr; gap: 12px; align-items: center; }
+    @media (max-width: 720px) { .hub-spoke-grid { grid-template-columns: 1fr; } .connector-col { display: none; } }
+    .spokes-col { display: flex; flex-direction: column; gap: 14px; }
+    .connector-col { display: flex; flex-direction: column; justify-content: space-around; align-items: center; height: 100%; color: var(--accent); font-weight: bold; }
+    .node { background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 14px 16px; cursor: pointer; }
+    .node.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+    .node.dimmed { opacity: 0.35; }
+    .node.highlighted { border-color: var(--green); }
+    .node-hub { background: linear-gradient(160deg, #0f172a 0%, #172554 100%); min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; }
+    .node-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .stage-tag { font-size: 0.72rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .auth-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--surface-alt); border: 1px solid var(--border); }
+    .auth-rw { color: var(--green); }
+    .auth-audit { color: var(--yellow); }
+    .auth-exec { color: #c084fc; }
+    .auth-restricted { color: var(--red); }
+    .node-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .node-handoff { font-size: 0.82rem; color: var(--muted); }
+    .node-footer { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--accent); }
+    .side-panel { display: flex; flex-direction: column; gap: 20px; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem; }
+    .detail-list li { background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); }
+    .detail-label { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); font-weight: 600; display: block; margin-bottom: 2px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 8px; font-size: 0.83rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    form { display: flex; flex-direction: column; gap: 10px; }
+    input, select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 12px; border-radius: 8px; font-size: 0.85rem; font-family: inherit; }
+    textarea { min-height: 70px; resize: vertical; }
+    .queue-item { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--yellow); border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.82rem; }
+    .queue-meta { color: var(--muted); font-size: 0.74rem; margin-bottom: 4px; }
+    .queue-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .mini-btn { font-size: 0.74rem; padding: 4px 9px; border-radius: 6px; background: var(--surface-alt); color: var(--accent); border: 1px solid var(--border); cursor: pointer; text-decoration: none; }
+  </style>
+</head>
+  <body class="client-mode">
+  <div class="container">
+    <!-- Top Header -->
+    <div class="top-header">
+      <div>
+        <h1>project charter & governance overview</h1>
+        <p>Relational single-record executive brief bound to primary <code style="color:#93c5fd;">project_id</code>.</p>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" class="btn">← Back to Navigator</a>
+        <a href="manager-queue_ops_escalation_hub.html" class="btn">Open Live Ops Hub →</a>
+        <button class="btn btn-primary" onclick="window.print()">Export Locked PDF</button>
+      </div>
+    </div>
+
+    <!-- Control Strip -->
+    <div class="control-bar">
+      <div>
+        <div class="control-group-label">1. Active Relational Record (project_id)</div>
+        <div class="pill-row">
+          <button class="pill active">PRJ-104 • CareCommons Governance Rollout</button>
+        </div>
+      </div>
+      <div>
+        <div class="control-group-label">2. Presentation View Mode</div>
+        <div class="pill-row">
+          <button id="btn-client-mode" class="pill active" onclick="setViewMode('client')">Client Presentation</button>
+          <button id="btn-audit-mode" class="pill" onclick="setViewMode('audit')">Schema & Audit Trace</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Summary Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Charter Status</div>
+        <div class="kpi-value" id="kpi-status">—</div>
+        <div class="kpi-sub" id="kpi-client">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sponsor & Lead</div>
+        <div class="kpi-value" id="kpi-sponsor">—</div>
+        <div class="kpi-sub" id="kpi-pm">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Target Delivery Window</div>
+        <div class="kpi-value" id="kpi-timeline">—</div>
+        <div class="kpi-sub">Baseline schedule locked</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sign-Off & Milestones</div>
+        <div class="kpi-value" id="kpi-signoff-count">—</div>
+        <div class="kpi-sub" id="kpi-milestone-count">—</div>
+      </div>
+    </div>
+
+    <!-- Executive Charter Sheet -->
+    <main class="charter-sheet">
+      <div class="sheet-header">
+        <div class="sheet-title-group">
+          <h2 id="charter-title">—</h2>
+          <div class="sheet-meta" id="charter-subtitle">—</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="id-badge" id="charter-id-badge">PRJ-104</span>
+          <span class="status-pill status-approved" id="charter-status-pill">Approved</span>
+        </div>
+      </div>
+
+      <!-- Zones 1 & 2: Purpose & Scope -->
+      <div class="two-col">
+        <div class="section-box">
+          <div class="section-title">
+            <span>1. Business Case & Purpose</span>
+            <span class="schema-tag">projects.business_case</span>
+          </div>
+          <p id="charter-business-case" style="font-size:0.9rem;"></p>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">
+            <span>2. Scope Boundaries</span>
+            <span class="schema-tag">scope_items [FK: project_id]</span>
+          </div>
+          <div class="scope-split">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:#15803d; margin-bottom:6px;">IN-SCOPE</div>
+              <ul class="scope-list scope-in" id="in-scope-list"></ul>
+            </div>
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:#dc2626; margin-bottom:6px;">OUT-OF-SCOPE</div>
+              <ul class="scope-list scope-out" id="out-scope-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone 3: Objectives -->
+      <div class="table-block">
+        <div class="section-title">
+          <span>3. Measurable Objectives & Success Criteria</span>
+          <span class="schema-tag">objectives WHERE project_id = 'PRJ-104'</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Objective</th>
+              <th>Baseline</th>
+              <th>Target</th>
+              <th>Verification Method</th>
+            </tr>
+          </thead>
+          <tbody id="objectives-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Zone 4: Milestones -->
+      <div class="table-block">
+        <div class="section-title">
+          <span>4. Key Milestones & Deliverables</span>
+          <span class="schema-tag">milestones WHERE project_id = 'PRJ-104'</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Deliverable Artifact</th>
+              <th>Target Date</th>
+              <th>Owner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="milestones-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Zone 5: Governance & Sign-Off -->
+      <div class="table-block" style="margin-bottom:12px;">
+        <div class="section-title">
+          <span>5. Governance & Stakeholder Sign-Off</span>
+          <span class="schema-tag">stakeholders WHERE project_id = 'PRJ-104'</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Stakeholder</th>
+              <th>Role</th>
+              <th>Authority</th>
+              <th>Sign-Off Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="stakeholders-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Sign-Off Action Bar -->
+      <div class="signoff-footer">
+        <div class="signoff-note">
+          Baseline governance record locked to <strong>PRJ-104</strong>. Export PDF for permanent archival.
+        </div>
+        <button id="approve-btn" class="approve-btn" onclick="approvePendingStakeholder()">
+          Record Final Client Sign-Off
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const ACTIVE_PROJECT_ID = "PRJ-104";
+
+    const CHARTER_DB = {
+      projects: [
+        {
+          project_id: "PRJ-104",
+          project_name: "Petcare StoreFront Logistics",
+          client_name: "Tail & Town Care Commons",
+          sponsor: "Chris M. (QA & Operations Director)",
+          pm: "Lisbeth H.",
+          timeline: "Q4 2026 – Q1 2027",
+          status: "Active Baseline",
+          business_case:
+            "Consolidate frontline shift regimens, live service progress, van dispatch routing, and manager escalation queues into a single relational source of truth under 8 Ill. Adm. Code § 25.120 to eliminate handoff gaps and surface Cost of Poor Quality (COPQ) trade-offs."
+        }
+      ],
+      scope_items: [
+        { project_id: "PRJ-104", type: "in", label: "Relational SQL & JSON schema unifying Roster, Service Progress, Transport, and Governance Hub" },
+        { project_id: "PRJ-104", type: "in", label: "Role-based authorization simulation across Frontline, Manager, QA, and Executive views" },
+        { project_id: "PRJ-104", type: "in", label: "Active Service Alert Pulse & First-Pass Yield (FPY) / COPQ escalation tracking" },
+        { project_id: "PRJ-104", type: "out", label: "Third-party payroll and external accounting ERP integration" },
+        { project_id: "PRJ-104", type: "out", label: "Retroactive digitization of closed historical paper intake logs" }
+      ],
+      objectives: [
+        { project_id: "PRJ-104", goal: "Compress shift-handoff & variance review time", baseline: "45 min / shift", target: "≤ 10 min / shift", verification: "3-min huddle & shift handoff log audit" },
+        { project_id: "PRJ-104", goal: "Unify siloed floor, grooming & transit tracking", baseline: "4 disconnected logs", target: "1 relational source of truth", verification: "Foreign-key schema validation check" },
+        { project_id: "PRJ-104", goal: "Enforce 15-min transit SLA & biosecurity audit readiness", baseline: "Manual end-of-day recap", target: "Real-time alert pulse & IL § 25.120 gate", verification: "Escalation hub compliance rollup" }
+      ],
+      milestones: [
+        { project_id: "PRJ-104", name: "M1: Shift Readiness & Floor Roster", deliverable: "prototype/staff-operations_prototype.html", link: "staff-operations_prototype.html", due: "2026-12-15", owner: "Lisbeth H.", status: "Complete" },
+        { project_id: "PRJ-104", name: "M2: Client & Staff Service Progress", deliverable: "prototype/pet_progress_prototype.html", link: "pet_progress_prototype.html", due: "2026-12-20", owner: "Lisbeth H.", status: "Complete" },
+        { project_id: "PRJ-104", name: "M3: Daily Transport & Driver Dispatch", deliverable: "prototype/driver_route_prototype.html", link: "driver_route_prototype.html", due: "2026-12-24", owner: "Lisbeth H.", status: "Complete" },
+        { project_id: "PRJ-104", name: "M4: Manager Queue & Ops Escalation Hub", deliverable: "prototype/manager-queue_ops_escalation_hub.html", link: "manager-queue_ops_escalation_hub.html", due: "2026-12-26", owner: "Lisbeth H.", status: "In Review" }
+      ],
+      stakeholders: [
+        { project_id: "PRJ-104", name: "Chris M.", role: "QA & Operations Director", authority: "Technical Approver", status: "Approved", date: "2026-12-24" },
+        { project_id: "PRJ-104", name: "Executive Business Owner", role: "Sponsor & Operations Lead", authority: "Final Approver", status: "Pending", date: "—" }
+      ]
+    };
+
+    function renderCharter(projectId) {
+      const project = CHARTER_DB.projects.find((p) => p.project_id === projectId);
+      if (!project) return;
+
+      const scope = CHARTER_DB.scope_items.filter((s) => s.project_id === projectId);
+      const objectives = CHARTER_DB.objectives.filter((o) => o.project_id === projectId);
+      const milestones = CHARTER_DB.milestones.filter((m) => m.project_id === projectId);
+      const stakeholders = CHARTER_DB.stakeholders.filter((st) => st.project_id === projectId);
+
+      // Header & KPI Strip
+      document.getElementById("charter-title").textContent = project.project_name;
+      document.getElementById("charter-subtitle").textContent = `${project.client_name} • Project Lead: ${project.pm}`;
+      document.getElementById("charter-id-badge").textContent = project.project_id;
+      document.getElementById("charter-business-case").textContent = project.business_case;
+
+      document.getElementById("kpi-status").textContent = project.status;
+      document.getElementById("kpi-client").textContent = project.client_name;
+      document.getElementById("kpi-sponsor").textContent = project.sponsor;
+      document.getElementById("kpi-pm").textContent = `PM: ${project.pm}`;
+      document.getElementById("kpi-timeline").textContent = project.timeline;
+
+      const approvedCount = stakeholders.filter((s) => s.status === "Approved").length;
+      const completedMilestones = milestones.filter((m) => m.status === "Complete").length;
+      document.getElementById("kpi-signoff-count").textContent = `${approvedCount} of ${stakeholders.length} Signed Off`;
+      document.getElementById("kpi-milestone-count").textContent = `${completedMilestones} of ${milestones.length} Milestones Complete`;
+
+      const allApproved = approvedCount === stakeholders.length;
+      const statusPill = document.getElementById("charter-status-pill");
+      statusPill.textContent = allApproved ? "Fully Approved" : "Awaiting Client Sign-Off";
+      statusPill.className = `status-pill ${allApproved ? "status-approved" : "status-review"}`;
+
+      const approveBtn = document.getElementById("approve-btn");
+      if (allApproved) {
+        approveBtn.textContent = "✓ Charter Approved";
+        approveBtn.disabled = true;
+      }
+
+      // Scope Lists
+      document.getElementById("in-scope-list").innerHTML = scope.filter((s) => s.type === "in").map((s) => `<li>${s.label}</li>`).join("");
+      document.getElementById("out-scope-list").innerHTML = scope.filter((s) => s.type === "out").map((s) => `<li>${s.label}</li>`).join("");
+
+      // Objectives Table
+      document.getElementById("objectives-tbody").innerHTML = objectives
+        .map((o) => `<tr><td><strong>${o.goal}</strong></td><td>${o.baseline}</td><td><strong>${o.target}</strong></td><td>${o.verification}</td></tr>`)
+        .join("");
+
+      // Milestones Table
+      document.getElementById("milestones-tbody").innerHTML = milestones
+        .map((m) => {
+          const badgeClass = m.status === "Complete" ? "status-approved" : m.status === "In Review" ? "status-review" : "status-scheduled";
+          const artifactHtml = m.link ? `<a href="${m.link}" class="hub-link">${m.deliverable} →</a>` : m.deliverable;
+          return `<tr><td><strong>${m.name}</strong></td><td>${artifactHtml}</td><td>${m.due}</td><td>${m.owner}</td><td><span class="status-pill ${badgeClass}">${m.status}</span></td></tr>`;
+        })
+        .join("");
+
+      // Stakeholders Table
+      document.getElementById("stakeholders-tbody").innerHTML = stakeholders
+        .map((st) => {
+          const badgeClass = st.status === "Approved" ? "status-approved" : "status-review";
+          return `<tr><td><strong>${st.name}</strong></td><td>${st.role}</td><td>${st.authority}</td><td><span class="status-pill ${badgeClass}">${st.status}</span></td><td>${st.date}</td></tr>`;
+        })
+        .join("");
+    }
+
+    function setViewMode(mode) {
+      const clientBtn = document.getElementById("btn-client-mode");
+      const auditBtn = document.getElementById("btn-audit-mode");
+      if (mode === "client") {
+        document.body.classList.add("client-mode");
+        clientBtn.classList.add("active");
+        auditBtn.classList.remove("active");
+      } else {
+        document.body.classList.remove("client-mode");
+        auditBtn.classList.add("active");
+        clientBtn.classList.remove("active");
+      }
+    }
+
+    function approvePendingStakeholder() {
+      const today = new Date().toISOString().split("T")[0];
+      CHARTER_DB.stakeholders.forEach((st) => {
+        if (st.project_id === ACTIVE_PROJECT_ID && st.status === "Pending") {
+          st.status = "Approved";
+          st.date = today;
+        }
+      });
+      renderCharter(ACTIVE_PROJECT_ID);
+    }
+
+    renderCharter(ACTIVE_PROJECT_ID);
+  </script>
+</body>
+</html>
