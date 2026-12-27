@@ -179,7 +179,8 @@
             <span><i class="dot" style="background:var(--accent);"></i>Selected</span>
           </div>
         </div>
-        <div class="hub-spoke-grid">
+        <div id="emptyRolePrompt" style="padding:28px 20px; text-align:center; border:1px dashed var(--border); border-radius:10px; color:var(--muted); font-size:0.88rem;">Select a role pill above (<strong>Staff</strong>, <strong>Manager</strong>, <strong>Quality</strong>, or <strong>Executive</strong>) to render the cards and files authorized for that role.</div>
+        <div class="hub-spoke-grid" id="hubSpokeGrid" style="display:none;">
           <div class="spokes-col">
             <div class="node selected" data-node="roster" tabindex="0" role="button">
               <div class="node-top">
@@ -375,11 +376,36 @@
     let selectedNode = "roster";
 
     function renderState() {
+      const legendEl = document.getElementById("roleStatusLegend");
+      const emptyEl = document.getElementById("emptyRolePrompt");
+      const gridEl = document.getElementById("hubSpokeGrid");
+
+      if (!selectedRole) {
+        if (emptyEl) emptyEl.style.display = "block";
+        if (gridEl) gridEl.style.display = "none";
+        if (legendEl) legendEl.textContent = "Mode: Unassigned (Select Role)";
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = "none";
+      if (gridEl) gridEl.style.display = "grid";
+      if (legendEl) legendEl.textContent = `Active Scope: ${selectedRole}`;
+
+      // Define which module cards render for each role
+      const allowedNodes = selectedRole === "Leadership"
+        ? ["hub", "service", "roster"]
+        : ["roster", "service", "transport"];
+
       document.querySelectorAll(".node").forEach(el => {
         const key = el.dataset.node;
         const mod = MODULES[key];
         if (!mod) return;
-        el.classList.toggle("selected", key === selectedNode);
+
+        const isAllowed = allowedNodes.includes(key);
+        el.style.display = isAllowed ? "" : "none";
+        el.classList.remove("selected", "dimmed");
+        el.classList.toggle("highlighted", isAllowed);
+
         const badgeEl = document.getElementById(`badge-${key}`);
         const roleInfo = mod.auth[selectedRole] || mod.auth["General Staff"];
         if (badgeEl && roleInfo) {
@@ -387,10 +413,6 @@
           badgeEl.className = `auth-badge ${roleInfo.cls}`;
         }
       });
-      const sugModule = document.getElementById("sugModule");
-      if (sugModule && MODULES[selectedNode]) {
-        sugModule.value = MODULES[selectedNode].title;
-      }
     });
 
       const activeMod = MODULES[selectedNode];
