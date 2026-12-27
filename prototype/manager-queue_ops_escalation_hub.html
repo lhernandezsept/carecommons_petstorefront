@@ -466,7 +466,19 @@ window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex
         p.status = "RELEASED";
         p.sanitation = "✅ Disinfected & Logged (IL § 25.120)";
       }
-      renderAll();
+      // Auto-select tab when launched with ?role= from index.html
+    (function applyRoleTabFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const role = (params.get("role") || "").toLowerCase();
+      const btns = document.querySelectorAll(".tab-btn");
+      if (role.includes("leadership") || role.includes("exec")) {
+        if (btns[2]) switchTab("exec", btns[2]);
+      } else if (role.includes("manager") || role.includes("qa")) {
+        if (btns[1]) switchTab("manager", btns[1]);
+      } else {
+        renderAll();
+      }
+    })();
     }
 
     let currentTab = "floor";
