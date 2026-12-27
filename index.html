@@ -165,7 +165,7 @@
           <label style="display:block; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text); margin-bottom:4px;">1. Simulate Role-Based Authorization</label>
           <p style="font-size:0.83rem; color:var(--muted); margin:0 0 10px 0;">Select authorization role to trace storefront execution level.</p>
           <div class="pill-row" id="rolePills">
-            <button type="button" class="pill role-active" data-role="General Staff">Staff</button>
+            <button type="button" class="pill" data-role="General Staff">Staff</button>
             <button type="button" class="pill" data-role="General Staff">Manager</button>
             <button type="button" class="pill" data-role="Leadership">Quality</button>
             <button type="button" class="pill" data-role="Leadership">Executive</button>
@@ -174,10 +174,7 @@
         </div>
         <div class="board-header">
           <span>2. Click any module node to inspect repo files and next review steps</span>
-          <div class="legend">
-            <span><i class="dot" style="background:var(--green);"></i>Active</span>
-            <span><i class="dot" style="background:var(--accent);"></i>Selected</span>
-          </div>
+          <div class="legend" id="roleStatusLegend" style="color:var(--accent); font-weight:600;">Mode: Unassigned (Select Role)</div>
         </div>
         <div id="emptyRolePrompt" style="padding:28px 20px; text-align:center; border:1px dashed var(--border); border-radius:10px; color:var(--muted); font-size:0.88rem;">Select a role pill above (<strong>Staff</strong>, <strong>Manager</strong>, <strong>Quality</strong>, or <strong>Executive</strong>) to render the cards and files authorized for that role.</div>
         <div class="hub-spoke-grid" id="hubSpokeGrid" style="display:none;">
