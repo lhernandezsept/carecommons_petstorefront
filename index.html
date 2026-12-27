@@ -158,23 +158,22 @@
         </a>
       </div>
     </section>
-      <div class="control-group">
-        <label>1. Simulate Role-Based Authorization</label>
-        <p class="subtitle">Select authorization role to trace storefront execution level.</p>
-       <div class="pill-row" id="rolePills">
-  <button type="button" class="pill role-active" data-role="General Staff">Staff</button>
-  <button type="button" class="pill" data-role="General Staff">Manager</button>
-  <button type="button" class="pill" data-role="Leadership">Quality</button>
-  <button type="button" class="pill" data-role="Leadership">Executive</button>
-</div>
-
-    </section>
-
+      
     <main class="workspace">
 
       <section class="flow-board">
+        <div style="padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border);">
+          <label style="display:block; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text); margin-bottom:4px;">1. Simulate Role-Based Authorization</label>
+          <p style="font-size:0.83rem; color:var(--muted); margin:0 0 10px 0;">Select authorization role to trace storefront execution level.</p>
+          <div class="pill-row" id="rolePills">
+            <button type="button" class="pill role-active" data-role="General Staff">Staff</button>
+            <button type="button" class="pill" data-role="General Staff">Manager</button>
+            <button type="button" class="pill" data-role="Leadership">Quality</button>
+            <button type="button" class="pill" data-role="Leadership">Executive</button>
+          </div>
+        </div>
         <div class="board-header">
-          <span>2.Click any module node to inspect repo files and next review steps</span>
+          <span>2. Click any module node to inspect repo files and next review steps</span>
           <div class="legend">
             <span><i class="dot" style="background:var(--green);"></i>Active</span>
             <span><i class="dot" style="background:var(--accent);"></i>Selected</span>
