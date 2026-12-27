@@ -257,7 +257,7 @@
     const GITHUB_USER = "lhernandezsept";
     const GITHUB_REPO = "carecommons_petstorefront";
     const REPO_BASE = `https://github.com/lhernandezsept/carecommons_petstorefront`;
-    document.getElementById("repoRootLink").href = REPO_BASE;
+    if (document.getElementById("repoRootLink")) document.getElementById("repoRootLink").href = REPO_BASE;
 
     const MODULES = {
       roster: {
