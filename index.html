@@ -165,11 +165,11 @@
           <label style="display:block; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text); margin-bottom:4px;">1. Simulate Role-Based Authorization</label>
           <p style="font-size:0.83rem; color:var(--muted); margin:0 0 10px 0;">Select authorization role to trace storefront execution level.</p>
           <div class="pill-row" id="rolePills">
-            <button type="button" class="pill" data-role="staff">Staff</button>
-            <button type="button" class="pill" data-role="manager">Manager</button>
-            <button type="button" class="pill" data-role="qa">Quality</button>
-            <button type="button" class="pill" data-role="exec">Executive</button>
-            <button type="button" class="pill" data-role="clear" style="border-style:dashed; color:var(--muted);">Reset</button>
+            <button onclick="selectRolePill(this)" type="button" class="pill" data-role="staff">Staff</button>
+            <button onclick="selectRolePill(this)" type="button" class="pill" data-role="manager">Manager</button>
+            <button onclick="selectRolePill(this)" type="button" class="pill" data-role="qa">Quality</button>
+            <button onclick="selectRolePill(this)" type="button" class="pill" data-role="exec">Executive</button>
+            <button onclick="selectRolePill(this)" type="button" class="pill" data-role="clear" style="border-style:dashed; color:var(--muted);">Reset</button>
           </div>
         </div>
         <div class="board-header">
@@ -361,6 +361,17 @@
         hubTitle: "Master Dashboard: Executive SOR Rollup",
         hubDesc: "Macro throughput, COPQ leakage ($75.00), metric filters & SOR escalation sign-offs (Tab 3)."
       }
+    };
+
+    window.selectRolePill = function(btn) {
+      document.querySelectorAll("#rolePills .pill").forEach(b => b.classList.remove("role-active"));
+      if (btn.dataset.role === "clear") {
+        selectedRole = null;
+      } else {
+        btn.classList.add("role-active");
+        selectedRole = btn.dataset.role;
+      }
+      renderState();
     };
 
     function renderState() {
