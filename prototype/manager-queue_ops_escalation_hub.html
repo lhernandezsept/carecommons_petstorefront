@@ -589,22 +589,94 @@ window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex
         panel.innerHTML += '<div id="manager-donor-flex-card" style="max-width:1100px; margin:16px auto; padding:16px; border-radius:10px; background:#ffffff; border:1px solid #38bdf8; box-shadow:0 1px 2px rgba(0,0,0,0.05);"></div>';
         renderInteractiveDonorFlex();
         renderKPIs();
-      } else if (currentTab === "exec") {
-        panel.innerHTML =
-          '<div class="panel-header"><div><strong>Senior Leadership Executive Rollup & Escalation Protocol (SOR)</strong><div style="font-size:12.5px;color:var(--slate-600)">Separates minor self-correctable variance from high-COPQ leaks requiring executive sign-off.</div></div><span class="pill ' + (sorApproved ? 'GREEN' : 'RED') + '">' + (sorApproved ? 'Escalation Approved' : '1 Decision Pending') + '</span></div>' +
-          '<p style="margin-top:0;font-size:13.5px;"><strong>Governance Filter:</strong> Grooming dryer thermostat drift ($15 COPQ) and Transport ramp latch ($35 COPQ) are flagged for targeted CAPA maintenance; Daycare sensory split ($0 COPQ) remains within manageable floor variance.</p>' +
+           } else if (currentTab === "exec") {
+        window.execMetricFilter = window.execMetricFilter || "all";
+
+        const sorItems = [
+          {
+            metric: "fpy",
+            tag: "First-Pass Yield & Bottlenecks",
+            title: "Grooming Bay Dryer Thermostat Drift (+25m Delay • $15/day COPQ)",
+            situation: "Recurring Grooming dryer thermostat drift is causing +25 min delays and complimentary service credits ($40/day cumulative COPQ).",
+            optA: "Authorize $280 same-day HVAC/appliance tech dispatch during PM shift gap. Zero lost bookings tomorrow.",
+            optB: "Wait for standard Tuesday vendor window ($0 rush fee) and cap Grooming bay at 80% capacity for 48 hours.",
+            rec: "Approve <strong>Option A</strong>—$280 repair pays back in 7 days of avoided COPQ credits while protecting peak holiday grooming revenue.",
+            actionable: true
+          },
+          {
+            metric: "transport",
+            tag: "Route Delay & Sequence",
+            title: "Van #02 Ramp Latch Inspection & Portage Park Detour ($35 COPQ)",
+            situation: "Pre-trip ramp latch verification and Portage Park detour added +18 mins to AM pickup sequence (CLEO / PET-504).",
+            optA: "Deploy floating lead (STF-04) to pre-stage Van #02 15 mins prior to AM dispatch window.",
+            optB: "Maintain single-driver inspection buffer and widen curbside arrival window from 15m to 25m.",
+            rec: "Approve <strong>Option A</strong>—eliminates route cascade delays with $0 overtime impact.",
+            actionable: false
+          },
+          {
+            metric: "capacity",
+            tag: "Zero-Slack Capacity & Roster",
+            title: "Quiet Observation & Med/Grooming Suite Buffer (2/4 Active • 50%)",
+            situation: "Gigi (PET-067) placed on lethargy observation hold; 2 buffer suites held for incoming holiday boarding.",
+            optA: "Keep 2 isolation/quiet buffer suites locked and cross-flex STF-04 during 11:00 AM–12:30 PM peak.",
+            optB: "Release 1 buffer suite to clear holiday boarding waitlist (+1 booking revenue).",
+            rec: "Hold <strong>Option A</strong>—preserves 8 Ill. Adm. Code § 25.120 isolation compliance.",
+            actionable: false
+          },
+          {
+            metric: "copq",
+            tag: "COPQ & Executive Escalation",
+            title: "Daily COPQ Leakage Rollup ($75.00 Total • 95.3% Shift FPY)",
+            situation: "Combined rework labor (1.6 hrs) and service recovery credits ($75.00) concentrated in Grooming ($40) and Transport ($35).",
+            optA: "Cap non-essential add-ons during Yellow/Red bay alerts and execute Option A dryer repair.",
+            optB: "Absorb recovery credits under holiday customer-retention budget.",
+            rec: "Execute <strong>Option A</strong> to keep daily COPQ under 1.5% of gross shift billing.",
+            actionable: false
+          }
+        ];
+
+        const filteredSor = window.execMetricFilter === "all"
+          ? sorItems
+          : sorItems.filter(item => item.metric === window.execMetricFilter);
+
+        const filterButtons = [
+          { id: "all", label: "All Multi-Silo Flows" },
+          { id: "fpy", label: "First-Pass Yield & Bottlenecks" },
+          { id: "transport", label: "Route Delay & Sequence" },
+          { id: "capacity", label: "Zero-Slack Capacity & Roster" },
+          { id: "copq", label: "COPQ & Executive Escalation" }
+        ].map(f => {
+          const isActive = window.execMetricFilter === f.id;
+          return '<button type="button" onclick="window.execMetricFilter=\'' + f.id + '\';renderPanel();" style="padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid ' + (isActive ? '#0f172a' : '#cbd5e1') + ';background:' + (isActive ? '#0f172a' : '#f8fafc') + ';color:' + (isActive ? '#ffffff' : '#334155') + ';">' + f.label + '</button>';
+        }).join("");
+
+        const sorCardsHtml = filteredSor.map(item =>
           '<div class="sor-box">' +
-            '<strong>Executive Escalation (Situation → Options → Recommendation)</strong>' +
-            '<p style="font-size:13.5px;margin:6px 0;"><strong>Situation:</strong> Recurring Grooming dryer thermostat drift is causing +25 min delays and complimentary service credits ($40/day cumulative COPQ).</p>' +
-            '<div class="opt-grid">' +
-              '<div class="opt-card"><strong>Option A (Protect Timeline):</strong><br>Authorize $280 same-day HVAC/appliance tech dispatch during PM shift gap. Zero lost bookings tomorrow.</div>' +
-              '<div class="opt-card"><strong>Option B (Protect Budget):</strong><br>Wait for standard Tuesday vendor window ($0 rush fee) and cap Grooming bay at 80% capacity for 48 hours.</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
+              '<strong>' + item.title + '</strong>' +
+              '<span class="pill YELLOW">' + item.tag + '</span>' +
             '</div>' +
-            '<p style="font-size:13.5px;margin:8px 0 12px;"><strong>Recommendation:</strong> Approve <strong>Option A</strong>—$280 repair pays back in 7 days of avoided COPQ credits while protecting peak holiday grooming revenue.</p>' +
-            '<button class="btn-approve" onclick="sorApproved=true;renderAll();">' + (sorApproved ? 'Option A Approved — Dispatched to Maintenance' : 'Approve Option A') + '</button>' +
-          '</div>';
+            '<p style="font-size:13.5px;margin:6px 0;"><strong>Situation:</strong> ' + item.situation + '</p>' +
+            '<div class="opt-grid">' +
+              '<div class="opt-card"><strong>Option A (Protect Timeline):</strong><br>' + item.optA + '</div>' +
+              '<div class="opt-card"><strong>Option B (Protect Budget):</strong><br>' + item.optB + '</div>' +
+            '</div>' +
+            '<p style="font-size:13.5px;margin:8px 0 ' + (item.actionable ? '12px' : '0') + ';"><strong>Recommendation:</strong> ' + item.rec + '</p>' +
+            (item.actionable
+              ? '<button class="btn-approve" onclick="sorApproved=true;renderAll();">' + (sorApproved ? 'Option A Approved — Dispatched to Maintenance' : 'Approve Option A') + '</button>'
+              : '') +
+          '</div>'
+        ).join("");
+
+        panel.innerHTML =
+          '<div class="panel-header"><div><strong>Senior Leadership Executive Rollup &amp; Escalation Protocol (SOR)</strong><div style="font-size:12.5px;color:var(--slate-600)">Filter cross-silo variances by operational metric to isolate high-COPQ leaks requiring executive sign-off.</div></div><span class="pill ' + (sorApproved ? 'GREEN' : 'RED') + '">' + (sorApproved ? 'Escalation Approved' : '1 Decision Pending') + '</span></div>' +
+          '<div style="margin-bottom:14px;padding:10px 12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">' +
+            '<div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:8px;">Filter Executive Rollup by Operational Metric:</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + filterButtons + '</div>' +
+          '</div>' +
+          sorCardsHtml;
       }
-    }
+
 
     function switchTab(tab, btn) {
       currentTab = tab;
