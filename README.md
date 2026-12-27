@@ -24,7 +24,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 | Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
 | :--- | :--- | :--- | :--- |
-| **0. Project Charter (`PRJ-104`)** | [**Launch Project Charter**](https://github.io) | `projects` • `objectives` • `milestones` • `stakeholders` | `PRJ-104` Governance Baseline |
+| **0. Project Charter (`PRJ-104`)** | [**Launch Project Charter**](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/project_charter_overview.html) | `projects` • `objectives` • `milestones` • `stakeholders` | `PRJ-104` Governance Baseline |
 | **1. manager-queue_ops_escalation_hub** | [**Launch manager-queue_ops_escalation_hub**](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
 | **2. Client & Staff Service Progress** | **[Launch Service Progress](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
 | **3. Daily Transport & Driver Dispatch** | [**Launch Transport Console**](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html) | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | `data/transport_samples/` |
