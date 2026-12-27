@@ -277,8 +277,9 @@
         files: "prototype/staff-operations_prototype.html • sql/08_staff_shift_regimens.sql • data/daily_ops_log.csv",
         nextStep: "Client & Staff Service Progress → Verify how shift roster coverage absorbs live floor volume.",
         auth: {
+          "General Staff": { badge: "Read / Shift Ack", cls: "auth-rw", desc: "View assigned shift zones, acknowledge regimen alerts, and coordinate floor coverage. Restricted from SLA policy or billing overrides." },
+          "Leadership": { badge: "Full Override", cls: "auth-exec", desc: "Approve overtime thresholds, cross-department donor flexing, out-of-window check-in/out policies, and biosecurity compliance sign-offs." },
           frontline: { badge: "Read / Shift Ack", cls: "auth-rw", desc: "View assigned shift zones and acknowledge regimen alerts. Restricted from SLA edits or billing rates." },
-          manager: { badge: "Shift Reallocate", cls: "auth-rw", desc: "Approve out-of-window check-in/out variances, balance floor zone coverage, and assign donor-department flexing." },
           qa: { badge: "Compliance Audit", cls: "auth-audit", desc: "Verify staff certification coverage and ratio compliance across regulated floor zones." },
           exec: { badge: "Full Override", cls: "auth-exec", desc: "Approve overtime thresholds, cross-department donor flexing, out-of-window check-in/out policies, and client outreach logs." }
         }
@@ -291,8 +292,9 @@
         files: "prototype/pet_progress_prototype.html • sql/service_progress_schema.sql • data/progress_samples",
         nextStep: "manager-queue_ops_escalation_hub → Inspect how Yellow/Red service flags trigger donor flexing.",
         auth: {
+          "General Staff": { badge: "Read / Write Log", cls: "auth-rw", desc: "Log service milestones, check-in timestamps, mid-service photo updates, and raise frontline bottleneck flags." },
+          "Leadership": { badge: "KPI & Deviation Control", cls: "auth-exec", desc: "Monitor live throughput, First-Pass Yield (FPY) exceptions, quality holds, and rework labor hours across service lines." },
           frontline: { badge: "Read / Write Log", cls: "auth-rw", desc: "Log service milestones, check-in timestamps, and raise frontline bottleneck flags." },
-          manager: { badge: "Queue Triage", cls: "auth-rw", desc: "Manage same-day cancellations, early pickup requests, and Med/Grooming/Quiet suite buffer holds." },
           qa: { badge: "Deviation Hold", cls: "auth-audit", desc: "Place quality holds on incomplete regimens and audit First-Pass Yield (FPY) exceptions." },
           exec: { badge: "KPI & SLA View", cls: "auth-exec", desc: "Monitor live throughput, queue wait times, and rework labor hours across service lines." }
         }
@@ -305,8 +307,9 @@
         files: "prototype/driver_route_prototype.html • sql/07_transport_routing.sql • scripts/analyze_transport_sequence.py • data/transport_samples",
         nextStep: "manager-queue_ops_escalation_hub → Trace how transit delays cascade into floor intake bottlenecks.",
         auth: {
+          "General Staff": { badge: "Driver Dispatch", cls: "auth-rw", desc: "View assigned stop sequence, verify crate capacity, and confirm pickup/dropoff timestamps within 15-min SLA windows." },
+          "Leadership": { badge: "Route & Audit Control", cls: "auth-exec", desc: "Audit chain-of-custody transit windows, review route efficiency variances, and approve fleet/SLA adjustments." },
           frontline: { badge: "Driver Manifest", cls: "auth-rw", desc: "View assigned stop sequence and confirm pickup/dropoff timestamps (scoped to active route)." },
-          manager: { badge: "Dispatch & SLA", cls: "auth-rw", desc: "Monitor VAN-02 15-minute SLA windows, resequence delayed stops, and coordinate crate capacity." },
           qa: { badge: "Chain-of-Custody", cls: "auth-audit", desc: "Audit transit window compliance and validate foreign-key handoffs between transport and intake." },
           exec: { badge: "Route & Cost Control", cls: "auth-exec", desc: "Review route efficiency variances, missed-window penalties, and fleet utilization." }
         }
@@ -319,8 +322,9 @@
         files: "prototype/manager-queue_ops_escalation_hub.html • sql/daily_ops_governance.sql • scripts/generate_silo_summaries.py",
         nextStep: "Staff Regimens, Roster & Alerts → Close the loop by reviewing donor-staff reallocation.",
         auth: {
+          "General Staff": { badge: "Read-Only Status", cls: "auth-restricted", desc: "View Red/Yellow/Green floor alerts, shift handoff notes, and active donor-flex requests; COPQ financials hidden." },
+          "Leadership": { badge: "Executive & QA Control", cls: "auth-exec", desc: "Full cross-silo visibility including Cost of Poor Quality (COPQ), CAPA sign-offs, regulatory holds, and SOR escalations." },
           frontline: { badge: "Read-Only Status", cls: "auth-restricted", desc: "View Red/Yellow/Green floor alerts and active donor-flex requests; COPQ metrics hidden." },
-          manager: { badge: "Write / Escalate", cls: "auth-rw", desc: "Resolve Yellow/Red floor escalations, trigger donor-department flexing, and log containment actions." },
           qa: { badge: "Governance Sign-Off", cls: "auth-audit", desc: "Approve containment actions, verify root-cause documentation, and clear regulatory holds." },
           exec: { badge: "Executive Control", cls: "auth-exec", desc: "Full cross-silo visibility including Cost of Poor Quality (COPQ), rework labor, and SLA trade-offs." }
         }
@@ -368,7 +372,7 @@
       }
     };
     let selectedMetric = "all";
-    let selectedRole = "frontline";
+    let selectedRole = "General Staff";
     let selectedNode = "roster";
 
     function renderState() {
