@@ -165,10 +165,10 @@
           <label style="display:block; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text); margin-bottom:4px;">1. Simulate Role-Based Authorization</label>
           <p style="font-size:0.83rem; color:var(--muted); margin:0 0 10px 0;">Select authorization role to trace storefront execution level.</p>
           <div class="pill-row" id="rolePills">
-            <button type="button" class="pill" data-role="General Staff">Staff</button>
-            <button type="button" class="pill" data-role="General Staff">Manager</button>
-            <button type="button" class="pill" data-role="Leadership">Quality</button>
-            <button type="button" class="pill" data-role="Leadership">Executive</button>
+            <button type="button" class="pill" data-role="staff">Staff</button>
+            <button type="button" class="pill" data-role="manager">Manager</button>
+            <button type="button" class="pill" data-role="qa">Quality</button>
+            <button type="button" class="pill" data-role="exec">Executive</button>
             <button type="button" class="pill" data-role="clear" style="border-style:dashed; color:var(--muted);">Reset</button>
           </div>
         </div>
@@ -372,39 +372,73 @@
     let selectedRole = "General Staff";
     let selectedNode = "roster";
 
+    const ROLE_CONFIG = {
+      staff: {
+        label: "Frontline Staff (Floor & Checkout)",
+        nodes: ["roster", "service", "transport", "hub"],
+        authKey: "General Staff",
+        hubTitle: "Staff: Live Operations & Checkout Board",
+        hubDesc: "End-of-day pet discharge gates, belongings/meds reconciliation & front-desk scripts (Tab 1)."
+      },
+      manager: {
+        label: "Manager / Ops Lead",
+        nodes: ["hub", "roster", "transport"],
+        authKey: "manager",
+        hubTitle: "manager-queue_ops_escalation_hub (Manager Pulse)",
+        hubDesc: "Shift attendance verification, donor-department flexing & active Yellow/Red hold triage (Tab 2)."
+      },
+      qa: {
+        label: "Quality & Biosecurity Governance",
+        nodes: ["hub", "roster", "service"],
+        authKey: "qa",
+        hubTitle: "Master Governance & Compliance Rollup",
+        hubDesc: "8 Ill. Adm. Code § 25.120 sanitation audits, FPY deviation holds & PRJ-104 charter alignment."
+      },
+      exec: {
+        label: "Senior Executive Leadership",
+        nodes: ["hub", "service"],
+        authKey: "Leadership",
+        hubTitle: "Master Dashboard: Executive SOR Rollup",
+        hubDesc: "Macro throughput, COPQ leakage ($75.00), metric filters & SOR escalation sign-offs (Tab 3)."
+      }
+    };
+
     function renderState() {
       const legendEl = document.getElementById("roleStatusLegend");
       const emptyEl = document.getElementById("emptyRolePrompt");
       const gridEl = document.getElementById("hubSpokeGrid");
 
-      if (!selectedRole) {
+      if (!selectedRole || !ROLE_CONFIG[selectedRole]) {
         if (emptyEl) emptyEl.style.display = "block";
         if (gridEl) gridEl.style.display = "none";
         if (legendEl) legendEl.textContent = "Mode: Unassigned (Select Role)";
         return;
       }
 
+      const cfg = ROLE_CONFIG[selectedRole];
       if (emptyEl) emptyEl.style.display = "none";
       if (gridEl) gridEl.style.display = "grid";
-      if (legendEl) legendEl.textContent = `Active Scope: ${selectedRole}`;
-
-      // Define which module cards render for each role
-      const allowedNodes = selectedRole === "Leadership"
-        ? ["hub", "service", "roster"]
-        : ["roster", "service", "transport"];
+      if (legendEl) legendEl.textContent = `Active Scope: ${cfg.label}`;
 
       document.querySelectorAll(".node").forEach(el => {
         const key = el.dataset.node;
         const mod = MODULES[key];
         if (!mod) return;
 
-        const isAllowed = allowedNodes.includes(key);
+        const isAllowed = cfg.nodes.includes(key);
         el.style.display = isAllowed ? "" : "none";
         el.classList.remove("selected", "dimmed");
         el.classList.toggle("highlighted", isAllowed);
 
+        if (key === "hub") {
+          const titleEl = el.querySelector(".node-title");
+          const descEl = el.querySelector(".node-handoff");
+          if (titleEl) titleEl.textContent = cfg.hubTitle;
+          if (descEl) descEl.textContent = cfg.hubDesc;
+        }
+
         const badgeEl = document.getElementById(`badge-${key}`);
-        const roleInfo = mod.auth[selectedRole] || mod.auth["General Staff"];
+        const roleInfo = mod.auth[selectedRole] || mod.auth[cfg.authKey] || mod.auth["General Staff"];
         if (badgeEl && roleInfo) {
           badgeEl.textContent = roleInfo.badge;
           badgeEl.className = `auth-badge ${roleInfo.cls}`;
