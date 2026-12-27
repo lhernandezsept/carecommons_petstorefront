@@ -53,7 +53,7 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
 * **Automated Multi-Silo Summaries (`scripts/generate_silo_summaries.py`):** Parses daily operational logs to generate three tailored views without manual re-typing:
   1. **1. Staff: Live Operations Board (Checkout, Handoff & Holds):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
   2. **2. Manager: KPI & Quality Pulse:** Flags customer-facing turnaround delays and live progress cutoff alerts.
-  3. **3. Executive: Leadership SOR Rollup:** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
+  3. **3. Senior: Executive Leadership (SOR Rollup):** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
 * **Margin & Quality Governance View ([`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql)):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
 
 ## Live Pet Service Progress & Client Request Module (2026)
