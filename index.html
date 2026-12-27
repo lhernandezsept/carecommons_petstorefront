@@ -404,6 +404,60 @@
           badgeEl.className = `auth-badge ${roleInfo.cls}`;
         }
       });
+    }
+
+    document.getElementById("rolePills").addEventListener("click", e => {
+      const btn = e.target.closest("button.pill");
+      if (!btn) return;
+      document.querySelectorAll("#rolePills .pill").forEach(b => b.classList.remove("role-active"));
+      if (btn.dataset.role === "clear") {
+        selectedRole = null;
+      } else {
+        btn.classList.add("role-active");
+        selectedRole = btn.dataset.role;
+      }
+      renderState();
+    });
+
+    document.querySelectorAll(".node").forEach(el => {
+      const openNode = () => {
+        selectedNode = el.dataset.node;
+        const mod = MODULES[selectedNode];
+        if (mod && mod.protoUrl) {
+          window.location.href = selectedRole
+            ? `${mod.protoUrl}?role=${encodeURIComponent(selectedRole)}`
+            : mod.protoUrl;
+        }
+      };
+      el.addEventListener("click", openNode);
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openNode();
+        }
+      });
+    });
+        if (!mod) return;
+
+        const isAllowed = cfg.nodes.includes(key);
+        el.style.display = isAllowed ? "" : "none";
+        el.classList.remove("selected", "dimmed");
+        el.classList.toggle("highlighted", isAllowed);
+
+        if (key === "hub") {
+          const titleEl = el.querySelector(".node-title");
+          const descEl = el.querySelector(".node-handoff");
+          if (titleEl) titleEl.textContent = cfg.hubTitle;
+          if (descEl) descEl.textContent = cfg.hubDesc;
+        }
+
+        const badgeEl = document.getElementById(`badge-${key}`);
+        const roleInfo = mod.auth[selectedRole] || mod.auth[cfg.authKey] || mod.auth["General Staff"];
+        if (badgeEl && roleInfo) {
+          badgeEl.textContent = roleInfo.badge;
+          badgeEl.className = `auth-badge ${roleInfo.cls}`;
+        }
+      });
     });
 
       const activeMod = MODULES[selectedNode];
