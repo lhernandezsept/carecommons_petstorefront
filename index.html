@@ -328,48 +328,8 @@
       }
     };
 
-      service: {
-        title: "Client & Staff Service Progress",
-        metrics: ["all", "fpy", "capacity", "copq"],
-        protoUrl: "prototype/pet_progress_prototype.html",
-        codeUrl: `${REPO_BASE}/blob/main/prototype/pet_progress_prototype.html`,
-        files: "prototype/pet_progress_prototype.html • sql/service_progress_schema.sql • data/progress_samples",
-        nextStep: "manager-queue_ops_escalation_hub → Inspect how Yellow/Red service flags trigger donor flexing.",
-        auth: {
-          frontline: { badge: "Read / Write Log", cls: "auth-rw", desc: "Log service milestones, check-in timestamps, and raise frontline bottleneck flags." },
-          qa: { badge: "Deviation Hold", cls: "auth-audit", desc: "Place quality holds on incomplete regimens and audit First-Pass Yield (FPY) exceptions." },
-          exec: { badge: "KPI & SLA View", cls: "auth-exec", desc: "Monitor live throughput, queue wait times, and rework labor hours across service lines." }
-        }
-      },
-      transport: {
-        title: "Daily Transport & Driver Dispatch",
-        metrics: ["all", "transport", "copq"],
-        protoUrl: "prototype/driver_route_prototype.html",
-        codeUrl: `${REPO_BASE}/blob/main/sql/07_transport_routing.sql`,
-        files: "prototype/driver_route_prototype.html • sql/07_transport_routing.sql • scripts/analyze_transport_sequence.py • data/transport_samples",
-        nextStep: "manager-queue_ops_escalation_hub → Trace how transit delays cascade into floor intake bottlenecks.",
-        auth: {
-          frontline: { badge: "Driver Manifest", cls: "auth-rw", desc: "View assigned stop sequence and confirm pickup/dropoff timestamps (scoped to active route)." },
-          qa: { badge: "Chain-of-Custody", cls: "auth-audit", desc: "Audit transit window compliance and validate foreign-key handoffs between transport and intake." },
-          exec: { badge: "Route & Cost Control", cls: "auth-exec", desc: "Review route efficiency variances, missed-window penalties, and fleet utilization." }
-        }
-      },
-      hub: {
-        title: "manager-queue_ops_escalation_hub",
-        metrics: ["all", "fpy", "transport", "capacity", "copq"],
-        protoUrl: "prototype/manager-queue_ops_escalation_hub.html",
-        codeUrl: `${REPO_BASE}/blob/main/prototype/manager-queue_ops_escalation_hub.html`,
-        files: "prototype/manager-queue_ops_escalation_hub.html • sql/daily_ops_governance.sql • scripts/generate_silo_summaries.py",
-        nextStep: "Staff Regimens, Roster & Alerts → Close the loop by reviewing donor-staff reallocation.",
-        auth: {
-          frontline: { badge: "Read-Only Status", cls: "auth-restricted", desc: "View Red/Yellow/Green floor alerts and active donor-flex requests; COPQ metrics hidden." },
-          qa: { badge: "Governance Sign-Off", cls: "auth-audit", desc: "Approve containment actions, verify root-cause documentation, and clear regulatory holds." },
-          exec: { badge: "Executive Control", cls: "auth-exec", desc: "Full cross-silo visibility including Cost of Poor Quality (COPQ), rework labor, and SLA trade-offs." }
-        }
-      }
-    };
     let selectedMetric = "all";
-    let selectedRole = "General Staff";
+    let selectedRole = null;
     let selectedNode = "roster";
 
     const ROLE_CONFIG = {
