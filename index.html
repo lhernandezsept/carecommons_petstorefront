@@ -377,15 +377,20 @@
       document.querySelectorAll(".node").forEach(el => {
         const key = el.dataset.node;
         const mod = MODULES[key];
-        const isMatch = mod.metrics.includes(selectedMetric);
+        if (!mod) return;
         el.classList.toggle("selected", key === selectedNode);
-        el.classList.toggle("dimmed", !isMatch);
-        el.classList.toggle("highlighted", selectedMetric !== "all" && isMatch);
         const badgeEl = document.getElementById(`badge-${key}`);
-        const roleInfo = mod.auth[selectedRole];
-        badgeEl.textContent = roleInfo.badge;
-        badgeEl.className = `auth-badge ${roleInfo.cls}`;
+        const roleInfo = mod.auth[selectedRole] || mod.auth["General Staff"];
+        if (badgeEl && roleInfo) {
+          badgeEl.textContent = roleInfo.badge;
+          badgeEl.className = `auth-badge ${roleInfo.cls}`;
+        }
       });
+      const sugModule = document.getElementById("sugModule");
+      if (sugModule && MODULES[selectedNode]) {
+        sugModule.value = MODULES[selectedNode].title;
+      }
+    });
 
       const activeMod = MODULES[selectedNode];
       const roleDetail = activeMod.auth[selectedRole];
