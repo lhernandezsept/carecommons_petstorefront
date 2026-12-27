@@ -158,7 +158,9 @@
         </a>
       </div>
     </section>
-      <div class="control-group">
+      <div class="left-panel-card">
+  <!-- Step 1: Role-Based Authorization (Top Header Strip Inside the Card) -->
+  <div class="controls-header">
         <label>1. Simulate Role-Based Authorization</label>
         <p class="subtitle">Select authorization role to trace storefront execution level.</p>
        <div class="pill-row" id="rolePills">
@@ -167,7 +169,18 @@
   <button type="button" class="pill" data-role="Leadership">Quality</button>
   <button type="button" class="pill" data-role="Leadership">Executive</button>
 </div>
-
+<!-- Step 2: Module Architecture Diagram (Bottom Body Inside the Same Card) -->
+  <div class="diagram-body">
+    <div class="diagram-header">
+      <span>2. Click any module node to inspect repo files and next review steps</span>
+      <div class="legend">
+        <span><i class="dot active"></i> Active</span>
+        <span><i class="dot selected"></i> Selected</span>
+      </div>
+    </div>
+    <!-- Your existing 4 module nodes (.node) stay right here -->
+  </div>
+</div>
     </section>
 
     <main class="workspace">
