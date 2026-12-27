@@ -437,62 +437,6 @@
         }
       });
     });
-        if (!mod) return;
-
-        const isAllowed = cfg.nodes.includes(key);
-        el.style.display = isAllowed ? "" : "none";
-        el.classList.remove("selected", "dimmed");
-        el.classList.toggle("highlighted", isAllowed);
-
-        if (key === "hub") {
-          const titleEl = el.querySelector(".node-title");
-          const descEl = el.querySelector(".node-handoff");
-          if (titleEl) titleEl.textContent = cfg.hubTitle;
-          if (descEl) descEl.textContent = cfg.hubDesc;
-        }
-
-        const badgeEl = document.getElementById(`badge-${key}`);
-        const roleInfo = mod.auth[selectedRole] || mod.auth[cfg.authKey] || mod.auth["General Staff"];
-        if (badgeEl && roleInfo) {
-          badgeEl.textContent = roleInfo.badge;
-          badgeEl.className = `auth-badge ${roleInfo.cls}`;
-        }
-      });
-    });
-
-      const activeMod = MODULES[selectedNode];
-      const roleDetail = activeMod.auth[selectedRole];
-      document.getElementById("inspTitle").textContent = activeMod.title;
-      const inspBadge = document.getElementById("inspRoleBadge");
-      inspBadge.textContent = roleDetail.badge;
-      inspBadge.className = `auth-badge ${roleDetail.cls}`;
-      document.getElementById("inspAuth").textContent = roleDetail.desc;
-      document.getElementById("inspNext").textContent = activeMod.nextStep;
-      document.getElementById("inspFiles").innerHTML = activeMod.files.split(" • ").map(f => `<a href="${REPO_BASE}/blob/main/${f}" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;"><code>${f}</code></a>`).join(" &bull; ");
-      document.getElementById("launchProtoBtn").href = `${activeMod.protoUrl}?role=${selectedRole}&metric=${selectedMetric}`;
-      document.getElementById("viewCodeBtn").href = activeMod.codeUrl;
-      document.getElementById("sugModule").value = activeMod.title;
-    }
-
-    document.getElementById("metricPills").addEventListener("click", e => {
-      if (!e.target.matches("button.pill")) return;
-      document.querySelectorAll("#metricPills .pill").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      selectedMetric = e.target.dataset.metric;
-      renderState();
-    });
-
-    document.getElementById("rolePills").addEventListener("click", e => {
-      if (!e.target.matches("button.pill")) return;
-      document.querySelectorAll("#rolePills .pill").forEach(b => b.classList.remove("role-active"));
-      e.target.classList.add("role-active");
-      selectedRole = e.target.dataset.role;
-      renderState();
-    });
-
-    document.querySelectorAll(".node").forEach(el => {
-      el.addEventListener("click", () => { selectedNode = el.dataset.node; renderState(); });
-    });
 
     const STORAGE_KEY = "ops_navigator_suggestions_v1";
     const loadSuggestions = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } };
