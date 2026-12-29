@@ -230,7 +230,7 @@
           </h2>
           <form id="suggestionForm">
             <select id="sugModule" required>
-              <option value="Staff Regimens, Roster & Alerts">Module 1: Roster &amp; Alerts</option>
+              <option value="2. 24/7 Shift Handoff & Floor Compliance Console">Module 1: Roster &amp; Alerts</option>
               <option value="3. End-to-End Batch & Milestone Traceability System">Module 2: Service Progress</option>
               <option value="Daily Transport & Driver Dispatch">Module 3: Transport Dispatch</option>
               <option value="1. Cross-Functional Deviation Triage & Escalation Hub">Module 4: Escalation Hub</option>
@@ -261,7 +261,7 @@
 
     const MODULES = {
       roster: {
-        title: "Staff Regimens, Roster & Alerts",
+        title: "2. 24/7 Shift Handoff & Floor Compliance Console",
         metrics: ["all", "capacity", "fpy"],
         protoUrl: "prototype/staff-operations_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/prototype/staff-operations_prototype.html`,
@@ -308,10 +308,10 @@
       hub: {
         title: "1. Cross-Functional Deviation Triage & Escalation Hub",
         metrics: ["all", "fpy", "transport", "capacity", "copq"],
-        protoUrl: "prototype/1. Cross-Functional Deviation Triage & Escalation Hub.html",
-        codeUrl: `${REPO_BASE}/blob/main/prototype/1. Cross-Functional Deviation Triage & Escalation Hub.html`,
-        files: "prototype/1. Cross-Functional Deviation Triage & Escalation Hub.html • sql/daily_ops_governance.sql • scripts/generate_silo_summaries.py",
-        nextStep: "Staff Regimens, Roster & Alerts → Close the loop by reviewing donor-staff reallocation.",
+        protoUrl: "prototype/manager-queue_ops_escalation_hub.html",
+        codeUrl: `${REPO_BASE}/blob/main/prototype/manager-queue_ops_escalation_hub.html`,
+        files: "prototype/manager-queue_ops_escalation_hub.html • sql/daily_ops_governance.sql • scripts/generate_silo_summaries.py",
+        nextStep: "2. 24/7 Shift Handoff & Floor Compliance Console → Close the loop by reviewing donor-staff reallocation.",
         auth: {
           "General Staff": { badge: "Read-Only Status", cls: "auth-restricted", desc: "View Red/Yellow/Green floor alerts, shift handoff notes, and active donor-flex requests; COPQ financials hidden." },
           "Leadership": { badge: "Executive & QA Control", cls: "auth-exec", desc: "Full cross-silo visibility including Cost of Poor Quality (COPQ), CAPA sign-offs, regulatory holds, and SOR escalations." },
