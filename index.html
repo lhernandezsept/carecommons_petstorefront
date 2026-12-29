@@ -214,7 +214,7 @@
                 <span class="stage-tag">4. Governance Hub</span>
                 <span class="auth-badge auth-restricted" id="badge-hub">Read-Only Status</span>
               </div>
-              <div class="node-title">manager-queue_ops_escalation_hub</div>
+              <div class="node-title">1. Cross-Functional Deviation Triage & Escalation Hub</div>
               <div class="node-handoff" style="margin-top:8px;">Consolidates Red/Yellow/Green floor status, enforces QA deviation holds, triggers donor-department flexing, and surfaces COPQ trade-offs.</div>
             </div>
             <div class="node-footer"><span>&larr; Reallocates</span><span>Inspect Hub &rarr;</span></div>
@@ -231,9 +231,9 @@
           <form id="suggestionForm">
             <select id="sugModule" required>
               <option value="Staff Regimens, Roster & Alerts">Module 1: Roster &amp; Alerts</option>
-              <option value="Client & Staff Service Progress">Module 2: Service Progress</option>
+              <option value="3. End-to-End Batch & Milestone Traceability System">Module 2: Service Progress</option>
               <option value="Daily Transport & Driver Dispatch">Module 3: Transport Dispatch</option>
-              <option value="manager-queue_ops_escalation_hub">Module 4: Escalation Hub</option>
+              <option value="1. Cross-Functional Deviation Triage & Escalation Hub">Module 4: Escalation Hub</option>
             </select>
             <select id="sugPriority" required>
               <option value="Bottleneck / FPY">Impact: Bottleneck / First-Pass Yield</option>
@@ -266,7 +266,7 @@
         protoUrl: "prototype/staff-operations_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/prototype/staff-operations_prototype.html`,
         files: "prototype/staff-operations_prototype.html • sql/08_staff_shift_regimens.sql • data/daily_ops_log.csv",
-        nextStep: "Client & Staff Service Progress → Verify how shift roster coverage absorbs live floor volume.",
+        nextStep: "3. End-to-End Batch & Milestone Traceability System → Verify how shift roster coverage absorbs live floor volume.",
         auth: {
           "General Staff": { badge: "Read / Shift Ack", cls: "auth-rw", desc: "View assigned shift zones, acknowledge regimen alerts, and coordinate floor coverage. Restricted from SLA policy or billing overrides." },
           "Leadership": { badge: "Full Override", cls: "auth-exec", desc: "Approve overtime thresholds, cross-department donor flexing, out-of-window check-in/out policies, and biosecurity compliance sign-offs." },
@@ -276,12 +276,12 @@
         }
       },
       service: {
-        title: "Client & Staff Service Progress",
+        title: "3. End-to-End Batch & Milestone Traceability System",
         metrics: ["all", "fpy", "capacity", "copq"],
         protoUrl: "prototype/pet_progress_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/prototype/pet_progress_prototype.html`,
         files: "prototype/pet_progress_prototype.html • sql/service_progress_schema.sql • data/progress_samples",
-        nextStep: "manager-queue_ops_escalation_hub → Inspect how Yellow/Red service flags trigger donor flexing.",
+        nextStep: "1. Cross-Functional Deviation Triage & Escalation Hub → Inspect how Yellow/Red service flags trigger donor flexing.",
         auth: {
           "General Staff": { badge: "Read / Write Log", cls: "auth-rw", desc: "Log service milestones, check-in timestamps, mid-service photo updates, and raise frontline bottleneck flags." },
           "Leadership": { badge: "KPI & Deviation Control", cls: "auth-exec", desc: "Monitor live throughput, First-Pass Yield (FPY) exceptions, quality holds, and rework labor hours across service lines." },
@@ -296,7 +296,7 @@
         protoUrl: "prototype/driver_route_prototype.html",
         codeUrl: `${REPO_BASE}/blob/main/sql/07_transport_routing.sql`,
         files: "prototype/driver_route_prototype.html • sql/07_transport_routing.sql • scripts/analyze_transport_sequence.py • data/transport_samples",
-        nextStep: "manager-queue_ops_escalation_hub → Trace how transit delays cascade into floor intake bottlenecks.",
+        nextStep: "1. Cross-Functional Deviation Triage & Escalation Hub → Trace how transit delays cascade into floor intake bottlenecks.",
         auth: {
           "General Staff": { badge: "Driver Dispatch", cls: "auth-rw", desc: "View assigned stop sequence, verify crate capacity, and confirm pickup/dropoff timestamps within 15-min SLA windows." },
           "Leadership": { badge: "Route & Audit Control", cls: "auth-exec", desc: "Audit chain-of-custody transit windows, review route efficiency variances, and approve fleet/SLA adjustments." },
@@ -306,11 +306,11 @@
         }
       },
       hub: {
-        title: "manager-queue_ops_escalation_hub",
+        title: "1. Cross-Functional Deviation Triage & Escalation Hub",
         metrics: ["all", "fpy", "transport", "capacity", "copq"],
-        protoUrl: "prototype/manager-queue_ops_escalation_hub.html",
-        codeUrl: `${REPO_BASE}/blob/main/prototype/manager-queue_ops_escalation_hub.html`,
-        files: "prototype/manager-queue_ops_escalation_hub.html • sql/daily_ops_governance.sql • scripts/generate_silo_summaries.py",
+        protoUrl: "prototype/1. Cross-Functional Deviation Triage & Escalation Hub.html",
+        codeUrl: `${REPO_BASE}/blob/main/prototype/1. Cross-Functional Deviation Triage & Escalation Hub.html`,
+        files: "prototype/1. Cross-Functional Deviation Triage & Escalation Hub.html • sql/daily_ops_governance.sql • scripts/generate_silo_summaries.py",
         nextStep: "Staff Regimens, Roster & Alerts → Close the loop by reviewing donor-staff reallocation.",
         auth: {
           "General Staff": { badge: "Read-Only Status", cls: "auth-restricted", desc: "View Red/Yellow/Green floor alerts, shift handoff notes, and active donor-flex requests; COPQ financials hidden." },
@@ -338,7 +338,7 @@
         label: "Manager / Ops Lead",
         nodes: ["hub", "roster", "transport"],
         authKey: "manager",
-        hubTitle: "manager-queue_ops_escalation_hub (Manager Pulse)",
+        hubTitle: "1. Cross-Functional Deviation Triage & Escalation Hub (Manager Pulse)",
         hubDesc: "Shift attendance verification, donor-department flexing & active Yellow/Red hold triage (Tab 2)."
       },
       qa: {
