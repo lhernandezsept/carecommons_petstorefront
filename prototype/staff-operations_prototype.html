@@ -738,6 +738,103 @@ render();
       breed: "Cocker Spaniel (Adult • 2 yrs)", qaGate: "PASS • Sequenced Stop #2 (On Schedule)"
     }
   ];
+  <!-- === BLOCK 4: ROSTER & DRAWER LOGIC === -->
+<script>
+  let activeZone = "ALL";
+
+  function setZoneFilter(zone, btn) {
+    activeZone = zone;
+    document.querySelectorAll(".zone-pills .pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    renderRoster();
+  }
+
+  function renderRoster() {
+    const medOnly = document.getElementById("medOnlyFilter").checked;
+    const container = document.getElementById("rosterZonesContainer");
+    container.innerHTML = "";
+
+    const visibleZones = activeZone === "ALL"
+      ? ROSTER_ZONES
+      : ROSTER_ZONES.filter(z => z.zone === activeZone);
+
+    visibleZones.forEach(z => {
+      const petsInZone = ROSTER_PETS.filter(p => p.zone === z.zone && (!medOnly || p.medFlagged));
+      if (petsInZone.length === 0) return;
+
+      const groupEl = document.createElement("div");
+      groupEl.className = "zone-group";
+      groupEl.innerHTML = `<div class="zone-bar"><span>${z.label}</span><span class="zone-meta">👤 ${z.staff} • Cap: ${z.cap}</span></div>`;
+
+      petsInZone.forEach(pet => {
+        const row = document.createElement("div");
+        row.className = "pet-row";
+        row.onclick = () => openPetProfile(pet.id);
+
+        const medTag = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
+        const transitBlock = (pet.zone === "Transit" && pet.transitAddress)
+          ? `<div class="transit-line">📍 ${pet.transitAddress}</div>` : "";
+
+        row.innerHTML = `
+          <div class="pet-primary">
+            <div class="pet-title-line">
+              <span class="pet-name">${pet.name} (${pet.id})</span>
+              <span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>
+              ${medTag}
+            </div>
+            <div class="owner-line">💬 <strong>Owner Update:</strong> ${pet.lastOwnerUpdate}</div>
+            ${transitBlock}
+          </div>
+          <span class="profile-btn">Profile ›</span>`;
+        groupEl.appendChild(row);
+      });
+
+      container.appendChild(groupEl);
+    });
+  }
+
+  function openPetProfile(petId) {
+    const pet = ROSTER_PETS.find(p => p.id === petId);
+    if (!pet) return;
+
+    document.getElementById("drawerZoneTag").textContent = `${pet.zone} • ${pet.station}`;
+    document.getElementById("drawerPetTitle").textContent = `${pet.name} (${pet.id})`;
+
+    const transitBox = pet.transitAddress
+      ? `<div class="detail-box"><h4>Transit Dispatch Address</h4><div>📍 ${pet.transitAddress}</div></div>` : "";
+
+    document.getElementById("drawerContent").innerHTML = `
+      <div class="detail-box">
+        <h4>Identity &amp; Physical Specs</h4>
+        <div><strong>Breed / Stage:</strong> ${pet.breed}</div>
+        <div><strong>Recorded Weight:</strong> ${pet.weight.toFixed(1)} lbs</div>
+      </div>
+      <div class="detail-box ${pet.medFlagged ? 'alert' : ''}">
+        <h4>Medication &amp; Handling Protocol</h4>
+        <div>${pet.medSummary}</div>
+      </div>
+      <div class="detail-box">
+        <h4>Latest Owner Communication</h4>
+        <div>${pet.lastOwnerUpdate}</div>
+      </div>
+      ${transitBox}
+      <div class="detail-box">
+        <h4>Illinois 8 Ill. Adm. Code § 25.120 Audit Gate</h4>
+        <div>${pet.qaGate}</div>
+      </div>`;
+
+    document.getElementById("profileBackdrop").style.display = "block";
+    document.getElementById("petProfileDrawer").classList.add("open");
+  }
+
+  function closePetProfile() {
+    document.getElementById("profileBackdrop").style.display = "none";
+    document.getElementById("petProfileDrawer").classList.remove("open");
+  }
+
+  document.addEventListener("DOMContentLoaded", renderRoster);
+</script>
+
 </script>
  
 </body>
