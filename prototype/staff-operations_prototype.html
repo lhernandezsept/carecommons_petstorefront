@@ -506,6 +506,17 @@ function focusVanStop(lat, lng, seq) {
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Transportation')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">🚐 In Transit (Van #02)</button>
       </div>
 
+<!-- === PLAY PEN PACK CLUSTERS CONTAINER === -->
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:14px 0 10px;">
+  <span style="font-size:0.82rem; color:#475569; font-weight:600;">Visual Play Pen Pack Clusters • Tap any pet chip for full profile</span>
+  <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:5px 10px; border-radius:8px; cursor:pointer;">
+    <input type="checkbox" id="medOnlyFilter" onchange="renderRoster()" />
+    <span>💊 Med-Flagged Only</span>
+  </label>
+</div>
+<div id="rosterZonesContainer" class="pack-grid"></div>
+
+
 <!-- === PLAY PEN PACK CLUSTERS WITH ZONE PILL FILTERING === -->
 <script>
   let activePackZone = "ALL";
