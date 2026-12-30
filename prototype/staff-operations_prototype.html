@@ -567,7 +567,7 @@ function focusVanStop(lat, lng, seq) {
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">
           <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">4. Services:</span>
-          <button type="button" class="roster-filter-pill" data-mode="SVC:Transit" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46;">🚐 Transit (3)</button>
+          <button type="button" class="roster-filter-pill" data-mode="SVC:Transit" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46;">🚐 Transportation (3)</button>
           <button type="button" class="roster-filter-pill" data-mode="SVC:Grooming" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #fbcfe8; background:#fdf2f8; color:#9d174d;">✂️ Grooming (1)</button>
           <button type="button" class="roster-filter-pill" data-mode="SVC:Boarding" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #fde68a; background:#fffbeb; color:#92400e;">🛏️ Boarding (4)</button>
           <button type="button" class="roster-filter-pill" data-mode="SVC:Daycare" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #bae6fd; background:#f0f9ff; color:#0369a1;">🐾 Daycare (24)</button>
@@ -595,7 +595,7 @@ let rosterSearchQuery = "";
     { zone: "Puppy Pen", label: "Puppy Pen • Under 1 Yr Group", staff: "Maya R.", relief: "Elena S. @ 01:30 PM (Afternoon Nap/Play)", cap: "4/6", tasksDone: 1, tasksTotal: 2, nextTask: "11:30 AM potty break & socialization log" },
     { zone: "Quiet Suites", label: "Quiet Suites • Med & Isolation", staff: "Maya R.", relief: "Devon T. @ 12:00 PM (1 PM Apoquel Handoff)", cap: "1/4", tasksDone: 2, tasksTotal: 2, nextTask: "1:00 PM Apoquel dose & post-lunch photo" },
     { zone: "Grooming", label: "Grooming • Bath & Trim Bays", staff: "Maya R.", relief: "Elena S. @ 01:30 PM (Bay Reset & Pickup)", cap: "1/3", tasksDone: 1, tasksTotal: 2, nextTask: "Low-heat coat dry & blueberry facial finish" },
-    { zone: "Transit", label: "Transit Airlock Bay • Van #02 (RTE-2026-02)", staff: "Carlos M.", relief: "Carlos M. @ 03:30 PM (PM Return Route)", cap: "3/6 Crates", tasksDone: 2, tasksTotal: 4, nextTask: "Stage Van #02 dogs in Rear Airlock Bay (No Walk-In Lobby)" }
+    { zone: "Transit", label: "Transportation Airlock Bay • Van #02 (RTE-2026-02)", staff: "Carlos M.", relief: "Carlos M. @ 03:30 PM (PM Return Route)", cap: "3/6 Crates", tasksDone: 2, tasksTotal: 4, nextTask: "Stage Van #02 dogs in Rear Airlock Bay (No Walk-In Lobby)" }
   ];
 
   const ROSTER_PETS = [
@@ -713,7 +713,7 @@ let rosterSearchQuery = "";
       "Daycare":  ["🐾 Daycare",  "#e0f2fe", "#0369a1", "#bae6fd"],
       "Boarding": ["🛏️ Boarding", "#fef3c7", "#92400e", "#fde68a"],
       "Grooming": ["✂️ Grooming", "#fce7f3", "#9d174d", "#fbcfe8"],
-      "Transit":  ["🚐 Transit",  "#d1fae5", "#065f46", "#a7f3d0"]
+      "Transit":  ["🚐 Transportation",  "#d1fae5", "#065f46", "#a7f3d0"]
     };
     const [lbl, bg, col, brd] = map[cat] || ["🐾 Daycare", "#f1f5f9", "#334155", "#cbd5e1"];
     return `<span style="font-size:0.71rem; font-weight:700; background:${bg}; color:${col}; border:1px solid ${brd}; padding:2px 7px; border-radius:6px;">${lbl}</span>`;
@@ -854,13 +854,13 @@ let rosterSearchQuery = "";
     petTitle.textContent = `${pet.name} (${pet.id})`;
 
     const addrBox = pet.transitAddress
-      ? `<div class="detail-box"><h4>Transit Dispatch Address</h4><div>📍 ${pet.transitAddress}</div></div>`
+      ? `<div class="detail-box"><h4>Transportation Dispatch Address</h4><div>📍 ${pet.transitAddress}</div></div>`
       : "";
 
     content.innerHTML = `
       <div class="detail-box">
         <h4>Identity &amp; Physical Specs</h4>
-        <div><strong>Service Plan:</strong> ${pet.serviceCategory} (<code>${pet.serviceId}</code>)</div>
+        <div><strong>Service Plan:</strong> ${pet.serviceCategory === "Transit" ? "Transportation" : pet.serviceCategory} (<code>${pet.serviceId}</code>)</div>
         <div><strong>Breed / Stage:</strong> ${pet.breed}</div>
         <div><strong>Recorded Weight:</strong> ${pet.weight.toFixed(1)} lbs</div>
       </div>
