@@ -509,7 +509,7 @@ function focusVanStop(lat, lng, seq) {
     <div id="storefront-quick-filter-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;">
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'ALL')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #1e293b; background:#1e293b; color:#fff;">Group Overview</button>
-    <button class="pill" onclick="setRosterMode(\'AZ\', this)">A–Z Directory (32)</button>
+    <button class="pill" onclick="setRosterMode(\'AZ\', this)">Search Directory A–Z</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard A')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard A</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard B')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard B</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard C')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard C</button>
@@ -521,10 +521,13 @@ function focusVanStop(lat, lng, seq) {
 <!-- === PLAY PEN PACK CLUSTERS CONTAINER === -->
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:14px 0 10px;">
   <span style="font-size:0.82rem; color:#475569; font-weight:600;">Visual Play Pen Pack Clusters • Tap any pet chip for full profile</span>
-  <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:5px 10px; border-radius:8px; cursor:pointer;">
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <input type="search" id="petRosterSearch" placeholder="🔍 Search pet name or ID..." oninput="handleRosterSearch(this.value)" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.8rem; min-width:190px; background:#fff;" />
+    <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:5px 10px; border-radius:8px; cursor:pointer;">
     <input type="checkbox" id="medOnlyFilter" onchange="renderRoster()" />
     <span>💊 Med-Flagged Only</span>
   </label>
+  </div>
 </div>
 <div id="rosterZonesContainer" class="pack-grid"></div>
 
@@ -532,6 +535,12 @@ function focusVanStop(lat, lng, seq) {
 <!-- === PLAY PEN PACK CLUSTERS WITH ZONE PILL FILTERING === -->
 <script>
   let activePackZone = "ALL";
+let rosterSearchQuery = "";
+
+  function handleRosterSearch(val) {
+    rosterSearchQuery = (val || "").trim().toLowerCase();
+    renderRoster();
+  }
 
   const ROSTER_ZONES = [
     { zone: "Yard A", label: "Yard A • Small / Senior Pen", staff: "Maya R.", cap: "2/8", tasksDone: 2, tasksTotal: 3, nextTask: "12:00 PM Rimadyl + Noon Sanitation" },
@@ -563,7 +572,7 @@ function focusVanStop(lat, lng, seq) {
 
   function normalizePillToZone(rawText) {
     const t = (rawText || "").toLowerCase();
-    if (t.includes("a–z") || t.includes("a-z") || t.includes("directory")) return "AZ";
+    if (t.includes("search directory") || t.includes("a–z") || t.includes("a-z") || t.includes("directory")) return "AZ";
     if (t.includes("group overview") || t.includes("all")) return "ALL";
     if (t.includes("yard a")) return "Yard A";
     if (t.includes("yard b")) return "Yard B";
@@ -584,7 +593,7 @@ function focusVanStop(lat, lng, seq) {
     // MODE A: Flat Alphabetical Directory (A-Z)
     if (activePackZone === "AZ") {
       const sortedPets = ROSTER_PETS
-        .filter(pet => !medOnly || pet.medFlagged)
+        .filter(pet => (!medOnly || pet.medFlagged) && (!rosterSearchQuery || pet.name.toLowerCase().includes(rosterSearchQuery) || pet.id.toLowerCase().includes(rosterSearchQuery) || pet.zone.toLowerCase().includes(rosterSearchQuery)))
         .slice()
         .sort((a, b) => a.name.localeCompare(b.name));
 
@@ -593,7 +602,7 @@ function focusVanStop(lat, lng, seq) {
       dirCard.style.gridColumn = "1 / -1";
       dirCard.innerHTML = `
         <div class="zone-bar" style="cursor:pointer;" title="Click to focus/unfocus this play pen" onclick="focusZoneCluster('${z.zone}')">
-          <span>🔤 Alphabetical Pet Directory (A–Z)</span>
+          <span>🔍 Search Directory (A–Z)</span>
           <span class="zone-meta">${sortedPets.length} Active Pets Shown</span>
         </div>
       `;
@@ -632,7 +641,7 @@ function focusVanStop(lat, lng, seq) {
       : ROSTER_ZONES.filter(z => z.zone === activePackZone);
 
     visibleZones.forEach(z => {
-      const pets = ROSTER_PETS.filter(pet => pet.zone === z.zone && (!medOnly || pet.medFlagged));
+      const pets = ROSTER_PETS.filter(pet => pet.zone === z.zone && (!medOnly || pet.medFlagged) && (!rosterSearchQuery || pet.name.toLowerCase().includes(rosterSearchQuery) || pet.id.toLowerCase().includes(rosterSearchQuery) || pet.zone.toLowerCase().includes(rosterSearchQuery)));
       if (!pets.length) return;
 
       const pct = Math.round((z.tasksDone / z.tasksTotal) * 100);
@@ -721,7 +730,7 @@ function focusVanStop(lat, lng, seq) {
     activePackZone = (activePackZone === zoneName) ? "ALL" : zoneName;
     document.querySelectorAll("button").forEach(btn => {
       const label = (btn.innerText || "").trim();
-      if (/^(Group Overview|A–Z Directory|A-Z Directory|All|Yard A|Yard B|Yard C|Puppy Pen|Suites|.*Transit)/i.test(label)) {
+      if (/^(Group Overview|Search Directory A–Z|Search Directory A–Z|All|Yard A|Yard B|Yard C|Puppy Pen|Suites|.*Transit)/i.test(label)) {
         const mapped = normalizePillToZone(label);
         btn.classList.toggle("active", mapped === activePackZone);
       }
