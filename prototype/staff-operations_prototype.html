@@ -497,7 +497,8 @@ function focusVanStop(lat, lng, seq) {
 
     <div id="storefront-quick-filter-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;">
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'ALL')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #1e293b; background:#1e293b; color:#fff;">All (32)</button>
+        <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'ALL')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #1e293b; background:#1e293b; color:#fff;">Group Overview</button>
+    <button class="pill" onclick="setRosterMode(\'AZ\', this)">A–Z Directory (32)</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard A')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard A</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard B')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard B</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard C')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard C</button>
@@ -542,9 +543,17 @@ function focusVanStop(lat, lng, seq) {
     { id: "PET-219", name: "Milo", zone: "Transit", station: "VAN-02 • CRATE-03", weight: 28.5, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:30 AM — Ready on porch.", transitAddress: "2714 N Milwaukee Ave, Chicago, IL 60647", breed: "Cocker Spaniel", qaGate: "PASS • Stop #2" }
   ];
 
+  function setRosterMode(mode, btn) {
+    activePackZone = mode;
+    document.querySelectorAll(".pill, [data-zone-pill]").forEach(el => el.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderRoster();
+  }
+
   function normalizePillToZone(rawText) {
     const t = (rawText || "").toLowerCase();
-    if (t.includes("all")) return "ALL";
+    if (t.includes("a–z") || t.includes("a-z") || t.includes("directory")) return "AZ";
+    if (t.includes("group overview") || t.includes("all")) return "ALL";
     if (t.includes("yard a")) return "Yard A";
     if (t.includes("yard b")) return "Yard B";
     if (t.includes("yard c")) return "Yard C";
@@ -561,6 +570,51 @@ function focusVanStop(lat, lng, seq) {
     if (!container) return;
     container.innerHTML = "";
 
+    // MODE A: Flat Alphabetical Directory (A-Z)
+    if (activePackZone === "AZ") {
+      const sortedPets = ROSTER_PETS
+        .filter(pet => !medOnly || pet.medFlagged)
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      const dirCard = document.createElement("div");
+      dirCard.className = "zone-group";
+      dirCard.style.gridColumn = "1 / -1";
+      dirCard.innerHTML = `
+        <div class="zone-bar">
+          <span>🔤 Alphabetical Pet Directory (A–Z)</span>
+          <span class="zone-meta">${sortedPets.length} Active Pets Shown</span>
+        </div>
+      `;
+
+      sortedPets.forEach(pet => {
+        const row = document.createElement("div");
+        row.className = "pet-row";
+        row.onclick = () => openPetProfile(pet.id);
+        const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
+        const zoneTag = `<span class="weight-tag" style="background:#e0e7ff;color:#1e3a8a;">📍 ${pet.zone}</span>`;
+        const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">🚐 ${pet.transitAddress}</div>` : "";
+        row.innerHTML = `
+          <div class="pet-primary">
+            <div class="pet-title-line">
+              <span class="pet-name">${pet.name} (${pet.id})</span>
+              ${zoneTag}
+              <span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>
+              ${med}
+            </div>
+            <div class="owner-line">💬 ${pet.lastOwnerUpdate}</div>
+            ${addr}
+          </div>
+          <span class="profile-btn">Profile ›</span>
+        `;
+        dirCard.appendChild(row);
+      });
+
+      container.appendChild(dirCard);
+      return;
+    }
+
+    // MODE B: Group Overview (All Play Pen Clusters) or Single Zone Filter
     const visibleZones = activePackZone === "ALL"
       ? ROSTER_ZONES
       : ROSTER_ZONES.filter(z => z.zone === activePackZone);
@@ -603,17 +657,6 @@ function focusVanStop(lat, lng, seq) {
       container.appendChild(card);
     });
   }
-
-  // Listen for clicks on any of your existing zone filter pills
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const label = btn.innerText || "";
-    if (/^(All|Yard A|Yard B|Yard C|Puppy Pen|Suites|.*Transit)/i.test(label.trim())) {
-      activePackZone = normalizePillToZone(label);
-      renderRoster();
-    }
-  });
 
   function openPetProfile(id) {
     const pet = ROSTER_PETS.find(x => x.id === id);
