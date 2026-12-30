@@ -528,6 +528,7 @@ function focusVanStop(lat, lng, seq) {
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'ALL')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #1e293b; background:#1e293b; color:#fff;">Group Overview</button>
     <button class="pill" onclick="setRosterMode(\'AZ\', this)">Search Directory A–Z</button>
+    <button type="button" class="pill" data-med-pill="true" style="border-color:#fca5a5; color:#991b1b; background:#fef2f2;" onclick="setRosterMode('MED', this)">💊 Med Flag (9)</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard A')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard A</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard B')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard B</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Yard C')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard C</button>
@@ -541,7 +542,7 @@ function focusVanStop(lat, lng, seq) {
   <span style="font-size:0.82rem; color:#475569; font-weight:600;">Visual Play Pen Pack Clusters • Tap any pet chip for full profile</span>
   <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
     <input type="search" id="petRosterSearch" placeholder="🔍 Search pet name or ID..." oninput="handleRosterSearch(this.value)" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.8rem; min-width:190px; background:#fff;" />
-    <button type="button" id="medOnlyFilter" data-active="false" onclick="toggleMedOnlyFilter(this, event)" style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:#991b1b; background:#fef2f2; border:1px solid #fca5a5; padding:5px 12px; border-radius:999px; cursor:pointer; transition:all 0.15s ease;">💊 Med-Flagged Only</button>
+    
   </div>
 </div>
 <div id="rosterZonesContainer" class="pack-grid"></div>
@@ -610,6 +611,7 @@ let rosterSearchQuery = "";
 
   function normalizePillToZone(rawText) {
     const t = (rawText || "").toLowerCase();
+    if (t.includes("med flag")) return "MED";
     if (t.includes("search directory") || t.includes("a–z") || t.includes("a-z") || t.includes("directory")) return "AZ";
     if (t.includes("group overview") || t.includes("all")) return "ALL";
     if (t.includes("yard a")) return "Yard A";
@@ -634,7 +636,7 @@ let rosterSearchQuery = "";
 
   function renderRoster() {
     const medFilter = document.getElementById("medOnlyFilter");
-    const medOnly = medFilter ? medFilter.getAttribute("data-active") === "true" : false;
+    const medOnly = (activePackZone === "MED") || (medFilter ? medFilter.getAttribute("data-active") === "true" : false);
     const container = document.getElementById("rosterZonesContainer");
     if (!container) return;
     container.innerHTML = "";
@@ -689,7 +691,7 @@ let rosterSearchQuery = "";
     }
 
     // MODE B: Group Overview (All Play Pen Clusters) or Single Zone Filter
-    const visibleZones = activePackZone === "ALL"
+    const visibleZones = (activePackZone === "ALL" || activePackZone === "MED")
       ? ROSTER_ZONES
       : ROSTER_ZONES.filter(z => z.zone === activePackZone);
 
