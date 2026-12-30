@@ -272,41 +272,48 @@ function focusVanStop(lat, lng, seq) {
   if (vanMap) vanMap.setView([lat, lng], 15);
 }
 </script>
-  <!-- === BLOCK 2: ROSTER & DRAWER CSS === -->
+
 <style>
-  .roster-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-top: 16px; }
-  .roster-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .roster-header h2 { margin: 0; font-size: 1.05rem; color: #0f172a; }
-  .roster-sub { margin: 2px 0 0; font-size: 0.82rem; color: #64748b; }
-  .med-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
-  .zone-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; }
-  .pill { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .zone-group { border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
-  .zone-bar { background: #f8fafc; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; color: #1e293b; border-bottom: 1px solid #e2e8f0; }
-  .zone-meta { font-weight: 500; color: #475569; }
-  .pet-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
-  .pet-row:last-child { border-bottom: none; }
-  .pet-row:hover { background: #f8fafc; }
-  .pet-primary { display: flex; flex-direction: column; gap: 4px; }
-  .pet-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .pet-name { font-weight: 700; font-size: 0.92rem; color: #0f172a; }
-  .weight-tag { font-size: 0.75rem; font-weight: 600; background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 6px; }
-  .med-badge { font-size: 0.74rem; font-weight: 700; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 2px 8px; border-radius: 6px; }
-  .owner-line { font-size: 0.78rem; color: #475569; }
-  .transit-line { font-size: 0.78rem; font-weight: 600; color: #0369a1; background: #f0f9ff; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-top: 2px; }
-  .profile-btn { font-size: 0.78rem; font-weight: 600; color: #2563eb; white-space: nowrap; }
-  .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 998; }
-  .pet-drawer { position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100vh; background: #fff; box-shadow: -4px 0 20px rgba(15, 23, 42, 0.15); z-index: 999; transition: right 0.25s ease; display: flex; flex-direction: column; }
-  .pet-drawer.open { right: 0; }
-  .drawer-header { padding: 16px 18px; background: #0f172a; color: #fff; display: flex; justify-content: space-between; align-items: flex-start; }
-  .drawer-eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; }
-  .drawer-header h3 { margin: 4px 0 0; font-size: 1.1rem; }
-  .close-btn { background: transparent; border: 1px solid #475569; color: #fff; border-radius: 6px; padding: 4px 9px; cursor: pointer; }
-  .drawer-body { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-  .detail-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 0.85rem; }
-  .detail-box h4 { margin: 0 0 6px; font-size: 0.78rem; text-transform: uppercase; color: #64748b; }
-  .detail-box.alert { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .zone-group {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .zone-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .zone-meta { font-size: 0.76rem; font-weight: 600; color: #475569; background: #f1f5f9; padding: 3px 8px; border-radius: 999px; }
+  .pet-row {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 9px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.1s ease;
+  }
+  .pet-row:hover { border-color: #2563eb; background: #eff6ff; }
 </style>
 
 </head>
@@ -444,6 +451,17 @@ function focusVanStop(lat, lng, seq) {
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Med & Grooming')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Suites / Groom</button>
         <button type="button" class="zone-pill-btn" onclick="selectZonePill(this, 'Transportation')" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">🚐 In Transit (Van #02)</button>
       </div>
+
+<!-- === PLAY PEN PACK CLUSTERS === -->
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0;">
+  <span style="font-size:0.82rem; color:#475569; font-weight:600;">Visual Play Pen Clusters • Tap any pet chip for full profile</span>
+  <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:5px 10px; border-radius:8px; cursor:pointer;">
+    <input type="checkbox" id="medOnlyFilter" onchange="renderRoster()" />
+    <span>💊 Med-Flagged Only</span>
+  </label>
+</div>
+<div id="rosterZonesContainer" class="pack-grid"></div>
+
       <input type="search" id="storefront-pet-search" oninput="filterRosterByText(this.value)" placeholder="🔍 Search pet, PET-ID, or med flag..." style="min-width:220px; flex:1; max-width:300px; padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:12.5px; background:#fff;" />
     </div>
       <div id="vanLiveDrawer" style="display:block;background:#f8fafc;border:1.5px solid #7c3aed;border-radius:10px;padding:14px;margin-bottom:1rem;">
@@ -566,42 +584,6 @@ function render() {
     <div class="card" style="margin:0; grid-column: 1 / -1;">
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;">
         <span>${filter === 'ALL' ? '👷 Floor Shift Completion' : '👷 ' + filter + ' Progress'}</span>
-        <!-- === BLOCK 1: LIVE OPERATIONAL ROSTER & PROFILE DRAWER HTML === -->
-<section class="roster-card" aria-label="Live Operational Roster">
-  <div class="roster-header">
-    <div>
-      <h2>📋 Live Operational Roster</h2>
-      <p class="roster-sub">Delegated Zones &amp; Pens • Tap any pet for full clinical &amp; owner profile</p>
-    </div>
-    <label class="med-toggle">
-      <input type="checkbox" id="medOnlyFilter" onchange="renderRoster()" />
-      <span>💊 Med-Flagged Only</span>
-    </label>
-  </div>
-
-  <div class="zone-pills" id="zonePills" role="tablist">
-    <button class="pill active" onclick="setZoneFilter('ALL', this)">All Zones</button>
-    <button class="pill" onclick="setZoneFilter('Yard A', this)">Yard A (≤25 lb)</button>
-    <button class="pill" onclick="setZoneFilter('Yard B', this)">Yard B (26–60 lb)</button>
-    <button class="pill" onclick="setZoneFilter('Quiet Suites', this)">Quiet Suites</button>
-    <button class="pill" onclick="setZoneFilter('Transit', this)">🚐 Transit</button>
-  </div>
-
-  <div id="rosterZonesContainer"></div>
-</section>
-
-<div class="drawer-backdrop" id="profileBackdrop" onclick="closePetProfile()"></div>
-<aside class="pet-drawer" id="petProfileDrawer" aria-hidden="true">
-  <div class="drawer-header">
-    <div>
-      <span class="drawer-eyebrow" id="drawerZoneTag">ZONE • STATION</span>
-      <h3 id="drawerPetTitle">Pet Name (PET-000)</h3>
-    </div>
-    <button class="close-btn" onclick="closePetProfile()" aria-label="Close profile">✕</button>
-  </div>
-  <div class="drawer-body" id="drawerContent"></div>
-</aside>
-
         <span>${doneCount}/${visible.length} (${pct}%)</span>
       </div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:${pct}%;"></div></div>
@@ -715,164 +697,7 @@ render();
     </div>
   </div>
 
- <!-- === BLOCK 3: ROSTER DATA === -->
-<script>
-  const ROSTER_ZONES = [
-    { zone: "Yard A", label: "Yard A • Small / Senior Pen", staff: "Maya R.", cap: "2/8" },
-    { zone: "Yard B", label: "Yard B • Medium Active Pen", staff: "Devon T.", cap: "1/12" },
-    { zone: "Quiet Suites", label: "Quiet Suites • Med & Grooming", staff: "Maya R.", cap: "1/4" },
-    { zone: "Transit", label: "Transit • Van #02 (RTE-2026-02)", staff: "Carlos M.", cap: "2/6 Crates" }
-  ];
-
-  const ROSTER_PETS = [
-    {
-      id: "PET-503", name: "Mateo", zone: "Yard A", station: "RUN-SM-01",
-      weight: 18.0, medFlagged: true,
-      medSummary: "Rimadyl 25mg (Oral) @ 12:00 PM • Mobility ramp required",
-      lastOwnerUpdate: "07:45 AM — \"Slept well; ate 100% breakfast before drop-off.\"",
-      transitAddress: null,
-      breed: "Dachshund Mix (Senior • 11 yrs)", qaGate: "PASS • Rabies valid thru 2027-08-14"
-    },
-    {
-      id: "PET-501", name: "Barnaby", zone: "Yard A", station: "RUN-SM-02",
-      weight: 22.4, medFlagged: false,
-      medSummary: "No active medications",
-      lastOwnerUpdate: "08:15 AM — \"Approved Dremel nail grind add-on for afternoon.\"",
-      transitAddress: null,
-      breed: "French Bulldog (Adult • 4 yrs)", qaGate: "PASS • Group housing consent verified"
-    },
-    {
-      id: "PET-112", name: "Toby", zone: "Yard B", station: "YARD-B-04",
-      weight: 46.5, medFlagged: true,
-      medSummary: "Trazodone 100mg (PRN Thunder/Barrier) • Late check-in (+45m)",
-      lastOwnerUpdate: "08:40 AM — \"Running 45 mins behind due to Kennedy Expy traffic.\"",
-      transitAddress: null,
-      breed: "Australian Shepherd (Adult • 3 yrs)", qaGate: "HOLD CLEARED • Manager override logged"
-    },
-    {
-      id: "PET-504", name: "Cleo", zone: "Quiet Suites", station: "SUITE-02",
-      weight: 14.2, medFlagged: true,
-      medSummary: "Apoquel 5.4mg @ 01:00 PM • Keep isolated from high-energy groups",
-      lastOwnerUpdate: "09:10 AM — \"Please send a quick photo after lunch check-in.\"",
-      transitAddress: null,
-      breed: "Cavalier King Charles (Adult • 5 yrs)", qaGate: "PASS • Quiet suite isolation active"
-    },
-    {
-      id: "PET-084", name: "Bella", zone: "Transit", station: "VAN-02 • CRATE-01",
-      weight: 34.0, medFlagged: true,
-      medSummary: "Gabapentin 100mg given 1 hr prior to van boarding",
-      lastOwnerUpdate: "07:20 AM — \"Gate code is #4419 for afternoon drop-off.\"",
-      transitAddress: "3842 N Kedzie Ave, Chicago, IL 60618 (Irving Park)",
-      breed: "Beagle Mix (Adult • 6 yrs)", qaGate: "PASS • Early pickup 4:00 PM window locked"
-    },
-    {
-      id: "PET-219", name: "Milo", zone: "Transit", station: "VAN-02 • CRATE-03",
-      weight: 28.5, medFlagged: false,
-      medSummary: "No active medications",
-      lastOwnerUpdate: "07:30 AM — \"Ready on front porch by 8:00 AM.\"",
-      transitAddress: "2714 N Milwaukee Ave, Chicago, IL 60647 (Logan Square)",
-      breed: "Cocker Spaniel (Adult • 2 yrs)", qaGate: "PASS • Sequenced Stop #2 (On Schedule)"
-    }
-  ];
-  <!-- === BLOCK 4: ROSTER & DRAWER LOGIC === -->
-<script>
-  let activeZone = "ALL";
-
-  function setZoneFilter(zone, btn) {
-    activeZone = zone;
-    document.querySelectorAll(".zone-pills .pill").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    renderRoster();
-  }
-
-  function renderRoster() {
-    const medOnly = document.getElementById("medOnlyFilter").checked;
-    const container = document.getElementById("rosterZonesContainer");
-    container.innerHTML = "";
-
-    const visibleZones = activeZone === "ALL"
-      ? ROSTER_ZONES
-      : ROSTER_ZONES.filter(z => z.zone === activeZone);
-
-    visibleZones.forEach(z => {
-      const petsInZone = ROSTER_PETS.filter(p => p.zone === z.zone && (!medOnly || p.medFlagged));
-      if (petsInZone.length === 0) return;
-
-      const groupEl = document.createElement("div");
-      groupEl.className = "zone-group";
-      groupEl.innerHTML = `<div class="zone-bar"><span>${z.label}</span><span class="zone-meta">👤 ${z.staff} • Cap: ${z.cap}</span></div>`;
-
-      petsInZone.forEach(pet => {
-        const row = document.createElement("div");
-        row.className = "pet-row";
-        row.onclick = () => openPetProfile(pet.id);
-
-        const medTag = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
-        const transitBlock = (pet.zone === "Transit" && pet.transitAddress)
-          ? `<div class="transit-line">📍 ${pet.transitAddress}</div>` : "";
-
-        row.innerHTML = `
-          <div class="pet-primary">
-            <div class="pet-title-line">
-              <span class="pet-name">${pet.name} (${pet.id})</span>
-              <span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>
-              ${medTag}
-            </div>
-            <div class="owner-line">💬 <strong>Owner Update:</strong> ${pet.lastOwnerUpdate}</div>
-            ${transitBlock}
-          </div>
-          <span class="profile-btn">Profile ›</span>`;
-        groupEl.appendChild(row);
-      });
-
-      container.appendChild(groupEl);
-    });
-  }
-
-  function openPetProfile(petId) {
-    const pet = ROSTER_PETS.find(p => p.id === petId);
-    if (!pet) return;
-
-    document.getElementById("drawerZoneTag").textContent = `${pet.zone} • ${pet.station}`;
-    document.getElementById("drawerPetTitle").textContent = `${pet.name} (${pet.id})`;
-
-    const transitBox = pet.transitAddress
-      ? `<div class="detail-box"><h4>Transit Dispatch Address</h4><div>📍 ${pet.transitAddress}</div></div>` : "";
-
-    document.getElementById("drawerContent").innerHTML = `
-      <div class="detail-box">
-        <h4>Identity &amp; Physical Specs</h4>
-        <div><strong>Breed / Stage:</strong> ${pet.breed}</div>
-        <div><strong>Recorded Weight:</strong> ${pet.weight.toFixed(1)} lbs</div>
-      </div>
-      <div class="detail-box ${pet.medFlagged ? 'alert' : ''}">
-        <h4>Medication &amp; Handling Protocol</h4>
-        <div>${pet.medSummary}</div>
-      </div>
-      <div class="detail-box">
-        <h4>Latest Owner Communication</h4>
-        <div>${pet.lastOwnerUpdate}</div>
-      </div>
-      ${transitBox}
-      <div class="detail-box">
-        <h4>Illinois 8 Ill. Adm. Code § 25.120 Audit Gate</h4>
-        <div>${pet.qaGate}</div>
-      </div>`;
-
-    document.getElementById("profileBackdrop").style.display = "block";
-    document.getElementById("petProfileDrawer").classList.add("open");
-  }
-
-  function closePetProfile() {
-    document.getElementById("profileBackdrop").style.display = "none";
-    document.getElementById("petProfileDrawer").classList.remove("open");
-  }
-
-  document.addEventListener("DOMContentLoaded", renderRoster);
-</script>
-
-</script>
- 
+  
 </body>
 </html>
 <script>
