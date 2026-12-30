@@ -598,6 +598,8 @@ window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex
         panel.innerHTML += '<div style="max-width:1100px; margin:20px auto 32px; padding:20px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; font-family:-apple-system,BlinkMacSystemFont,sans-serif;">     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">       <div>         <strong style="font-size:16px; color:#0f172a;">⏱️ Shift Attendance &amp; Timecard Verification (<code>vw_staff_attendance_compliance</code>)</strong>         <div style="font-size:12.5px; color:#475569;">Cross-checks scheduled roster assignments against POS clock-in/out punches &amp; Illinois ODRISA meal-break rules (&ge;20 mins).</div>       </div>       <span style="background:#dcfce7; color:#166534; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;">4/4 Shifts Verified • MGR-01 Sign-Off</span>     </div>     <div style="overflow-x:auto;">       <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">         <thead>           <tr style="background:#f1f5f9; color:#475569; border-bottom:1px solid #cbd5e1;">             <th style="padding:8px;">Staff ID &amp; Role</th>             <th style="padding:8px;">Assigned Zone</th>             <th style="padding:8px;">Clock In / Out</th>             <th style="padding:8px;">Meal Break</th>             <th style="padding:8px;">Variance</th>             <th style="padding:8px;">Governance Gate</th>           </tr>         </thead>         <tbody>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-01</strong> • Senior Care Specialist</td>             <td style="padding:8px;">Yard A (Small &amp; Senior &le;25 lbs)</td>             <td style="padding:8px;">07:26 AM – 04:02 PM (8.00h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+6m</td>             <td style="padding:8px;"><span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">COMPLIANT</span></td>           </tr>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-02</strong> • Playgroup Floor Lead</td>             <td style="padding:8px;">Yard B (Medium 26–60 lbs)</td>             <td style="padding:8px;">08:12 AM – 04:30 PM (7.80h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">-12m (Donor Covered)</td>             <td style="padding:8px;"><span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">FLAG_LATE_ARRIVAL</span></td>           </tr>           <tr style="border-bottom:1px solid #e2e8f0;">             <td style="padding:8px;"><strong>STF-03</strong> • Grooming &amp; Sanitation Tech</td>             <td style="padding:8px;">Grooming Bay &amp; Isolation</td>             <td style="padding:8px;">08:58 AM – 05:55 PM (8.42h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+27m (COPQ Rework)</td>             <td style="padding:8px;"><span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">FLAG_UNAPPROVED_OT</span></td>           </tr>           <tr>             <td style="padding:8px;"><strong>STF-04</strong> • Lead Transport &amp; Float</td>             <td style="padding:8px;">               <a href="driver_route_prototype.html" style="color:#2563eb; font-weight:700; text-decoration:none;">                 🚐 Portage Park Dispatch Hub (Route Delay &amp; Sequence →)               </a>             </td>             <td style="padding:8px;">06:55 AM – 03:30 PM (8.00h)</td>             <td style="padding:8px;">30 mins</td>             <td style="padding:8px;">+5m</td>             <td style="padding:8px;"><span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">COMPLIANT</span></td>           </tr>         </tbody>       </table>     </div>   </div>';
         panel.innerHTML += '<div id="manager-donor-flex-card" style="max-width:1100px; margin:16px auto; padding:16px; border-radius:10px; background:#ffffff; border:1px solid #38bdf8; box-shadow:0 1px 2px rgba(0,0,0,0.05);"></div>';
         renderInteractiveDonorFlex();
+        panel.innerHTML += '<div id="manager-med-flagged-card" style="max-width:1100px; margin:16px auto; padding:20px; border-radius:10px; background:#ffffff; border:1px solid #fecaca; box-shadow:0 1px 2px rgba(0,0,0,0.05);"></div>';
+        if (typeof renderManagerMedFlagged === "function") renderManagerMedFlagged();
         renderKPIs();
            } else if (currentTab === "exec") {
         window.execMetricFilter = window.execMetricFilter || "all";
@@ -781,6 +783,105 @@ window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex
     renderAll();
 
   </script>
+
+<!-- === MANAGER KPI & QUALITY PULSE: MED-FLAGGED PETS QUEUE === -->
+<script>
+  let managerMedZoneFilter = "ALL";
+
+  const MANAGER_MED_PETS = [
+    { id: "PET-503", name: "Mateo", weight: "18.0 lbs", zone: "Yard A", handler: "Maya R. (STF-01)", med: "Rimadyl 25mg (Oral)", window: "12:00 PM", protocol: "Mobility ramp required; no high-impact play", status: "DUE_SOON" },
+    { id: "PET-214", name: "Finn", weight: "44.2 lbs", zone: "Yard B", handler: "Devon T. (STF-02)", med: "Zyrtec 10mg (Oral)", window: "12:00 PM", protocol: "Seasonal paw wipe after outdoor turf", status: "DUE_SOON" },
+    { id: "PET-267", name: "Sadie", weight: "55.2 lbs", zone: "Yard B", handler: "Devon T. (STF-02)", med: "Dasuquin Joint Chew", window: "12:00 PM", protocol: "Senior rest break every 90 mins", status: "DUE_SOON" },
+    { id: "PET-142", name: "Oliver", weight: "16.5 lbs", zone: "Yard A", handler: "Maya R. (STF-01)", med: "Optimmune Eye Ointment", window: "12:30 PM", protocol: "Ointment stored in labeled med cubby", status: "SCHEDULED" },
+    { id: "PET-415", name: "Bear", weight: "88.0 lbs", zone: "Yard C", handler: "Devon T. (STF-02)", med: "Galliprant 60mg (w/ Lunch)", window: "12:30 PM", protocol: "Administer with owner lunch topper", status: "SCHEDULED" },
+    { id: "PET-118", name: "Gizmo", weight: "11.2 lbs", zone: "Yard A", handler: "Maya R. (STF-01)", med: "Vetmedin 1.25mg (Cardiac)", window: "01:00 PM", protocol: "Low-exertion senior play group only", status: "SCHEDULED" },
+    { id: "PET-504", name: "Cleo", weight: "14.2 lbs", zone: "Quiet Suites", handler: "Maya R. (STF-01)", med: "Apoquel 5.4mg (Oral)", window: "01:00 PM", protocol: "Suite #02 isolation; post-lunch photo due", status: "SCHEDULED" },
+    { id: "PET-112", name: "Toby", weight: "46.5 lbs", zone: "Yard B", handler: "Devon T. (STF-02)", med: "Trazodone 100mg (PRN)", window: "PRN / Arrival", protocol: "Late check-in (+45m) hold cleared by MGR-01", status: "VERIFIED" },
+    { id: "PET-084", name: "Bella", weight: "34.0 lbs", zone: "Transit", handler: "Carlos M. (STF-04)", med: "Gabapentin 100mg (Pre-Van)", window: "07:00 AM", protocol: "Given 1 hr pre-boarding; Van #02 Crate #01", status: "VERIFIED" }
+  ];
+
+  function setManagerMedZone(zone) {
+    managerMedZoneFilter = zone;
+    renderManagerMedFlagged();
+  }
+
+  function verifyManagerMedDose(petId) {
+    const pet = MANAGER_MED_PETS.find(p => p.id === petId);
+    if (!pet) return;
+    pet.status = pet.status === "VERIFIED" ? "DUE_SOON" : "VERIFIED";
+    renderManagerMedFlagged();
+  }
+
+  function renderManagerMedFlagged() {
+    const box = document.getElementById("manager-med-flagged-card");
+    if (!box) return;
+
+    const filtered = managerMedZoneFilter === "ALL"
+      ? MANAGER_MED_PETS
+      : MANAGER_MED_PETS.filter(p => p.zone === managerMedZoneFilter);
+
+    const verifiedCount = MANAGER_MED_PETS.filter(p => p.status === "VERIFIED").length;
+    const dueSoonCount = MANAGER_MED_PETS.filter(p => p.status === "DUE_SOON").length;
+
+    const zones = ["ALL", "Yard A", "Yard B", "Yard C", "Quiet Suites", "Transit"];
+    const pillsHtml = zones.map(z => {
+      const count = z === "ALL" ? MANAGER_MED_PETS.length : MANAGER_MED_PETS.filter(p => p.zone === z).length;
+      const active = managerMedZoneFilter === z;
+      return `<button type="button" onclick="setManagerMedZone('${z}')" style="padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid ${active ? '#991b1b' : '#fecaca'}; background:${active ? '#991b1b' : '#fef2f2'}; color:${active ? '#ffffff' : '#991b1b'};">${z === 'ALL' ? 'All Med-Flagged' : z} (${count})</button>`;
+    }).join(" ");
+
+    const rowsHtml = filtered.map(p => {
+      let badge = '<span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">🟢 Scheduled</span>';
+      if (p.status === "DUE_SOON") badge = '<span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">🟡 Due Soon</span>';
+      if (p.status === "VERIFIED") badge = '<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11.5px;">✅ Verified</span>';
+
+      return `
+        <tr style="border-bottom:1px solid #e2e8f0; ${p.status === 'VERIFIED' ? 'background:#f8fafc;' : ''}">
+          <td style="padding:8px;"><strong>${p.name}</strong> <span style="font-size:11.5px; color:#64748b;">(${p.id} • ${p.weight})</span></td>
+          <td style="padding:8px;"><strong>${p.zone}</strong><br><span style="font-size:11.5px; color:#475569;">${p.handler}</span></td>
+          <td style="padding:8px;"><strong>${p.med}</strong><br><span style="font-size:11.5px; color:#b91c1c; font-weight:600;">Window: ${p.window}</span></td>
+          <td style="padding:8px; font-size:12px; color:#334155;">${p.protocol}</td>
+          <td style="padding:8px;">${badge}</td>
+          <td style="padding:8px;">
+            <button type="button" onclick="verifyManagerMedDose('${p.id}')" style="padding:4px 9px; border-radius:6px; border:1px solid #cbd5e1; background:${p.status === 'VERIFIED' ? '#e2e8f0' : '#0f172a'}; color:${p.status === 'VERIFIED' ? '#334155' : '#ffffff'}; font-size:11.5px; font-weight:700; cursor:pointer;">
+              ${p.status === 'VERIFIED' ? '↺ Undo' : '✓ Audit Log'}
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px; color:#0f172a;">💊 Med-Flagged Pets &amp; Active Dosing Queue (<code>vw_medication_and_handling_alerts</code>)</strong>
+          <div style="font-size:12.5px; color:#475569;">Manager quality audit of all active medication regimens, dosing windows &amp; handling protocols across the 32-pet floor roster.</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span style="background:#fef3c7; color:#92400e; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;">${dueSoonCount} Due Soon</span>
+          <span style="background:#dcfce7; color:#166534; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;">${verifiedCount} / ${MANAGER_MED_PETS.length} Audited</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">${pillsHtml}</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+          <thead>
+            <tr style="background:#fef2f2; color:#7f1d1d; border-bottom:1px solid #fecaca;">
+              <th style="padding:8px;">Pet &amp; Weight</th>
+              <th style="padding:8px;">Zone &amp; Handler</th>
+              <th style="padding:8px;">Medication &amp; Window</th>
+              <th style="padding:8px;">Handling / Clinical Note</th>
+              <th style="padding:8px;">Dosing Status</th>
+              <th style="padding:8px;">QA Sign-Off</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  }
+</script>
+
 </body>
 </html>
 
