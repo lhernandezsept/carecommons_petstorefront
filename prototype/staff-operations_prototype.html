@@ -837,7 +837,7 @@ let rosterSearchQuery = "";
       card.className = "zone-group";
       card.innerHTML = `
         <div class="zone-bar" style="cursor:pointer;" title="Click to focus/unfocus this play pen" onclick="focusZoneCluster('${z.zone}')">
-          <span>${z.label}</span>
+          <span>${z.label} <span style="font-weight:600; color:#475569;">• 👤 ${z.staff}</span></span>
           <span class="zone-meta">Cap: ${z.cap}</span>
         </div>
         <div class="emp-progress-wrap">
