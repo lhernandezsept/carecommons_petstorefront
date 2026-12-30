@@ -272,6 +272,43 @@ function focusVanStop(lat, lng, seq) {
   if (vanMap) vanMap.setView([lat, lng], 15);
 }
 </script>
+  <!-- === BLOCK 2: ROSTER & DRAWER CSS === -->
+<style>
+  .roster-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-top: 16px; }
+  .roster-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .roster-header h2 { margin: 0; font-size: 1.05rem; color: #0f172a; }
+  .roster-sub { margin: 2px 0 0; font-size: 0.82rem; color: #64748b; }
+  .med-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+  .zone-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; }
+  .pill { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .zone-group { border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+  .zone-bar { background: #f8fafc; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; color: #1e293b; border-bottom: 1px solid #e2e8f0; }
+  .zone-meta { font-weight: 500; color: #475569; }
+  .pet-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+  .pet-row:last-child { border-bottom: none; }
+  .pet-row:hover { background: #f8fafc; }
+  .pet-primary { display: flex; flex-direction: column; gap: 4px; }
+  .pet-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pet-name { font-weight: 700; font-size: 0.92rem; color: #0f172a; }
+  .weight-tag { font-size: 0.75rem; font-weight: 600; background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 6px; }
+  .med-badge { font-size: 0.74rem; font-weight: 700; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 2px 8px; border-radius: 6px; }
+  .owner-line { font-size: 0.78rem; color: #475569; }
+  .transit-line { font-size: 0.78rem; font-weight: 600; color: #0369a1; background: #f0f9ff; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-top: 2px; }
+  .profile-btn { font-size: 0.78rem; font-weight: 600; color: #2563eb; white-space: nowrap; }
+  .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 998; }
+  .pet-drawer { position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100vh; background: #fff; box-shadow: -4px 0 20px rgba(15, 23, 42, 0.15); z-index: 999; transition: right 0.25s ease; display: flex; flex-direction: column; }
+  .pet-drawer.open { right: 0; }
+  .drawer-header { padding: 16px 18px; background: #0f172a; color: #fff; display: flex; justify-content: space-between; align-items: flex-start; }
+  .drawer-eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; }
+  .drawer-header h3 { margin: 4px 0 0; font-size: 1.1rem; }
+  .close-btn { background: transparent; border: 1px solid #475569; color: #fff; border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+  .drawer-body { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  .detail-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 0.85rem; }
+  .detail-box h4 { margin: 0 0 6px; font-size: 0.78rem; text-transform: uppercase; color: #64748b; }
+  .detail-box.alert { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+</style>
+
 </head>
 <body>
 <div id="nav-breadcrumb" style="background:#0f172a;color:#f8fafc;padding:8px 18px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">&larr; Back to executive- audit &amp; operational navigator</a><span id="nav-context-badge" style="color:#94a3b8;font-size:12px;"></span><script>
