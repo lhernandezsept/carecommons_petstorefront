@@ -525,25 +525,18 @@ function focusVanStop(lat, lng, seq) {
     </div>
 
     <div id="storefront-quick-filter-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;">
-      <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="zone-pill-btn" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #1e293b; background:#1e293b; color:#fff;" data-initial-active="true">Group Overview</button>
-    <button class="pill">Search Directory A–Z</button>
-    <button type="button" class="pill" data-med-pill="true" style="border-color:#fca5a5; color:#991b1b; background:#fef2f2;">💊 Med Flag (9)</button>
-        <button type="button" class="zone-pill-btn" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard A</button>
-        <button type="button" class="zone-pill-btn" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard B</button>
-        <button type="button" class="zone-pill-btn" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Yard C</button>
-        <button type="button" class="zone-pill-btn" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Puppy Pen</button>
-        <button type="button" class="zone-pill-btn" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">Suites / Groom</button>
-        <button type="button" class="zone-pill-btn" style="padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">🚐 In Transit (Van #02)</button>
+      <div id="rosterPillContainer" style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="roster-filter-pill" data-mode="ALL" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #0f172a; background:#0f172a; color:#ffffff;">Group Overview (32)</button>
+        <button type="button" class="roster-filter-pill" data-mode="AZ" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Search Directory A–Z (32)</button>
+        <button type="button" class="roster-filter-pill" data-mode="MED" data-med-pill="true" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #fca5a5; background:#fef2f2; color:#991b1b;">💊 Med Flag (9)</button>
+        <button type="button" class="roster-filter-pill" data-mode="Yard A" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard A (6)</button>
+        <button type="button" class="roster-filter-pill" data-mode="Yard B" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard B (10)</button>
+        <button type="button" class="roster-filter-pill" data-mode="Yard C" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard C (7)</button>
+        <button type="button" class="roster-filter-pill" data-mode="Puppy Pen" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Puppy Pen (4)</button>
+        <button type="button" class="roster-filter-pill" data-mode="Quiet Suites" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Suites / Groom (2)</button>
+        <button type="button" class="roster-filter-pill" data-mode="Transit" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">🚐 In Transit (3)</button>
       </div>
-
-<!-- === PLAY PEN PACK CLUSTERS CONTAINER === -->
-<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:14px 0 10px;">
-  <span style="font-size:0.82rem; color:#475569; font-weight:600;">Visual Play Pen Pack Clusters • Tap any pet chip for full profile</span>
-  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <input type="search" id="petRosterSearch" placeholder="🔍 Search pet name or ID..." oninput="handleRosterSearch(this.value)" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.8rem; min-width:190px; background:#fff;" />
-    
-  </div>
+    </div>
 </div>
 <div id="rosterZonesContainer" class="pack-grid"></div>
 
