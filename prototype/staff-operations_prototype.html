@@ -729,7 +729,7 @@ let rosterSearchQuery = "";
         row.innerHTML = `
           <div class="pet-primary">
             <div class="pet-title-line">
-              <span class="pet-name">${pet.name} (${pet.id})</span>
+              <span class="pet-name">${pet.name} (${pet.bookingId || pet.id})</span>
               ${zoneTag}
               <span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>
               ${med}
@@ -790,7 +790,7 @@ let rosterSearchQuery = "";
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
         const preBadge = pet.preStageEta ? `<span style="font-size:0.72rem; font-weight:700; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; padding:2px 7px; border-radius:6px;">${pet.preStageEta}</span>` : "";
         const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">📍 ${pet.transitAddress}</div>` : "";
-        row.innerHTML = `<div class="pet-primary"><div class="pet-title-line"><span class="pet-name">${pet.name} (${pet.id})</span><span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>${med}${preBadge}</div><div class="owner-line">💬 ${pet.lastOwnerUpdate}</div>${addr}</div><span class="profile-btn">Profile ›</span>`;
+        row.innerHTML = `<div class="pet-primary"><div class="pet-title-line"><span class="pet-name">${pet.name} (${pet.bookingId || pet.id})</span><span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>${med}${preBadge}</div><div class="owner-line">💬 ${pet.lastOwnerUpdate}</div>${addr}</div><span class="profile-btn">Profile ›</span>`;
         card.appendChild(row);
       });
       container.appendChild(card);
@@ -810,7 +810,7 @@ let rosterSearchQuery = "";
 
     if (!drawer || !content) return;
 
-    zoneTag.textContent = `${pet.zone} • ${pet.station} • ${pet.bookingId || "BKG-2026"}`;
+    zoneTag.textContent = `${pet.zone} • ${pet.station} • ${pet.id} • ${pet.bookingId || "BKG-2026"}`;
     petTitle.textContent = `${pet.name} (${pet.id})`;
 
     const addrBox = pet.transitAddress
