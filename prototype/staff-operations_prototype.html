@@ -646,6 +646,19 @@ function render() {
 
   `;
 
+  if (typeof ROSTER_ZONES !== "undefined" && typeof items !== "undefined") {
+    ROSTER_ZONES.forEach(z => {
+      const zItems = items.filter(x => (x.zone || "").toLowerCase().includes(z.zone.toLowerCase()) || x.staff === z.staff);
+      if (zItems.length > 0) {
+        z.tasksTotal = zItems.length;
+        z.tasksDone = zItems.filter(x => x.done).length;
+        const pending = zItems.find(x => !x.done);
+        z.nextTask = pending ? (pending.title || pending.task || "Pending regimen") : "All assigned tasks complete";
+      }
+    });
+    if (typeof renderRoster === "function") renderRoster();
+  }
+
   const list = document.getElementById('taskList');
   list.innerHTML = '';
   visible.forEach(x => {
