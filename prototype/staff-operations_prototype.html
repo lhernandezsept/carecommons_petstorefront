@@ -1153,6 +1153,71 @@ let rosterSearchQuery = "";
   setInterval(updateLiveRosterSyncClock, 1000);
 </script>
 
+
+<!-- === CLICK-TO-MINIMIZE CARD HEADERS === -->
+<script>
+  function makeCardCollapsible(cardEl, headerEl, bodyEls, startCollapsed = false) {
+    if (!cardEl || !headerEl || cardEl.dataset.collapsibleBound === "true") return;
+    cardEl.dataset.collapsibleBound = "true";
+    headerEl.style.cursor = "pointer";
+    headerEl.title = "Click to expand or minimize section";
+
+    const chevron = document.createElement("span");
+    chevron.className = "collapse-chevron";
+    chevron.style.cssText = "font-size:0.85rem; font-weight:800; color:#64748b; margin-left:8px; user-select:none;";
+    chevron.textContent = startCollapsed ? "▸" : "▾";
+    headerEl.appendChild(chevron);
+
+    let collapsed = startCollapsed;
+    const applyState = () => {
+      bodyEls.forEach(el => { if (el) el.style.display = collapsed ? "none" : ""; });
+      chevron.textContent = collapsed ? "▸" : "▾";
+      headerEl.style.marginBottom = collapsed ? "0" : "";
+    };
+
+    headerEl.addEventListener("click", (e) => {
+      if (e.target.closest("button, input, select, a")) return;
+      collapsed = !collapsed;
+      applyState();
+    });
+
+    applyState();
+  }
+
+  function initCollapsibleSections() {
+    // 1. Team Achievements & Live Shift Relief strip
+    const reliefStrip = document.getElementById("liveShiftReliefStrip");
+    if (reliefStrip && reliefStrip.children.length >= 2) {
+      makeCardCollapsible(reliefStrip, reliefStrip.children[0], [reliefStrip.children[1]], false);
+    }
+
+    // 2. Floor Shift Handoff Whiteboard
+    const wbCard = document.getElementById("floorWhiteboardCard");
+    if (wbCard && wbCard.children.length >= 3) {
+      makeCardCollapsible(wbCard, wbCard.children[0], [wbCard.children[1], wbCard.children[2]], false);
+    }
+
+    // 3. Individual Play Pen Pack Cluster cards
+    document.querySelectorAll("#rosterZonesContainer .zone-group").forEach(group => {
+      const header = group.querySelector(".zone-bar");
+      const bodyItems = Array.from(group.children).slice(1);
+      makeCardCollapsible(group, header, bodyItems, false);
+    });
+  }
+
+  // Re-bind collapsible headers whenever roster or whiteboard re-renders
+  const origRenderRoster = typeof renderRoster === "function" ? renderRoster : null;
+  if (origRenderRoster) {
+    window.renderRoster = function() {
+      origRenderRoster();
+      initCollapsibleSections();
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", () => setTimeout(initCollapsibleSections, 80));
+  setTimeout(initCollapsibleSections, 150);
+</script>
+
 </body>
 </html>
 <script>
