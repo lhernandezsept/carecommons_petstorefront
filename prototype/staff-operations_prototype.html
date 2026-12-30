@@ -666,26 +666,51 @@ let rosterSearchQuery = "";
     renderRoster();
   }
 
+    function getUniqueRosterPets() {
+    const seen = new Map();
+    ROSTER_PETS.forEach(pet => {
+      const key = (pet.id || pet.bookingId || pet.name).toUpperCase();
+      if (!seen.has(key)) {
+        seen.set(key, pet);
+      } else {
+        // Merge any live medFlagged or preStageEta updates into the existing record
+        const existing = seen.get(key);
+        if (pet.medFlagged) {
+          existing.medFlagged = true;
+          existing.medSummary = pet.medSummary || existing.medSummary;
+        }
+        if (pet.preStageEta) existing.preStageEta = pet.preStageEta;
+      }
+    });
+    return Array.from(seen.values());
+  }
+
+  function getZoneStaffName(zoneName) {
+    const zObj = ROSTER_ZONES.find(z => z.zone === zoneName);
+    return zObj ? zObj.staff : "On-Shift Lead";
+  }
+
   function updateMedFlagPillCount() {
     if (typeof ROSTER_PETS === "undefined") return;
-    const totalCount = ROSTER_PETS.length;
-    const medCount = ROSTER_PETS.filter(pet => pet.medFlagged).length;
+    const uniquePets = getUniqueRosterPets();
+    const totalCount = uniquePets.length;
+    const medCount = uniquePets.filter(pet => pet.medFlagged).length;
     const countByMode = {
       "ALL": totalCount,
       "AZ": totalCount,
       "MED": medCount,
-      "PRESTAGE": ROSTER_PETS.filter(pet => Boolean(pet.preStageEta)).length,
-      "SVC:Daycare": ROSTER_PETS.filter(pet => pet.serviceCategory === "Daycare").length,
-      "SVC:Boarding": ROSTER_PETS.filter(pet => pet.serviceCategory === "Boarding").length,
-      "SVC:Grooming": ROSTER_PETS.filter(pet => pet.serviceCategory === "Grooming").length,
-      "SVC:Transit": ROSTER_PETS.filter(pet => pet.serviceCategory === "Transit").length,
-      "Yard A": ROSTER_PETS.filter(pet => pet.zone === "Yard A").length,
-      "Yard B": ROSTER_PETS.filter(pet => pet.zone === "Yard B").length,
-      "Yard C": ROSTER_PETS.filter(pet => pet.zone === "Yard C").length,
-      "Puppy Pen": ROSTER_PETS.filter(pet => pet.zone === "Puppy Pen").length,
-      "Quiet Suites": ROSTER_PETS.filter(pet => pet.zone === "Quiet Suites").length,
-      "Grooming": ROSTER_PETS.filter(pet => pet.zone === "Grooming").length,
-      "Transit": ROSTER_PETS.filter(pet => pet.zone === "Transit").length
+      "PRESTAGE": uniquePets.filter(pet => Boolean(pet.preStageEta)).length,
+      "SVC:Daycare": uniquePets.filter(pet => pet.serviceCategory === "Daycare").length,
+      "SVC:Boarding": uniquePets.filter(pet => pet.serviceCategory === "Boarding").length,
+      "SVC:Grooming": uniquePets.filter(pet => pet.serviceCategory === "Grooming").length,
+      "SVC:Transit": uniquePets.filter(pet => pet.serviceCategory === "Transit").length,
+      "Yard A": uniquePets.filter(pet => pet.zone === "Yard A").length,
+      "Yard B": uniquePets.filter(pet => pet.zone === "Yard B").length,
+      "Yard C": uniquePets.filter(pet => pet.zone === "Yard C").length,
+      "Puppy Pen": uniquePets.filter(pet => pet.zone === "Puppy Pen").length,
+      "Quiet Suites": uniquePets.filter(pet => pet.zone === "Quiet Suites").length,
+      "Grooming": uniquePets.filter(pet => pet.zone === "Grooming").length,
+      "Transit": uniquePets.filter(pet => pet.zone === "Transit").length
     };
     const labels = {
       "ALL": "Group Overview",
@@ -764,7 +789,7 @@ let rosterSearchQuery = "";
         row.onclick = (e) => openPetProfile(pet.id, e);
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
         const preBadge = pet.preStageEta ? `<span style="font-size:0.72rem; font-weight:700; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; padding:2px 7px; border-radius:6px;">${pet.preStageEta}</span>` : "";
-        const zoneTag = `<span class="weight-tag" style="background:#e0e7ff;color:#1e3a8a;">📍 ${pet.zone}</span>`;
+        const zoneTag = `<span class="weight-tag" style="background:#e0e7ff;color:#1e3a8a;">📍 ${pet.zone} • 👤 ${getZoneStaffName(pet.zone)}</span>`;
         const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">🚐 ${pet.transitAddress}</div>` : "";
         row.innerHTML = `
           <div class="pet-primary">
@@ -801,7 +826,7 @@ let rosterSearchQuery = "";
     }
 
     visibleZones.forEach(z => {
-      const pets = ROSTER_PETS.filter(pet => pet.zone === z.zone && (!medOnly || pet.medFlagged) && (activePackZone !== "PRESTAGE" || Boolean(pet.preStageEta)) && (!activePackZone.startsWith("SVC:") || pet.serviceCategory === activePackZone.slice(4)) && (!rosterSearchQuery || pet.name.toLowerCase().includes(rosterSearchQuery) || pet.id.toLowerCase().includes(rosterSearchQuery) || pet.zone.toLowerCase().includes(rosterSearchQuery) || (pet.bookingId && pet.bookingId.toLowerCase().includes(rosterSearchQuery))));
+      const pets = uniquePets.filter(pet => pet.zone === z.zone && (!medOnly || pet.medFlagged) && (activePackZone !== "PRESTAGE" || Boolean(pet.preStageEta)) && (!activePackZone.startsWith("SVC:") || pet.serviceCategory === activePackZone.slice(4)) && (!rosterSearchQuery || pet.name.toLowerCase().includes(rosterSearchQuery) || pet.id.toLowerCase().includes(rosterSearchQuery) || pet.zone.toLowerCase().includes(rosterSearchQuery) || (pet.bookingId && pet.bookingId.toLowerCase().includes(rosterSearchQuery))));
       if (!pets.length) return;
 
       const pct = Math.round((z.tasksDone / z.tasksTotal) * 100);
