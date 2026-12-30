@@ -1061,6 +1061,80 @@ let rosterSearchQuery = "";
   setTimeout(syncZoneTaskProgress, 150);
 </script>
 
+
+<!-- === ASSIGNED FLOOR REGIMENTS: MID-SHIFT ROTATION & HANDLING GROWTH GOALS === -->
+<script>
+  function injectRegimenGrowthGoals() {
+    if (document.getElementById("regimenGrowthGoalsCard")) return;
+
+    // Locate the Assigned Floor Regiments view container
+    const regimensContainer =
+      document.getElementById("regimensView") ||
+      document.getElementById("floorRegimensCard") ||
+      Array.from(document.querySelectorAll(".card, section, div")).find(el =>
+        el.id && el.id.toLowerCase().includes("regimen") && el.tagName !== "BUTTON"
+      );
+
+    if (!regimensContainer) return;
+
+    const card = document.createElement("div");
+    card.id = "regimenGrowthGoalsCard";
+    card.style.cssText = "margin-bottom:14px; padding:14px 16px; border-radius:10px; background:#f5f3ff; border:1px solid #c4b5fd; font-size:0.82rem; color:#1e1b4b;";
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <div>
+          <strong style="font-size:0.95rem; color:#4c1d95;">🎓 Mid-Shift Rotation &amp; Handling Growth Goals (12:00 PM – 01:30 PM Swap)</strong>
+          <div style="font-size:0.78rem; color:#5b21b6;">Structured cross-training swaps &amp; low-stress handling milestones so every team member builds multi-zone experience</div>
+        </div>
+        <span style="background:#ede9fe; color:#5b21b6; font-size:0.73rem; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid #c4b5fd;">Active Cross-Training Track</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;">
+        <div style="background:#ffffff; border:1px solid #ddd6fe; border-radius:8px; padding:9px 10px;">
+          <div style="display:flex; justify-content:space-between; font-weight:800; color:#0f172a; margin-bottom:3px;">
+            <span>Maya R. (STF-01)</span>
+            <span style="font-size:0.71rem; color:#047857; background:#ecfdf5; padding:1px 6px; border-radius:4px;">Tier 3 Mentor</span>
+          </div>
+          <div style="font-size:0.75rem; color:#4338ca; font-weight:700; margin-bottom:3px;">🔄 Swap: Yard A / Suites → PM Grooming &amp; Yard B</div>
+          <div style="font-size:0.75rem; color:#334155; line-height:1.35;"><strong>Handling Focus:</strong> Coaching Tier 2 leads on low-stress senior ramp transfers &amp; 12:00 PM oral med verification (<code>IL § 25.120</code>).</div>
+        </div>
+        <div style="background:#ffffff; border:1px solid #ddd6fe; border-radius:8px; padding:9px 10px;">
+          <div style="display:flex; justify-content:space-between; font-weight:800; color:#0f172a; margin-bottom:3px;">
+            <span>Devon T. (STF-02)</span>
+            <span style="font-size:0.71rem; color:#0369a1; background:#e0f2fe; padding:1px 6px; border-radius:4px;">3/4 Shadow Hrs</span>
+          </div>
+          <div style="font-size:0.75rem; color:#4338ca; font-weight:700; margin-bottom:3px;">🔄 Swap: Yard B/C → 12:00 PM Yard A Shadow + PM Scrub</div>
+          <div style="font-size:0.75rem; color:#334155; line-height:1.35;"><strong>Handling Focus:</strong> Calm barrier transitions, senior pacing, and supervised Rimadyl dosing toward Tier 3 Yard A certification.</div>
+        </div>
+        <div style="background:#ffffff; border:1px solid #ddd6fe; border-radius:8px; padding:9px 10px;">
+          <div style="display:flex; justify-content:space-between; font-weight:800; color:#0f172a; margin-bottom:3px;">
+            <span>Carlos M. (STF-04)</span>
+            <span style="font-size:0.71rem; color:#b45309; background:#fffbeb; padding:1px 6px; border-radius:4px;">Tier 2 Breadth</span>
+          </div>
+          <div style="font-size:0.75rem; color:#4338ca; font-weight:700; margin-bottom:3px;">🔄 Swap: Van #02 AM Route → 12:00 PM Yard B Playgroup</div>
+          <div style="font-size:0.75rem; color:#334155; line-height:1.35;"><strong>Handling Focus:</strong> Building whistle recall, canine body-language reading, and spatial spacing in medium active playgroups.</div>
+        </div>
+        <div style="background:#ffffff; border:1px solid #ddd6fe; border-radius:8px; padding:9px 10px;">
+          <div style="display:flex; justify-content:space-between; font-weight:800; color:#0f172a; margin-bottom:3px;">
+            <span>Elena S. (STF-03)</span>
+            <span style="font-size:0.71rem; color:#b45309; background:#fffbeb; padding:1px 6px; border-radius:4px;">Tier 2 Puppy/Bay</span>
+          </div>
+          <div style="font-size:0.75rem; color:#4338ca; font-weight:700; margin-bottom:3px;">🔄 Swap: 01:30 PM Float → Puppy Pen &amp; Lobby Airlock</div>
+          <div style="font-size:0.75rem; color:#334155; line-height:1.35;"><strong>Handling Focus:</strong> 60-min puppy potty/nap cadence and calm 1-by-1 lobby airlock transfers during 4:00 PM commuter pickups.</div>
+        </div>
+      </div>
+    `;
+
+    regimensContainer.insertBefore(card, regimensContainer.firstChild);
+  }
+
+  document.addEventListener("DOMContentLoaded", injectRegimenGrowthGoals);
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest("#navTabRegimens")) {
+      setTimeout(injectRegimenGrowthGoals, 30);
+    }
+  });
+</script>
+
 </body>
 </html>
 <script>
