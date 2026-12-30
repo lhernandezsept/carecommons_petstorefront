@@ -581,7 +581,7 @@ function focusVanStop(lat, lng, seq) {
       dirCard.className = "zone-group";
       dirCard.style.gridColumn = "1 / -1";
       dirCard.innerHTML = `
-        <div class="zone-bar">
+        <div class="zone-bar" style="cursor:pointer;" title="Click to focus/unfocus this play pen" onclick="focusZoneCluster('${z.zone}')">
           <span>🔤 Alphabetical Pet Directory (A–Z)</span>
           <span class="zone-meta">${sortedPets.length} Active Pets Shown</span>
         </div>
@@ -590,7 +590,8 @@ function focusVanStop(lat, lng, seq) {
       sortedPets.forEach(pet => {
         const row = document.createElement("div");
         row.className = "pet-row";
-        row.onclick = () => openPetProfile(pet.id);
+        row.setAttribute("data-pet-id", pet.id);
+        row.onclick = (e) => openPetProfile(pet.id, e);
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
         const zoneTag = `<span class="weight-tag" style="background:#e0e7ff;color:#1e3a8a;">📍 ${pet.zone}</span>`;
         const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">🚐 ${pet.transitAddress}</div>` : "";
@@ -629,7 +630,7 @@ function focusVanStop(lat, lng, seq) {
       const card = document.createElement("div");
       card.className = "zone-group";
       card.innerHTML = `
-        <div class="zone-bar">
+        <div class="zone-bar" style="cursor:pointer;" title="Click to focus/unfocus this play pen" onclick="focusZoneCluster('${z.zone}')">
           <span>${z.label}</span>
           <span class="zone-meta">Cap: ${z.cap}</span>
         </div>
@@ -648,7 +649,8 @@ function focusVanStop(lat, lng, seq) {
       pets.forEach(pet => {
         const row = document.createElement("div");
         row.className = "pet-row";
-        row.onclick = () => openPetProfile(pet.id);
+        row.setAttribute("data-pet-id", pet.id);
+        row.onclick = (e) => openPetProfile(pet.id, e);
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
         const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">📍 ${pet.transitAddress}</div>` : "";
         row.innerHTML = `<div class="pet-primary"><div class="pet-title-line"><span class="pet-name">${pet.name} (${pet.id})</span><span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>${med}</div><div class="owner-line">💬 ${pet.lastOwnerUpdate}</div>${addr}</div><span class="profile-btn">Profile ›</span>`;
@@ -658,15 +660,62 @@ function focusVanStop(lat, lng, seq) {
     });
   }
 
-  function openPetProfile(id) {
+  function openPetProfile(id, event) {
+    if (event) event.stopPropagation();
     const pet = ROSTER_PETS.find(x => x.id === id);
     if (!pet) return;
-    document.getElementById("drawerZoneTag").textContent = `${pet.zone} • ${pet.station}`;
-    document.getElementById("drawerPetTitle").textContent = `${pet.name} (${pet.id})`;
-    const addrBox = pet.transitAddress ? `<div class="detail-box"><h4>Transit Address</h4><div>📍 ${pet.transitAddress}</div></div>` : "";
-    document.getElementById("drawerContent").innerHTML = `<div class="detail-box"><h4>Specs</h4><div>${pet.breed} • ${pet.weight.toFixed(1)} lbs</div></div><div class="detail-box ${pet.medFlagged ? 'alert' : ''}"><h4>Medications</h4><div>${pet.medSummary}</div></div><div class="detail-box"><h4>Owner Update</h4><div>${pet.lastOwnerUpdate}</div></div>${addrBox}<div class="detail-box"><h4>QA Gate</h4><div>${pet.qaGate}</div></div>`;
-    document.getElementById("profileBackdrop").style.display = "block";
-    document.getElementById("petProfileDrawer").classList.add("open");
+
+    const zoneTag = document.getElementById("drawerZoneTag");
+    const petTitle = document.getElementById("drawerPetTitle");
+    const content = document.getElementById("drawerContent");
+    const backdrop = document.getElementById("profileBackdrop");
+    const drawer = document.getElementById("petProfileDrawer");
+
+    if (!drawer || !content) return;
+
+    zoneTag.textContent = `${pet.zone} • ${pet.station}`;
+    petTitle.textContent = `${pet.name} (${pet.id})`;
+
+    const addrBox = pet.transitAddress
+      ? `<div class="detail-box"><h4>Transit Dispatch Address</h4><div>📍 ${pet.transitAddress}</div></div>`
+      : "";
+
+    content.innerHTML = `
+      <div class="detail-box">
+        <h4>Identity &amp; Physical Specs</h4>
+        <div><strong>Breed / Stage:</strong> ${pet.breed}</div>
+        <div><strong>Recorded Weight:</strong> ${pet.weight.toFixed(1)} lbs</div>
+      </div>
+      <div class="detail-box ${pet.medFlagged ? 'alert' : ''}">
+        <h4>Medication &amp; Handling Protocol</h4>
+        <div>${pet.medSummary}</div>
+      </div>
+      <div class="detail-box">
+        <h4>Latest Owner Communication</h4>
+        <div>${pet.lastOwnerUpdate}</div>
+      </div>
+      ${addrBox}
+      <div class="detail-box">
+        <h4>Illinois 8 Ill. Adm. Code § 25.120 Audit Gate</h4>
+        <div>${pet.qaGate}</div>
+      </div>
+    `;
+
+    if (backdrop) backdrop.style.display = "block";
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+  }
+
+  function focusZoneCluster(zoneName) {
+    activePackZone = (activePackZone === zoneName) ? "ALL" : zoneName;
+    document.querySelectorAll("button").forEach(btn => {
+      const label = (btn.innerText || "").trim();
+      if (/^(Group Overview|A–Z Directory|A-Z Directory|All|Yard A|Yard B|Yard C|Puppy Pen|Suites|.*Transit)/i.test(label)) {
+        const mapped = normalizePillToZone(label);
+        btn.classList.toggle("active", mapped === activePackZone);
+      }
+    });
+    renderRoster();
   }
 
   function closePetProfile() {
@@ -801,7 +850,7 @@ function focusVanStop(lat, lng, seq) {
       const card = document.createElement("div");
       card.className = "zone-group";
       card.innerHTML = `
-        <div class="zone-bar">
+        <div class="zone-bar" style="cursor:pointer;" title="Click to focus/unfocus this play pen" onclick="focusZoneCluster('${z.zone}')">
           <span>${z.label}</span>
           <span class="zone-meta">Cap: ${z.cap}</span>
         </div>
@@ -820,7 +869,8 @@ function focusVanStop(lat, lng, seq) {
       pets.forEach(pet => {
         const row = document.createElement("div");
         row.className = "pet-row";
-        row.onclick = () => openPetProfile(pet.id);
+        row.setAttribute("data-pet-id", pet.id);
+        row.onclick = (e) => openPetProfile(pet.id, e);
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
         const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">📍 ${pet.transitAddress}</div>` : "";
         row.innerHTML = `<div class="pet-primary"><div class="pet-title-line"><span class="pet-name">${pet.name} (${pet.id})</span><span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>${med}</div><div class="owner-line">💬 ${pet.lastOwnerUpdate}</div>${addr}</div><span class="profile-btn">Profile ›</span>`;
