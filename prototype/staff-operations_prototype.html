@@ -629,11 +629,36 @@ let rosterSearchQuery = "";
 
   function updateMedFlagPillCount() {
     if (typeof ROSTER_PETS === "undefined") return;
+    const totalCount = ROSTER_PETS.length;
     const medCount = ROSTER_PETS.filter(pet => pet.medFlagged).length;
-    const medPill = document.querySelector('[data-med-pill="true"]');
-    if (medPill) {
-      medPill.textContent = `💊 Med Flag (${medCount})`;
-    }
+    const countByMode = {
+      "ALL": totalCount,
+      "AZ": totalCount,
+      "MED": medCount,
+      "Yard A": ROSTER_PETS.filter(pet => pet.zone === "Yard A").length,
+      "Yard B": ROSTER_PETS.filter(pet => pet.zone === "Yard B").length,
+      "Yard C": ROSTER_PETS.filter(pet => pet.zone === "Yard C").length,
+      "Puppy Pen": ROSTER_PETS.filter(pet => pet.zone === "Puppy Pen").length,
+      "Quiet Suites": ROSTER_PETS.filter(pet => pet.zone === "Quiet Suites").length,
+      "Transit": ROSTER_PETS.filter(pet => pet.zone === "Transit").length
+    };
+    const labels = {
+      "ALL": "Group Overview",
+      "AZ": "Search Directory A–Z",
+      "MED": "💊 Med Flag",
+      "Yard A": "Yard A",
+      "Yard B": "Yard B",
+      "Yard C": "Yard C",
+      "Puppy Pen": "Puppy Pen",
+      "Quiet Suites": "Suites / Groom",
+      "Transit": "🚐 In Transit"
+    };
+    document.querySelectorAll(".roster-filter-pill").forEach(btn => {
+      const mode = btn.getAttribute("data-mode");
+      if (mode && labels[mode] !== undefined) {
+        btn.textContent = `${labels[mode]} (${countByMode[mode] ?? 0})`;
+      }
+    });
   }
 
   function renderRoster() {
@@ -655,7 +680,7 @@ let rosterSearchQuery = "";
       dirCard.className = "zone-group";
       dirCard.style.gridColumn = "1 / -1";
       dirCard.innerHTML = `
-        <div class="zone-bar" style="cursor:pointer;" title="Click to focus/unfocus this play pen" onclick="focusZoneCluster('${z.zone}')">
+        <div class="zone-bar">
           <span>🔍 Search Directory (A–Z)</span>
           <span class="zone-meta">${sortedPets.length} Active Pets Shown</span>
         </div>
