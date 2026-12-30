@@ -849,6 +849,72 @@ render();
   renderRoster();
 </script>
 
+
+<!-- === LIVE SYNC: ASSIGNED FLOOR REGIMENTS -> PLAY PEN PACK PROGRESS === -->
+<script>
+  function syncZoneTaskProgress() {
+    if (typeof ROSTER_ZONES === "undefined") return;
+
+    // 1. Scan all rendered task items / checkboxes in Assigned Floor Regiments
+    const taskInputs = Array.from(document.querySelectorAll('input[type="checkbox"]:not(#medOnlyFilter)'));
+    if (taskInputs.length === 0) return;
+
+    // 2. Tally total and completed tasks per zone from item text
+    const zoneCounts = {};
+    ROSTER_ZONES.forEach(z => { zoneCounts[z.zone] = { done: 0, total: 0, next: "" }; });
+
+    taskInputs.forEach(cb => {
+      const row = cb.closest("div, li, label, tr") || cb.parentElement;
+      const text = row ? row.innerText : "";
+
+      let matchedZone = "Yard A"; // Default fallback for general floor regimens
+      if (/yard\s*b/i.test(text)) matchedZone = "Yard B";
+      else if (/quiet|suite|groom|cleo/i.test(text)) matchedZone = "Quiet Suites";
+      else if (/transit|van|route|bella|milo/i.test(text)) matchedZone = "Transit";
+      else if (/yard\s*a|mateo|barnaby|small|senior/i.test(text)) matchedZone = "Yard A";
+
+      if (zoneCounts[matchedZone]) {
+        zoneCounts[matchedZone].total += 1;
+        if (cb.checked) {
+          zoneCounts[matchedZone].done += 1;
+        } else if (!zoneCounts[matchedZone].next) {
+          const cleanLabel = text.split("\n")[0].trim().slice(0, 48);
+          zoneCounts[matchedZone].next = cleanLabel || "Pending floor check";
+        }
+      }
+    });
+
+    // 3. Apply live counts to ROSTER_ZONES when matching regiment tasks exist
+    ROSTER_ZONES.forEach(z => {
+      const stats = zoneCounts[z.zone];
+      if (stats && stats.total > 0) {
+        z.tasksDone = stats.done;
+        z.tasksTotal = stats.total;
+        z.nextTask = stats.done === stats.total
+          ? "All assigned zone tasks complete"
+          : (stats.next || z.nextTask);
+      }
+    });
+
+    if (typeof renderRoster === "function") renderRoster();
+  }
+
+  // Listen for any task toggle or tab switch anywhere on the page
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.matches('input[type="checkbox"]:not(#medOnlyFilter)')) {
+      syncZoneTaskProgress();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest("button")) {
+      setTimeout(syncZoneTaskProgress, 50);
+    }
+  });
+
+  setTimeout(syncZoneTaskProgress, 150);
+</script>
+
 </body>
 </html>
 <script>
