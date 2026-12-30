@@ -634,7 +634,17 @@ let rosterSearchQuery = "";
     renderRoster();
   }
 
+  function updateMedFlagPillCount() {
+    if (typeof ROSTER_PETS === "undefined") return;
+    const medCount = ROSTER_PETS.filter(pet => pet.medFlagged).length;
+    const medPill = document.querySelector('[data-med-pill="true"]');
+    if (medPill) {
+      medPill.textContent = `💊 Med Flag (${medCount})`;
+    }
+  }
+
   function renderRoster() {
+    updateMedFlagPillCount();
     const medFilter = document.getElementById("medOnlyFilter");
     const medOnly = (activePackZone === "MED") || (medFilter ? medFilter.getAttribute("data-active") === "true" : false);
     const container = document.getElementById("rosterZonesContainer");
