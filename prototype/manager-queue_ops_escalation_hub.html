@@ -600,6 +600,8 @@ window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex
         renderInteractiveDonorFlex();
         panel.innerHTML += '<div id="manager-med-flagged-card" style="max-width:1100px; margin:16px auto; padding:20px; border-radius:10px; background:#ffffff; border:1px solid #fecaca; box-shadow:0 1px 2px rgba(0,0,0,0.05);"></div>';
         if (typeof renderManagerMedFlagged === "function") renderManagerMedFlagged();
+        panel.innerHTML += '<div id="manager-rotation-equity-card" style="max-width:1100px; margin:16px auto; padding:20px; border-radius:10px; background:#ffffff; border:1px solid #c7d2fe; box-shadow:0 1px 2px rgba(0,0,0,0.05);"></div>';
+        if (typeof renderManagerRotationEquity === "function") renderManagerRotationEquity();
         renderKPIs();
            } else if (currentTab === "exec") {
         window.execMetricFilter = window.execMetricFilter || "all";
@@ -873,6 +875,90 @@ window.addEventListener("storage", () => { if (typeof renderInteractiveDonorFlex
               <th style="padding:8px;">Handling / Clinical Note</th>
               <th style="padding:8px;">Dosing Status</th>
               <th style="padding:8px;">QA Sign-Off</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  }
+</script>
+
+
+<!-- === MANAGER VIEW: STAFF TASK DISTRIBUTION & ROTATION EQUITY === -->
+<script>
+  let rotationRebalanced = false;
+
+  function toggleRotationRebalance() {
+    rotationRebalanced = !rotationRebalanced;
+    renderManagerRotationEquity();
+  }
+
+  function renderManagerRotationEquity() {
+    const box = document.getElementById("manager-rotation-equity-card");
+    if (!box) return;
+
+    const staffStats = rotationRebalanced ? [
+      { id: "STF-01", name: "Maya R.", role: "Tier 3 Senior & Med Lead", careTasks: 4, sanTasks: 2, transitTasks: 0, zones7d: "Yard A, Quiet Suites, Grooming, Yard B", status: "Balanced • 33% Sanitation", badgeBg: "#dcfce7", badgeCol: "#166534", expNote: "Mentoring Devon T. on Tier 3 Yard A dosing" },
+      { id: "STF-02", name: "Devon T.", role: "Tier 2 → Tier 3 Shadow", careTasks: 4, sanTasks: 2, transitTasks: 0, zones7d: "Yard B, Yard C, Yard A (Shadow)", status: "Balanced • 33% Sanitation", badgeBg: "#dcfce7", badgeCol: "#166534", expNote: "4/4 Tier 3 Yard A shadow hours complete (Ready for Solo)" },
+      { id: "STF-04", name: "Carlos M.", role: "Tier 2 Transit & Float", careTasks: 2, sanTasks: 2, transitTasks: 3, zones7d: "Transit, Yard B, Puppy Pen", status: "Balanced • 29% Sanitation", badgeBg: "#dcfce7", badgeCol: "#166534", expNote: "Building afternoon Yard B playgroup leadership" },
+      { id: "STF-03", name: "Elena S.", role: "Tier 1 → Tier 2 Closer", careTasks: 4, sanTasks: 1, transitTasks: 0, zones7d: "Yard C, Puppy Pen, Grooming", status: "Balanced • 20% Sanitation", badgeBg: "#dcfce7", badgeCol: "#166534", expNote: "Cross-training on Puppy Pen socialization log" }
+    ] : [
+      { id: "STF-01", name: "Maya R.", role: "Tier 3 Senior & Med Lead", careTasks: 6, sanTasks: 1, transitTasks: 0, zones7d: "Yard A (4d straight), Quiet Suites", status: "⚠️ 4d Same Zone (Rotate)", badgeBg: "#fef3c7", badgeCol: "#92400e", expNote: "High Yard A concentration; schedule PM Grooming/Yard B swap" },
+      { id: "STF-02", name: "Devon T.", role: "Tier 2 → Tier 3 Shadow", careTasks: 3, sanTasks: 3, transitTasks: 0, zones7d: "Yard B, Yard C, Yard A (Shadow)", status: "50% Sanitation Load", badgeBg: "#e0f2fe", badgeCol: "#0369a1", expNote: "3/4 Tier 3 Yard A shadow hours complete" },
+      { id: "STF-04", name: "Carlos M.", role: "Tier 2 Transit & Float", careTasks: 1, sanTasks: 3, transitTasks: 3, zones7d: "Transit (5d), Sanitation Float", status: "⚠️ High Scrub/Route Split", badgeBg: "#fef3c7", badgeCol: "#92400e", expNote: "Needs afternoon Yard B playgroup hours for Tier 2 breadth" },
+      { id: "STF-03", name: "Elena S.", role: "Tier 1 → Tier 2 Closer", careTasks: 4, sanTasks: 0, transitTasks: 0, zones7d: "Yard C, Puppy Pen", status: "PM Care Only", badgeBg: "#f1f5f9", badgeCol: "#334155", expNote: "Ready to rotate into 1 mid-day sanitation block" }
+    ];
+
+    const rowsHtml = staffStats.map(s => {
+      const total = s.careTasks + s.sanTasks + s.transitTasks;
+      const carePct = Math.round((s.careTasks / total) * 100);
+      const sanPct = Math.round((s.sanTasks / total) * 100);
+      const trPct = Math.max(0, 100 - carePct - sanPct);
+
+      return `
+        <tr style="border-bottom:1px solid #e2e8f0;">
+          <td style="padding:9px 8px;"><strong>${s.name}</strong> <span style="font-size:11.5px; color:#64748b;">(${s.id})</span><br><span style="font-size:11.5px; color:#475569;">${s.role}</span></td>
+          <td style="padding:9px 8px; min-width:190px;">
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; margin-bottom:4px;">
+              <span>${total} Tasks Total</span>
+              <span style="color:#475569;">${s.careTasks} Care • ${s.sanTasks} Scrub${s.transitTasks ? ' • ' + s.transitTasks + ' Route' : ''}</span>
+            </div>
+            <div style="display:flex; height:8px; border-radius:999px; overflow:hidden; background:#e2e8f0;">
+              <div style="width:${carePct}%; background:#2563eb;" title="Playgroup & Med Care (${carePct}%)"></div>
+              <div style="width:${sanPct}%; background:#f59e0b;" title="Facility Sanitation (${sanPct}%)"></div>
+              <div style="width:${trPct}%; background:#0d9488;" title="Transit Dispatch (${trPct}%)"></div>
+            </div>
+          </td>
+          <td style="padding:9px 8px; font-size:12px; color:#1e293b;">${s.zones7d}</td>
+          <td style="padding:9px 8px;"><span style="background:${s.badgeBg}; color:${s.badgeCol}; padding:3px 9px; border-radius:999px; font-weight:700; font-size:11.5px; white-space:nowrap;">${s.status}</span></td>
+          <td style="padding:9px 8px; font-size:12px; color:#334155;">${s.expNote}</td>
+        </tr>
+      `;
+    }).join("");
+
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <strong style="font-size:16px; color:#0f172a;">⚖️ Staff Task Distribution &amp; Zone Rotation Equity (<code>vw_staff_rotation_balance</code>)</strong>
+          <div style="font-size:12.5px; color:#475569;">Monitors Care vs. Sanitation workload balance, prevents consecutive-day zone lock-in, and tracks cross-training tier progression.</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:11.5px; color:#475569;"><span style="color:#2563eb; font-weight:800;">■</span> Care/Meds &nbsp; <span style="color:#f59e0b; font-weight:800;">■</span> Sanitation &nbsp; <span style="color:#0d9488; font-weight:800;">■</span> Transit</span>
+          <button type="button" onclick="toggleRotationRebalance()" style="background:${rotationRebalanced ? '#16a34a' : '#4f46e5'}; color:#ffffff; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;">
+            ${rotationRebalanced ? '✓ Rebalanced Rotation Active (Reset)' : '⚖️ Simulate Mid-Shift Rotation Rebalance'}
+          </button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+          <thead>
+            <tr style="background:#eef2ff; color:#312e81; border-bottom:1px solid #c7d2fe;">
+              <th style="padding:8px;">Staff &amp; Cert Tier</th>
+              <th style="padding:8px;">Task Mix (Care vs. Sanitation)</th>
+              <th style="padding:8px;">7-Day Zone Exposure</th>
+              <th style="padding:8px;">Rotation Guardrail</th>
+              <th style="padding:8px;">Experience &amp; Cross-Training Goal</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
