@@ -787,9 +787,18 @@ let rosterSearchQuery = "";
     }
 
     // MODE B: Group Overview (All Play Pen Clusters) or Single Zone Filter
-    const visibleZones = (activePackZone === "ALL" || activePackZone === "MED" || activePackZone === "PRESTAGE" || activePackZone.startsWith("SVC:"))
-      ? ROSTER_ZONES
+    let visibleZones = (activePackZone === "ALL" || activePackZone === "MED" || activePackZone === "PRESTAGE" || activePackZone.startsWith("SVC:"))
+      ? ROSTER_ZONES.slice()
       : ROSTER_ZONES.filter(z => z.zone === activePackZone);
+
+    if (activePackZone === "ALL") {
+      visibleZones.sort((a, b) => {
+        const pctA = (a.tasksDone / (a.tasksTotal || 1));
+        const pctB = (b.tasksDone / (b.tasksTotal || 1));
+        if (pctA !== pctB) return pctA - pctB;
+        return a.zone.localeCompare(b.zone);
+      });
+    }
 
     visibleZones.forEach(z => {
       const pets = ROSTER_PETS.filter(pet => pet.zone === z.zone && (!medOnly || pet.medFlagged) && (activePackZone !== "PRESTAGE" || Boolean(pet.preStageEta)) && (!activePackZone.startsWith("SVC:") || pet.serviceCategory === activePackZone.slice(4)) && (!rosterSearchQuery || pet.name.toLowerCase().includes(rosterSearchQuery) || pet.id.toLowerCase().includes(rosterSearchQuery) || pet.zone.toLowerCase().includes(rosterSearchQuery) || (pet.bookingId && pet.bookingId.toLowerCase().includes(rosterSearchQuery))));
