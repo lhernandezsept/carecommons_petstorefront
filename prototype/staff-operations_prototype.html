@@ -554,6 +554,7 @@ function focusVanStop(lat, lng, seq) {
           <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">2. Floats (Risk):</span>
           <button type="button" class="roster-filter-pill" data-mode="MED" data-med-pill="true" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #fca5a5; background:#fef2f2; color:#991b1b;">💊 Med Rounds (9)</button>
           <button type="button" class="roster-filter-pill" data-mode="PRESTAGE" data-prestage-pill="true" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #c4b5fd; background:#f5f3ff; color:#5b21b6;">🚪 Lobby Pickup Queue (3)</button>
+          <button type="button" class="roster-filter-pill" data-mode="PHOTO" data-photo-pill="true" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #fdba74; background:#fff7ed; color:#9a3412;">📸 Photo Requested (3)</button>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">
           <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">3. Stations:</span>
@@ -622,12 +623,12 @@ let rosterSearchQuery = "";
     { id: "PET-431", bookingId: "BKG-2026-123", serviceCategory: "Daycare", serviceId: "SVC-DAY-01", name: "Max", zone: "Yard C", station: "YARD-C-05", weight: 76.2, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:42 AM — Standard full-day play.", transitAddress: null, breed: "Labrador Retriever (Adult • 3 yrs)", qaGate: "PASS • Rabies & DHPP" },
     { id: "PET-439", bookingId: "BKG-2026-124", serviceCategory: "Daycare", serviceId: "SVC-DAY-01", name: "Nala", zone: "Yard C", station: "YARD-C-06", weight: 64.0, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:08 AM — Great with shy large dogs.", transitAddress: null, breed: "Rhodesian Ridgeback (Adult • 4 yrs)", qaGate: "PASS • Temperament verified" },
     { id: "PET-448", bookingId: "BKG-2026-125", serviceCategory: "Daycare", serviceId: "SVC-DAY-01", name: "Zeus", zone: "Yard C", station: "YARD-C-07", weight: 91.5, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:15 AM — Early drop-off; ate breakfast.", transitAddress: null, breed: "German Shepherd (Adult • 4 yrs)", qaGate: "PASS • Group consent verified" },
-    { id: "PET-612", bookingId: "BKG-2026-126", serviceCategory: "Daycare", serviceId: "SVC-DAY-01", name: "Pip", zone: "Puppy Pen", station: "PUP-01", weight: 12.5, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:25 AM — First daycare half-day.", transitAddress: null, breed: "Mini Goldendoodle (Puppy • 5 mos)", qaGate: "PASS • DHPP booster verified" },
+    { id: "PET-612", photoRequested: true, bookingId: "BKG-2026-126", serviceCategory: "Daycare", serviceId: "SVC-DAY-01", name: "Pip", zone: "Puppy Pen", station: "PUP-01", weight: 12.5, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:25 AM — First daycare half-day.", transitAddress: null, breed: "Mini Goldendoodle (Puppy • 5 mos)", qaGate: "PASS • DHPP booster verified" },
     { id: "PET-604", bookingId: "BKG-2026-127", serviceCategory: "Daycare", serviceId: "SVC-DAY-01", name: "Biscuit", zone: "Puppy Pen", station: "PUP-02", weight: 19.0, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:00 AM — Nap + potty every 60m.", transitAddress: null, breed: "Golden Retriever (Puppy • 4 mos)", qaGate: "PASS • Puppy schedule active" },
     { id: "PET-619", bookingId: "BKG-2026-128", serviceCategory: "Daycare", serviceId: "SVC-DAY-01", name: "Coco", zone: "Puppy Pen", station: "PUP-03", weight: 9.8, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:35 AM — Lunch at 12:00 PM sharp.", transitAddress: null, breed: "Cavapoo (Puppy • 6 mos)", qaGate: "PASS • Bordetella verified" },
     { id: "PET-625", bookingId: "BKG-2026-129", serviceCategory: "Daycare", serviceId: "SVC-DAY-01", name: "Waffles", zone: "Puppy Pen", station: "PUP-04", weight: 21.2, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:55 AM — Teething chew in cubby.", transitAddress: null, breed: "Labradoodle (Puppy • 7 mos)", qaGate: "PASS • Puppy schedule active" },
-    { id: "PET-504", bookingId: "BKG-2026-104", serviceCategory: "Boarding", serviceId: "SVC-BRD-01", name: "Cleo", preStageEta: "🚗 Owner 10m Away • Pack Meds + Airlock", zone: "Quiet Suites", station: "SUITE-02", weight: 14.2, medFlagged: true, medSummary: "Apoquel 5.4mg @ 1:00 PM • Keep isolated", lastOwnerUpdate: "09:10 AM — Photo update requested.", transitAddress: null, breed: "Cavalier King Charles (Adult • 5 yrs)", qaGate: "PASS • Isolation suite active" },
-    { id: "PET-502", bookingId: "BKG-2026-102", serviceCategory: "Grooming", serviceId: "SVC-GRM-01", name: "Luna", zone: "Grooming", station: "GROOM-01", weight: 29.0, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:50 AM — Full breed trim + facial.", transitAddress: null, breed: "Standard Poodle Mix (Adult • 3 yrs)", qaGate: "PASS • Grooming bay assigned" },
+    { id: "PET-504", photoRequested: true, bookingId: "BKG-2026-104", serviceCategory: "Boarding", serviceId: "SVC-BRD-01", name: "Cleo", preStageEta: "🚗 Owner 10m Away • Pack Meds + Airlock", zone: "Quiet Suites", station: "SUITE-02", weight: 14.2, medFlagged: true, medSummary: "Apoquel 5.4mg @ 1:00 PM • Keep isolated", lastOwnerUpdate: "09:10 AM — Photo update requested.", transitAddress: null, breed: "Cavalier King Charles (Adult • 5 yrs)", qaGate: "PASS • Isolation suite active" },
+    { id: "PET-502", photoRequested: true, bookingId: "BKG-2026-102", serviceCategory: "Grooming", serviceId: "SVC-GRM-01", name: "Luna", zone: "Grooming", station: "GROOM-01", weight: 29.0, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:50 AM — Full breed trim + facial.", transitAddress: null, breed: "Standard Poodle Mix (Adult • 3 yrs)", qaGate: "PASS • Grooming bay assigned" },
     { id: "PET-084", bookingId: "BKG-2026-130", serviceCategory: "Transit", serviceId: "SVC-TRN-01", name: "Bella", zone: "Transit", station: "VAN-02 • CRATE-01", weight: 34.0, medFlagged: true, medSummary: "Gabapentin 100mg given 1 hr pre-transit", lastOwnerUpdate: "07:20 AM — Gate code #4419.", transitAddress: "3842 N Kedzie Ave, Chicago, IL 60618 (Irving Park)", breed: "Beagle Mix (Adult • 6 yrs)", qaGate: "PASS • 4:00 PM pickup locked" },
     { id: "PET-219", bookingId: "BKG-2026-131", serviceCategory: "Transit", serviceId: "SVC-TRN-01", name: "Milo", zone: "Transit", station: "VAN-02 • CRATE-03", weight: 28.5, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:30 AM — Ready on front porch.", transitAddress: "2714 N Milwaukee Ave, Chicago, IL 60647 (Logan Square)", breed: "Cocker Spaniel (Adult • 2 yrs)", qaGate: "PASS • Sequenced Stop #2" },
     { id: "PET-318", bookingId: "BKG-2026-132", serviceCategory: "Transit", serviceId: "SVC-TRN-01", name: "Zoe", zone: "Transit", station: "VAN-02 • CRATE-04", weight: 41.0, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:38 AM — Ring unit 2B buzzer.", transitAddress: "3118 W Belmont Ave, Chicago, IL 60618 (Avondale)", breed: "Portuguese Podengo Mix (Adult • 4 yrs)", qaGate: "PASS • Sequenced Stop #3" }
@@ -700,6 +701,7 @@ let rosterSearchQuery = "";
       "AZ": totalCount,
       "MED": medCount,
       "PRESTAGE": uniquePets.filter(pet => Boolean(pet.preStageEta)).length,
+      "PHOTO": uniquePets.filter(pet => Boolean(pet.photoRequested)).length,
       "SVC:Daycare": uniquePets.filter(pet => pet.serviceCategory === "Daycare").length,
       "SVC:Boarding": uniquePets.filter(pet => pet.serviceCategory === "Boarding").length,
       "SVC:Grooming": uniquePets.filter(pet => pet.serviceCategory === "Grooming").length,
@@ -790,6 +792,7 @@ let rosterSearchQuery = "";
         row.onclick = (e) => openPetProfile(pet.id, e);
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
         const preBadge = pet.preStageEta ? `<span style="font-size:0.72rem; font-weight:700; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; padding:2px 7px; border-radius:6px;">${pet.preStageEta}</span>` : "";
+        const photoBadge = pet.photoRequested ? `<span style="font-size:0.72rem; font-weight:700; background:#ffedd5; color:#9a3412; border:1px solid #fdba74; padding:2px 7px; border-radius:6px;">📸 Photo Due</span>` : "";
         const zoneTag = `<span class="weight-tag" style="background:#e0e7ff;color:#1e3a8a;">📍 ${pet.zone} • 👤 ${getZoneStaffName(pet.zone)}</span>`;
         const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">🚐 ${pet.transitAddress}</div>` : "";
         row.innerHTML = `
@@ -813,7 +816,7 @@ let rosterSearchQuery = "";
     }
 
     // MODE B: Group Overview (All Play Pen Clusters) or Single Zone Filter
-    let visibleZones = (activePackZone === "ALL" || activePackZone === "MED" || activePackZone === "PRESTAGE" || activePackZone.startsWith("SVC:"))
+    let visibleZones = (activePackZone === "ALL" || activePackZone === "MED" || activePackZone === "PRESTAGE" || activePackZone === "PHOTO" || activePackZone.startsWith("SVC:"))
       ? ROSTER_ZONES.slice()
       : ROSTER_ZONES.filter(z => z.zone === activePackZone);
 
@@ -827,7 +830,7 @@ let rosterSearchQuery = "";
     }
 
     visibleZones.forEach(z => {
-      const pets = uniquePets.filter(pet => pet.zone === z.zone && (!medOnly || pet.medFlagged) && (activePackZone !== "PRESTAGE" || Boolean(pet.preStageEta)) && (!activePackZone.startsWith("SVC:") || pet.serviceCategory === activePackZone.slice(4)) && (!rosterSearchQuery || pet.name.toLowerCase().includes(rosterSearchQuery) || pet.id.toLowerCase().includes(rosterSearchQuery) || pet.zone.toLowerCase().includes(rosterSearchQuery) || (pet.bookingId && pet.bookingId.toLowerCase().includes(rosterSearchQuery))));
+      const pets = uniquePets.filter(pet => pet.zone === z.zone && (!medOnly || pet.medFlagged) && (activePackZone !== "PRESTAGE" || Boolean(pet.preStageEta)) && (activePackZone !== "PHOTO" || Boolean(pet.photoRequested)) && (!activePackZone.startsWith("SVC:") || pet.serviceCategory === activePackZone.slice(4)) && (!rosterSearchQuery || pet.name.toLowerCase().includes(rosterSearchQuery) || pet.id.toLowerCase().includes(rosterSearchQuery) || pet.zone.toLowerCase().includes(rosterSearchQuery) || (pet.bookingId && pet.bookingId.toLowerCase().includes(rosterSearchQuery))));
       if (!pets.length) return;
 
       const pct = Math.round((z.tasksDone / z.tasksTotal) * 100);
@@ -864,8 +867,9 @@ let rosterSearchQuery = "";
         row.onclick = (e) => openPetProfile(pet.id, e);
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
         const preBadge = pet.preStageEta ? `<span style="font-size:0.72rem; font-weight:700; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; padding:2px 7px; border-radius:6px;">${pet.preStageEta}</span>` : "";
+        const photoBadge = pet.photoRequested ? `<span style="font-size:0.72rem; font-weight:700; background:#ffedd5; color:#9a3412; border:1px solid #fdba74; padding:2px 7px; border-radius:6px;">📸 Photo Due</span>` : "";
         const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">📍 ${pet.transitAddress}</div>` : "";
-        row.innerHTML = `<div class="pet-primary"><div class="pet-title-line"><span class="pet-name">${pet.name} (${pet.id})</span>${getServiceBadgeHtml(pet.serviceCategory)}<span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>${med}${preBadge}</div><div class="owner-line">💬 ${pet.lastOwnerUpdate}</div>${addr}</div><span class="profile-btn">Profile ›</span>`;
+        row.innerHTML = `<div class="pet-primary"><div class="pet-title-line"><span class="pet-name">${pet.name} (${pet.id})</span>${getServiceBadgeHtml(pet.serviceCategory)}<span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>${med}${preBadge}${photoBadge}</div><div class="owner-line">💬 ${pet.lastOwnerUpdate}</div>${addr}</div><span class="profile-btn">Profile ›</span>`;
         card.appendChild(row);
       });
       container.appendChild(card);
