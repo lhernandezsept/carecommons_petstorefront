@@ -541,7 +541,7 @@ function focusVanStop(lat, lng, seq) {
   <span style="font-size:0.82rem; color:#475569; font-weight:600;">Visual Play Pen Pack Clusters • Tap any pet chip for full profile</span>
   <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
     <input type="search" id="petRosterSearch" placeholder="🔍 Search pet name or ID..." oninput="handleRosterSearch(this.value)" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.8rem; min-width:190px; background:#fff;" />
-    <button type="button" id="medOnlyFilter" data-active="false" onclick="toggleMedOnlyFilter(this)" style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:#991b1b; background:#fef2f2; border:1px solid #fca5a5; padding:5px 12px; border-radius:999px; cursor:pointer; transition:all 0.15s ease;">💊 Med-Flagged Only</button>
+    <button type="button" id="medOnlyFilter" data-active="false" onclick="toggleMedOnlyFilter(this, event)" style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:#991b1b; background:#fef2f2; border:1px solid #fca5a5; padding:5px 12px; border-radius:999px; cursor:pointer; transition:all 0.15s ease;">💊 Med-Flagged Only</button>
   </div>
 </div>
 <div id="rosterZonesContainer" class="pack-grid"></div>
@@ -621,9 +621,14 @@ let rosterSearchQuery = "";
     return "ALL";
   }
 
-  function toggleMedOnlyFilter(btn) {
+  function toggleMedOnlyFilter(btn, event) {
+    if (event) event.stopPropagation();
     const isActive = btn.getAttribute("data-active") === "true";
-    btn.setAttribute("data-active", isActive ? "false" : "true");
+    const nextState = !isActive;
+    btn.setAttribute("data-active", nextState ? "true" : "false");
+    btn.style.background = nextState ? "#dc2626" : "#fef2f2";
+    btn.style.color = nextState ? "#ffffff" : "#991b1b";
+    btn.style.borderColor = nextState ? "#991b1b" : "#fca5a5";
     renderRoster();
   }
 
@@ -654,6 +659,10 @@ let rosterSearchQuery = "";
       sortedPets.forEach(pet => {
         const row = document.createElement("div");
         row.className = pet.medFlagged ? "pet-row med-flagged-card" : "pet-row";
+        if (pet.medFlagged) {
+          row.style.background = "#fef2f2";
+          row.style.borderColor = "#fca5a5";
+        }
         row.setAttribute("data-pet-id", pet.id);
         row.onclick = (e) => openPetProfile(pet.id, e);
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
@@ -713,6 +722,10 @@ let rosterSearchQuery = "";
       pets.forEach(pet => {
         const row = document.createElement("div");
         row.className = pet.medFlagged ? "pet-row med-flagged-card" : "pet-row";
+        if (pet.medFlagged) {
+          row.style.background = "#fef2f2";
+          row.style.borderColor = "#fca5a5";
+        }
         row.setAttribute("data-pet-id", pet.id);
         row.onclick = (e) => openPetProfile(pet.id, e);
         const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
