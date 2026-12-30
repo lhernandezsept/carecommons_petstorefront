@@ -557,11 +557,11 @@ function focusVanStop(lat, lng, seq) {
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">
           <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">3. Stations:</span>
-          <button type="button" class="roster-filter-pill" data-mode="Yard A" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard A (6)</button>
+          <button type="button" class="roster-filter-pill" data-mode="Grooming" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Grooming (1)</button>
+          <button type="button" class="roster-filter-pill" data-mode="Puppy Pen" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Puppy Pen (4)</button>
           <button type="button" class="roster-filter-pill" data-mode="Quiet Suites" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Quiet Suites (1)</button>
           <button type="button" class="roster-filter-pill" data-mode="Transit" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">🚐 Van #02 Bay (3)</button>
-          <button type="button" class="roster-filter-pill" data-mode="Puppy Pen" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Puppy Pen (4)</button>
-          <button type="button" class="roster-filter-pill" data-mode="Grooming" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Grooming (1)</button>
+          <button type="button" class="roster-filter-pill" data-mode="Yard A" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard A (6)</button>
           <button type="button" class="roster-filter-pill" data-mode="Yard B" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard B (10)</button>
           <button type="button" class="roster-filter-pill" data-mode="Yard C" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard C (7)</button>
         </div>
@@ -589,13 +589,13 @@ let rosterSearchQuery = "";
   }
 
   const ROSTER_ZONES = [
-    { zone: "Yard A", label: "Yard A • Small / Senior Pen", staff: "Maya R.", relief: "Devon T. @ 12:00 PM (Tier 3 Shadow)", cap: "6/8", tasksDone: 2, tasksTotal: 3, nextTask: "12:00 PM Rimadyl + Noon Sanitation" },
-    { zone: "Yard B", label: "Yard B • Medium Active Pen", staff: "Devon T.", relief: "Carlos M. @ 12:00 PM (PM Scrub Swap)", cap: "10/12", tasksDone: 1, tasksTotal: 3, nextTask: "Verify Toby late check-in & water bowls" },
-    { zone: "Yard C", label: "Yard C • Large / High-Energy Pen", staff: "Devon T.", relief: "Elena S. @ 01:30 PM (PM Playgroup)", cap: "7/10", tasksDone: 2, tasksTotal: 2, nextTask: "All morning play blocks verified" },
+    { zone: "Grooming", label: "Grooming • Bath & Trim Bays", staff: "Maya R.", relief: "Elena S. @ 01:30 PM (Bay Reset & Pickup)", cap: "1/3", tasksDone: 1, tasksTotal: 2, nextTask: "Low-heat coat dry & blueberry facial finish" },
     { zone: "Puppy Pen", label: "Puppy Pen • Under 1 Yr Group", staff: "Maya R.", relief: "Elena S. @ 01:30 PM (Afternoon Nap/Play)", cap: "4/6", tasksDone: 1, tasksTotal: 2, nextTask: "11:30 AM potty break & socialization log" },
     { zone: "Quiet Suites", label: "Quiet Suites • Med & Isolation", staff: "Maya R.", relief: "Devon T. @ 12:00 PM (1 PM Apoquel Handoff)", cap: "1/4", tasksDone: 2, tasksTotal: 2, nextTask: "1:00 PM Apoquel dose & post-lunch photo" },
-    { zone: "Grooming", label: "Grooming • Bath & Trim Bays", staff: "Maya R.", relief: "Elena S. @ 01:30 PM (Bay Reset & Pickup)", cap: "1/3", tasksDone: 1, tasksTotal: 2, nextTask: "Low-heat coat dry & blueberry facial finish" },
-    { zone: "Transit", label: "Transportation Airlock Bay • Van #02 (RTE-2026-02)", staff: "Carlos M.", relief: "Carlos M. @ 03:30 PM (PM Return Route)", cap: "3/6 Crates", tasksDone: 2, tasksTotal: 4, nextTask: "Stage Van #02 dogs in Rear Airlock Bay (No Walk-In Lobby)" }
+    { zone: "Transit", label: "Transportation Airlock Bay • Van #02 (RTE-2026-02)", staff: "Carlos M.", relief: "Carlos M. @ 03:30 PM (PM Return Route)", cap: "3/6 Crates", tasksDone: 2, tasksTotal: 4, nextTask: "Stage Van #02 dogs in Rear Airlock Bay (No Walk-In Lobby)" },
+    { zone: "Yard A", label: "Yard A • Small / Senior Pen", staff: "Maya R.", relief: "Devon T. @ 12:00 PM (Tier 3 Shadow)", cap: "6/8", tasksDone: 2, tasksTotal: 3, nextTask: "12:00 PM Rimadyl + Noon Sanitation" },
+    { zone: "Yard B", label: "Yard B • Medium Active Pen", staff: "Devon T.", relief: "Carlos M. @ 12:00 PM (PM Scrub Swap)", cap: "10/12", tasksDone: 1, tasksTotal: 3, nextTask: "Verify Toby late check-in & water bowls" },
+    { zone: "Yard C", label: "Yard C • Large / High-Energy Pen", staff: "Devon T.", relief: "Elena S. @ 01:30 PM (PM Playgroup)", cap: "7/10", tasksDone: 2, tasksTotal: 2, nextTask: "All morning play blocks verified" }
   ];
 
   const ROSTER_PETS = [
