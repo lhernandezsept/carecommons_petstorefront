@@ -524,6 +524,25 @@ function focusVanStop(lat, lng, seq) {
       </select>
     </div>
 
+    <!-- === LIVE SHIFT COVERAGE & RELIEF HANDOFFS STRIP === -->
+    <div id="liveShiftReliefStrip" style="margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#f0f9ff; border:1px solid #bae6fd; font-size:0.8rem; color:#0c4a6e;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+        <strong style="font-size:0.84rem; color:#0369a1;">🔄 Live Shift Coverage &amp; Relief Handoffs (Sat, Dec 13)</strong>
+        <span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.72rem;">Mid-Shift Sanitation &amp; Zone Rotation Active</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:6px; line-height:1.4;">
+        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:7px; padding:6px 8px;">
+          <strong>🌅 Early Opener (07:00 AM):</strong> Carlos M.<br><span style="color:#475569; font-size:0.74rem;">Van #02 AM Route + Yard A/B Morning Setup</span>
+        </div>
+        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:7px; padding:6px 8px;">
+          <strong>☀️ Mid-Shift Relief (12:00 PM):</strong> Devon T.<br><span style="color:#475569; font-size:0.74rem;">Relieves Yard A (Tier 3 Shadow) &amp; PM Scrub Swap</span>
+        </div>
+        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:7px; padding:6px 8px;">
+          <strong>🌇 Closer / PM Float (01:30 PM):</strong> Elena S.<br><span style="color:#475569; font-size:0.74rem;">Relieves Yard B/C &amp; 4:00 PM Client Checkout</span>
+        </div>
+      </div>
+    </div>
+
     <div id="storefront-quick-filter-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;">
       <div id="rosterPillContainer" style="display:flex; flex-wrap:wrap; gap:6px;">
         <button type="button" class="roster-filter-pill" data-mode="ALL" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #0f172a; background:#0f172a; color:#ffffff;">Group Overview (32)</button>
@@ -553,13 +572,13 @@ let rosterSearchQuery = "";
   }
 
   const ROSTER_ZONES = [
-    { zone: "Yard A", label: "Yard A • Small / Senior Pen", staff: "Maya R.", cap: "6/8", tasksDone: 2, tasksTotal: 3, nextTask: "12:00 PM Rimadyl + Noon Sanitation" },
-    { zone: "Yard B", label: "Yard B • Medium Active Pen", staff: "Devon T.", cap: "10/12", tasksDone: 1, tasksTotal: 3, nextTask: "Verify Toby late check-in & water bowls" },
-    { zone: "Yard C", label: "Yard C • Large / High-Energy Pen", staff: "Devon T.", cap: "7/10", tasksDone: 2, tasksTotal: 2, nextTask: "All morning play blocks verified" },
-    { zone: "Puppy Pen", label: "Puppy Pen • Under 1 Yr Group", staff: "Maya R.", cap: "4/6", tasksDone: 1, tasksTotal: 2, nextTask: "11:30 AM potty break & socialization log" },
-    { zone: "Quiet Suites", label: "Quiet Suites • Med & Isolation", staff: "Maya R.", cap: "1/4", tasksDone: 2, tasksTotal: 2, nextTask: "1:00 PM Apoquel dose & post-lunch photo" },
-    { zone: "Grooming", label: "Grooming • Bath & Trim Bays", staff: "Maya R.", cap: "1/3", tasksDone: 1, tasksTotal: 2, nextTask: "Low-heat coat dry & blueberry facial finish" },
-    { zone: "Transit", label: "In Transit • Van #02 (RTE-2026-02)", staff: "Carlos M.", cap: "3/6 Crates", tasksDone: 2, tasksTotal: 4, nextTask: "Stop #3 Logan Square pickup" }
+    { zone: "Yard A", label: "Yard A • Small / Senior Pen", staff: "Maya R.", relief: "Devon T. @ 12:00 PM (Tier 3 Shadow)", cap: "6/8", tasksDone: 2, tasksTotal: 3, nextTask: "12:00 PM Rimadyl + Noon Sanitation" },
+    { zone: "Yard B", label: "Yard B • Medium Active Pen", staff: "Devon T.", relief: "Carlos M. @ 12:00 PM (PM Scrub Swap)", cap: "10/12", tasksDone: 1, tasksTotal: 3, nextTask: "Verify Toby late check-in & water bowls" },
+    { zone: "Yard C", label: "Yard C • Large / High-Energy Pen", staff: "Devon T.", relief: "Elena S. @ 01:30 PM (PM Playgroup)", cap: "7/10", tasksDone: 2, tasksTotal: 2, nextTask: "All morning play blocks verified" },
+    { zone: "Puppy Pen", label: "Puppy Pen • Under 1 Yr Group", staff: "Maya R.", relief: "Elena S. @ 01:30 PM (Afternoon Nap/Play)", cap: "4/6", tasksDone: 1, tasksTotal: 2, nextTask: "11:30 AM potty break & socialization log" },
+    { zone: "Quiet Suites", label: "Quiet Suites • Med & Isolation", staff: "Maya R.", relief: "Devon T. @ 12:00 PM (1 PM Apoquel Handoff)", cap: "1/4", tasksDone: 2, tasksTotal: 2, nextTask: "1:00 PM Apoquel dose & post-lunch photo" },
+    { zone: "Grooming", label: "Grooming • Bath & Trim Bays", staff: "Maya R.", relief: "Elena S. @ 01:30 PM (Bay Reset & Pickup)", cap: "1/3", tasksDone: 1, tasksTotal: 2, nextTask: "Low-heat coat dry & blueberry facial finish" },
+    { zone: "Transit", label: "In Transit • Van #02 (RTE-2026-02)", staff: "Carlos M.", relief: "Carlos M. @ 03:30 PM (PM Return Route)", cap: "3/6 Crates", tasksDone: 2, tasksTotal: 4, nextTask: "Stop #3 Logan Square pickup" }
   ];
 
   const ROSTER_PETS = [
@@ -751,6 +770,7 @@ let rosterSearchQuery = "";
             <div class="emp-progress-fill" style="width:${pct}%; background:${barColor};"></div>
           </div>
           <div style="font-size:0.72rem; color:#64748b; margin-top:4px;">Next: ${z.nextTask}</div>
+          <div style="font-size:0.72rem; font-weight:700; color:#0369a1; margin-top:3px;">🔄 Incoming Relief: ${z.relief || "On-Shift Lead"}</div>
         </div>
       `;
 
