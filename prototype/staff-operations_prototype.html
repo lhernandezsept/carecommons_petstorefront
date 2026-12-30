@@ -679,7 +679,67 @@ render();
     </div>
   </div>
 
-  
+ <!-- === BLOCK 3: ROSTER DATA === -->
+<script>
+  const ROSTER_ZONES = [
+    { zone: "Yard A", label: "Yard A • Small / Senior Pen", staff: "Maya R.", cap: "2/8" },
+    { zone: "Yard B", label: "Yard B • Medium Active Pen", staff: "Devon T.", cap: "1/12" },
+    { zone: "Quiet Suites", label: "Quiet Suites • Med & Grooming", staff: "Maya R.", cap: "1/4" },
+    { zone: "Transit", label: "Transit • Van #02 (RTE-2026-02)", staff: "Carlos M.", cap: "2/6 Crates" }
+  ];
+
+  const ROSTER_PETS = [
+    {
+      id: "PET-503", name: "Mateo", zone: "Yard A", station: "RUN-SM-01",
+      weight: 18.0, medFlagged: true,
+      medSummary: "Rimadyl 25mg (Oral) @ 12:00 PM • Mobility ramp required",
+      lastOwnerUpdate: "07:45 AM — \"Slept well; ate 100% breakfast before drop-off.\"",
+      transitAddress: null,
+      breed: "Dachshund Mix (Senior • 11 yrs)", qaGate: "PASS • Rabies valid thru 2027-08-14"
+    },
+    {
+      id: "PET-501", name: "Barnaby", zone: "Yard A", station: "RUN-SM-02",
+      weight: 22.4, medFlagged: false,
+      medSummary: "No active medications",
+      lastOwnerUpdate: "08:15 AM — \"Approved Dremel nail grind add-on for afternoon.\"",
+      transitAddress: null,
+      breed: "French Bulldog (Adult • 4 yrs)", qaGate: "PASS • Group housing consent verified"
+    },
+    {
+      id: "PET-112", name: "Toby", zone: "Yard B", station: "YARD-B-04",
+      weight: 46.5, medFlagged: true,
+      medSummary: "Trazodone 100mg (PRN Thunder/Barrier) • Late check-in (+45m)",
+      lastOwnerUpdate: "08:40 AM — \"Running 45 mins behind due to Kennedy Expy traffic.\"",
+      transitAddress: null,
+      breed: "Australian Shepherd (Adult • 3 yrs)", qaGate: "HOLD CLEARED • Manager override logged"
+    },
+    {
+      id: "PET-504", name: "Cleo", zone: "Quiet Suites", station: "SUITE-02",
+      weight: 14.2, medFlagged: true,
+      medSummary: "Apoquel 5.4mg @ 01:00 PM • Keep isolated from high-energy groups",
+      lastOwnerUpdate: "09:10 AM — \"Please send a quick photo after lunch check-in.\"",
+      transitAddress: null,
+      breed: "Cavalier King Charles (Adult • 5 yrs)", qaGate: "PASS • Quiet suite isolation active"
+    },
+    {
+      id: "PET-084", name: "Bella", zone: "Transit", station: "VAN-02 • CRATE-01",
+      weight: 34.0, medFlagged: true,
+      medSummary: "Gabapentin 100mg given 1 hr prior to van boarding",
+      lastOwnerUpdate: "07:20 AM — \"Gate code is #4419 for afternoon drop-off.\"",
+      transitAddress: "3842 N Kedzie Ave, Chicago, IL 60618 (Irving Park)",
+      breed: "Beagle Mix (Adult • 6 yrs)", qaGate: "PASS • Early pickup 4:00 PM window locked"
+    },
+    {
+      id: "PET-219", name: "Milo", zone: "Transit", station: "VAN-02 • CRATE-03",
+      weight: 28.5, medFlagged: false,
+      medSummary: "No active medications",
+      lastOwnerUpdate: "07:30 AM — \"Ready on front porch by 8:00 AM.\"",
+      transitAddress: "2714 N Milwaukee Ave, Chicago, IL 60647 (Logan Square)",
+      breed: "Cocker Spaniel (Adult • 2 yrs)", qaGate: "PASS • Sequenced Stop #2 (On Schedule)"
+    }
+  ];
+</script>
+ 
 </body>
 </html>
 <script>
