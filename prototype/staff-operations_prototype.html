@@ -546,14 +546,17 @@ function focusVanStop(lat, lng, seq) {
     <div id="storefront-quick-filter-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;">
       <div id="rosterPillContainer" style="display:flex; flex-direction:column; gap:8px; width:100%;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">1. Floor Triage:</span>
-          <button type="button" class="roster-filter-pill" data-mode="ALL" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #0f172a; background:#0f172a; color:#ffffff;">All Play Pens (32)</button>
-          <button type="button" class="roster-filter-pill" data-mode="MED" data-med-pill="true" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #fca5a5; background:#fef2f2; color:#991b1b;">💊 Med Rounds (9)</button>
-          <button type="button" class="roster-filter-pill" data-mode="PRESTAGE" data-prestage-pill="true" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #c4b5fd; background:#f5f3ff; color:#5b21b6;">🚪 Lobby Pickup Queue (3)</button>
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">1. Directory:</span>
+          <button type="button" class="roster-filter-pill" data-mode="ALL" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #0f172a; background:#0f172a; color:#ffffff;">Group Overview (32)</button>
           <button type="button" class="roster-filter-pill" data-mode="AZ" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Service Pet Lookup (32)</button>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">
-          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">2. Stations (Risk):</span>
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">2. Floats (Risk):</span>
+          <button type="button" class="roster-filter-pill" data-mode="MED" data-med-pill="true" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #fca5a5; background:#fef2f2; color:#991b1b;">💊 Med Rounds (9)</button>
+          <button type="button" class="roster-filter-pill" data-mode="PRESTAGE" data-prestage-pill="true" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #c4b5fd; background:#f5f3ff; color:#5b21b6;">🚪 Lobby Pickup Queue (3)</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">3. Stations:</span>
           <button type="button" class="roster-filter-pill" data-mode="Yard A" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard A (6)</button>
           <button type="button" class="roster-filter-pill" data-mode="Quiet Suites" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Quiet Suites (1)</button>
           <button type="button" class="roster-filter-pill" data-mode="Transit" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">🚐 Van #02 Bay (3)</button>
@@ -563,7 +566,7 @@ function focusVanStop(lat, lng, seq) {
           <button type="button" class="roster-filter-pill" data-mode="Yard C" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard C (7)</button>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">
-          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">3. Services (SLA):</span>
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; min-width:128px;">4. Services:</span>
           <button type="button" class="roster-filter-pill" data-mode="SVC:Transit" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46;">🚐 Transit (3)</button>
           <button type="button" class="roster-filter-pill" data-mode="SVC:Grooming" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #fbcfe8; background:#fdf2f8; color:#9d174d;">✂️ Grooming (1)</button>
           <button type="button" class="roster-filter-pill" data-mode="SVC:Boarding" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #fde68a; background:#fffbeb; color:#92400e;">🛏️ Boarding (4)</button>
