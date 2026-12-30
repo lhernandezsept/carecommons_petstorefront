@@ -127,3 +127,11 @@ Across our active population (`n = 190`), **`21` pets (`11.1%`)** exhibit baseli
 * **Scheduled Scale Audits (`Day 1`, `Day 4`, `Day 7+`, `Checkout`):** Log platform scale weights during morning transfers before feeding to flag `>= 3.0%` loss (`Yellow Alert`) and `>= 5.0%` loss (`Red Alert` requiring immediate `store_manager` and owner/vet escalation).
 * **Quiet-Zone Dining & Visual Barriers:** Relocate finicky or anxious eaters to acoustically buffered runs in `Yard A` / `SUITE-XL-01` with door privacy screens to reduce mealtime cortisol.
 * **Pre-Approved Toppers & Micro-Meals:** Capture signed intake consent for low-sodium bone broth, plain pumpkin puree, or warm wet-food toppers, and split rations into 3–4 micro-meals served via snuffle/lick mats with shift-by-shift intake logging (`0%–100%`).
+
+## Double-Gated Transit Loading & Airlock Bay (Biosecurity & Handoff Isolation)
+
+To prevent doorway congestion, leash-reactivity triggers, and loose-dog escape risks during peak `4:00 PM – 6:00 PM` walk-in checkouts, **Van #02 (`RTE-2026-02`)** operates out of a dedicated **~120 sq. ft. Double-Gated Transit Airlock Bay** at the rear/side service entrance—completely separated from the front walk-in client lobby:
+
+* **Two-Stage Containment (`8 Ill. Adm. Code § 25.120`):** Exterior bay doors must latch shut before interior staging runs or vehicle crate doors are unlatched.
+* **Dedicated Transit Staging Runs (4–6 Units) & Cubby Rack:** Float runners pre-stage transit-bound pets (`15 mins` pre-departure) alongside labeled harnesses and medication bags in the airlock bay rather than walking crated dogs through retail or lobby areas.
+* **Checkout Queue Separation:** Transit manifest pets are excluded from the front-desk **Lobby Pre-Stage** queue (`🚗 Pre-Stage`) so front-desk and float staff maintain strict physical separation between walk-in pickups and van dispatches.
