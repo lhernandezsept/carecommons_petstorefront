@@ -566,6 +566,42 @@ function render() {
     <div class="card" style="margin:0; grid-column: 1 / -1;">
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;">
         <span>${filter === 'ALL' ? '👷 Floor Shift Completion' : '👷 ' + filter + ' Progress'}</span>
+        <!-- === BLOCK 1: LIVE OPERATIONAL ROSTER & PROFILE DRAWER HTML === -->
+<section class="roster-card" aria-label="Live Operational Roster">
+  <div class="roster-header">
+    <div>
+      <h2>📋 Live Operational Roster</h2>
+      <p class="roster-sub">Delegated Zones &amp; Pens • Tap any pet for full clinical &amp; owner profile</p>
+    </div>
+    <label class="med-toggle">
+      <input type="checkbox" id="medOnlyFilter" onchange="renderRoster()" />
+      <span>💊 Med-Flagged Only</span>
+    </label>
+  </div>
+
+  <div class="zone-pills" id="zonePills" role="tablist">
+    <button class="pill active" onclick="setZoneFilter('ALL', this)">All Zones</button>
+    <button class="pill" onclick="setZoneFilter('Yard A', this)">Yard A (≤25 lb)</button>
+    <button class="pill" onclick="setZoneFilter('Yard B', this)">Yard B (26–60 lb)</button>
+    <button class="pill" onclick="setZoneFilter('Quiet Suites', this)">Quiet Suites</button>
+    <button class="pill" onclick="setZoneFilter('Transit', this)">🚐 Transit</button>
+  </div>
+
+  <div id="rosterZonesContainer"></div>
+</section>
+
+<div class="drawer-backdrop" id="profileBackdrop" onclick="closePetProfile()"></div>
+<aside class="pet-drawer" id="petProfileDrawer" aria-hidden="true">
+  <div class="drawer-header">
+    <div>
+      <span class="drawer-eyebrow" id="drawerZoneTag">ZONE • STATION</span>
+      <h3 id="drawerPetTitle">Pet Name (PET-000)</h3>
+    </div>
+    <button class="close-btn" onclick="closePetProfile()" aria-label="Close profile">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerContent"></div>
+</aside>
+
         <span>${doneCount}/${visible.length} (${pct}%)</span>
       </div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:${pct}%;"></div></div>
