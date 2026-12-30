@@ -533,7 +533,8 @@ function focusVanStop(lat, lng, seq) {
         <button type="button" class="roster-filter-pill" data-mode="Yard B" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard B (10)</button>
         <button type="button" class="roster-filter-pill" data-mode="Yard C" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Yard C (7)</button>
         <button type="button" class="roster-filter-pill" data-mode="Puppy Pen" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Puppy Pen (4)</button>
-        <button type="button" class="roster-filter-pill" data-mode="Quiet Suites" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Suites / Groom (2)</button>
+        <button type="button" class="roster-filter-pill" data-mode="Quiet Suites" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Quiet Suites (1)</button>
+        <button type="button" class="roster-filter-pill" data-mode="Grooming" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">Grooming (1)</button>
         <button type="button" class="roster-filter-pill" data-mode="Transit" style="padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #cbd5e1; background:#ffffff; color:#334155;">🚐 In Transit (3)</button>
       </div>
     </div>
@@ -556,7 +557,8 @@ let rosterSearchQuery = "";
     { zone: "Yard B", label: "Yard B • Medium Active Pen", staff: "Devon T.", cap: "10/12", tasksDone: 1, tasksTotal: 3, nextTask: "Verify Toby late check-in & water bowls" },
     { zone: "Yard C", label: "Yard C • Large / High-Energy Pen", staff: "Devon T.", cap: "7/10", tasksDone: 2, tasksTotal: 2, nextTask: "All morning play blocks verified" },
     { zone: "Puppy Pen", label: "Puppy Pen • Under 1 Yr Group", staff: "Maya R.", cap: "4/6", tasksDone: 1, tasksTotal: 2, nextTask: "11:30 AM potty break & socialization log" },
-    { zone: "Quiet Suites", label: "Suites / Groom • Med & Isolation", staff: "Maya R.", cap: "2/4", tasksDone: 3, tasksTotal: 3, nextTask: "All morning regimen checks complete" },
+    { zone: "Quiet Suites", label: "Quiet Suites • Med & Isolation", staff: "Maya R.", cap: "1/4", tasksDone: 2, tasksTotal: 2, nextTask: "1:00 PM Apoquel dose & post-lunch photo" },
+    { zone: "Grooming", label: "Grooming • Bath & Trim Bays", staff: "Maya R.", cap: "1/3", tasksDone: 1, tasksTotal: 2, nextTask: "Low-heat coat dry & blueberry facial finish" },
     { zone: "Transit", label: "In Transit • Van #02 (RTE-2026-02)", staff: "Carlos M.", cap: "3/6 Crates", tasksDone: 2, tasksTotal: 4, nextTask: "Stop #3 Logan Square pickup" }
   ];
 
@@ -589,7 +591,7 @@ let rosterSearchQuery = "";
     { id: "PET-619", name: "Coco", zone: "Puppy Pen", station: "PUP-03", weight: 9.8, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:35 AM — Lunch at 12:00 PM sharp.", transitAddress: null, breed: "Cavapoo (Puppy • 6 mos)", qaGate: "PASS • Bordetella verified" },
     { id: "PET-625", name: "Waffles", zone: "Puppy Pen", station: "PUP-04", weight: 21.2, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:55 AM — Teething chew in cubby.", transitAddress: null, breed: "Labradoodle (Puppy • 7 mos)", qaGate: "PASS • Puppy schedule active" },
     { id: "PET-504", name: "Cleo", zone: "Quiet Suites", station: "SUITE-02", weight: 14.2, medFlagged: true, medSummary: "Apoquel 5.4mg @ 1:00 PM • Keep isolated", lastOwnerUpdate: "09:10 AM — Photo update requested.", transitAddress: null, breed: "Cavalier King Charles (Adult • 5 yrs)", qaGate: "PASS • Isolation suite active" },
-    { id: "PET-502", name: "Luna", zone: "Quiet Suites", station: "GROOM-01", weight: 29.0, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:50 AM — Full breed trim + facial.", transitAddress: null, breed: "Standard Poodle Mix (Adult • 3 yrs)", qaGate: "PASS • Grooming bay assigned" },
+    { id: "PET-502", name: "Luna", zone: "Grooming", station: "GROOM-01", weight: 29.0, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "08:50 AM — Full breed trim + facial.", transitAddress: null, breed: "Standard Poodle Mix (Adult • 3 yrs)", qaGate: "PASS • Grooming bay assigned" },
     { id: "PET-084", name: "Bella", zone: "Transit", station: "VAN-02 • CRATE-01", weight: 34.0, medFlagged: true, medSummary: "Gabapentin 100mg given 1 hr pre-transit", lastOwnerUpdate: "07:20 AM — Gate code #4419.", transitAddress: "3842 N Kedzie Ave, Chicago, IL 60618 (Irving Park)", breed: "Beagle Mix (Adult • 6 yrs)", qaGate: "PASS • 4:00 PM pickup locked" },
     { id: "PET-219", name: "Milo", zone: "Transit", station: "VAN-02 • CRATE-03", weight: 28.5, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:30 AM — Ready on front porch.", transitAddress: "2714 N Milwaukee Ave, Chicago, IL 60647 (Logan Square)", breed: "Cocker Spaniel (Adult • 2 yrs)", qaGate: "PASS • Sequenced Stop #2" },
     { id: "PET-318", name: "Zoe", zone: "Transit", station: "VAN-02 • CRATE-04", weight: 41.0, medFlagged: false, medSummary: "No active medications", lastOwnerUpdate: "07:38 AM — Ring unit 2B buzzer.", transitAddress: "3118 W Belmont Ave, Chicago, IL 60618 (Avondale)", breed: "Portuguese Podengo Mix (Adult • 4 yrs)", qaGate: "PASS • Sequenced Stop #3" }
@@ -611,7 +613,8 @@ let rosterSearchQuery = "";
     if (t.includes("yard b")) return "Yard B";
     if (t.includes("yard c")) return "Yard C";
     if (t.includes("puppy")) return "Puppy Pen";
-    if (t.includes("suite") || t.includes("groom")) return "Quiet Suites";
+    if (t.includes("groom")) return "Grooming";
+    if (t.includes("suite")) return "Quiet Suites";
     if (t.includes("transit") || t.includes("van")) return "Transit";
     return "ALL";
   }
@@ -640,6 +643,7 @@ let rosterSearchQuery = "";
       "Yard C": ROSTER_PETS.filter(pet => pet.zone === "Yard C").length,
       "Puppy Pen": ROSTER_PETS.filter(pet => pet.zone === "Puppy Pen").length,
       "Quiet Suites": ROSTER_PETS.filter(pet => pet.zone === "Quiet Suites").length,
+      "Grooming": ROSTER_PETS.filter(pet => pet.zone === "Grooming").length,
       "Transit": ROSTER_PETS.filter(pet => pet.zone === "Transit").length
     };
     const labels = {
@@ -650,7 +654,8 @@ let rosterSearchQuery = "";
       "Yard B": "Yard B",
       "Yard C": "Yard C",
       "Puppy Pen": "Puppy Pen",
-      "Quiet Suites": "Suites / Groom",
+      "Quiet Suites": "Quiet Suites",
+      "Grooming": "Grooming",
       "Transit": "🚐 In Transit"
     };
     document.querySelectorAll(".roster-filter-pill").forEach(btn => {
