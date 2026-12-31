@@ -502,7 +502,7 @@ function focusVanStop(lat, lng, seq) {
     </button>
     <button type="button" id="navTabRegimens" onclick="switchStorefrontTab('REGIMENS')"
       style="flex:1; min-width:200px; padding:9px 14px; border-radius:8px; border:none; font-size:0.85rem; font-weight:700; cursor:pointer; background:transparent; color:#334155;">
-      📋 Assigned Floor Regiments
+      📋 Float Board
     </button>
     <button type="button" id="navTabNextDay" onclick="switchStorefrontTab('NEXTDAY')"
       style="flex:1; min-width:200px; padding:9px 14px; border-radius:8px; border:none; font-size:0.85rem; font-weight:700; cursor:pointer; background:transparent; color:#334155;">
@@ -1027,7 +1027,7 @@ let rosterSearchQuery = "";
     <details id="dailyChecklistDropdown" open style="margin-bottom:14px; border:1px solid #cbd5e1; border-radius:10px; background:#ffffff; overflow:hidden;">
       <summary style="list-style:none; cursor:pointer; padding:11px 14px; background:#f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
-          <strong style="font-size:0.95rem; color:#0f172a;">📋 Daily Assigned Floor Regiments &amp; Biosecurity Checklist (Sat, Dec 13) ▾</strong>
+          <strong style="font-size:0.95rem; color:#0f172a;">📋 Daily Float Board &amp; Biosecurity Checklist (Sat, Dec 13) ▾</strong>
           <div style="font-size:0.76rem; color:#475569;">Click to expand/collapse • Focused strictly on critical Float Risk protocols &amp; IL § 25.120 sanitation sign-offs</div>
         </div>
         <span id="checklistDropdownCount" style="background:#0f172a; color:#ffffff; font-size:0.74rem; font-weight:700; padding:3px 10px; border-radius:999px;">Actionable Regimens</span>
@@ -1164,7 +1164,7 @@ let rosterSearchQuery = "";
   function syncZoneTaskProgress() {
     if (typeof ROSTER_ZONES === "undefined") return;
 
-    // 1. Scan all rendered task items / checkboxes in Assigned Floor Regiments
+    // 1. Scan all rendered task items / checkboxes in Float Board
     const taskInputs = Array.from(document.querySelectorAll('input[type="checkbox"]:not(#medOnlyFilter)'));
     if (taskInputs.length === 0) return;
 
@@ -1901,7 +1901,7 @@ function syncTopPulseProgress() {
     lbl.textContent = "2 / 2 Active Streams Stabilized (100%)";
     fill.style.width = "100%";
     fill.style.background = "#16a34a";
-    if (sub) sub.textContent = "Assigned Floor Regiments & Out-of-Window Service Windows 100% stabilized";
+    if (sub) sub.textContent = "Float Board & Out-of-Window Service Windows 100% stabilized";
   } else {
     if (pill) { pill.style.background = "#fee2e2"; pill.style.color = "#991b1b"; pill.style.borderColor = "#fca5a5"; }
     if (txt) txt.textContent = openAlerts + " Open Alert(s) in Floor Regiments";
@@ -1909,7 +1909,7 @@ function syncTopPulseProgress() {
     lbl.textContent = "1 / 2 Active Streams Stabilized (50%)";
     fill.style.width = "50%";
     fill.style.background = "#f59e0b";
-    if (sub) sub.textContent = "Live Roster (Dec 13) paced with ETAs; " + openAlerts + " open alert(s) in Assigned Floor Regiments";
+    if (sub) sub.textContent = "Live Roster (Dec 13) paced with ETAs; " + openAlerts + " open alert(s) in Float Board";
   }
 }
 
