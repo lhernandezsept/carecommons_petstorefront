@@ -755,6 +755,22 @@ let rosterSearchQuery = "";
     });
   }
 
+  function getZoneSupportPill(z, zonePets) {
+    const pickups = zonePets.filter(pet => Boolean(pet.preStageEta)).length;
+    const photos = zonePets.filter(pet => Boolean(pet.photoRequested)).length;
+    const meds = zonePets.filter(pet => Boolean(pet.medFlagged)).length;
+    const pendingTasks = Math.max(0, (z.tasksTotal || 0) - (z.tasksDone || 0));
+
+    const score = Math.min(99, Math.max(15, (pickups * 16) + (photos * 12) + (meds * 8) + (pendingTasks * 14)));
+    if (score >= 65) {
+      return `<span style="background:#fef2f2; color:#b91c1c; border:1px solid #fca5a5; padding:2px 7px; border-radius:999px; font-size:0.7rem; font-weight:800;">🔴 High Support • ${score}</span>`;
+    }
+    if (score >= 42) {
+      return `<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:2px 7px; border-radius:999px; font-size:0.7rem; font-weight:800;">🟡 Watch • ${score}</span>`;
+    }
+    return `<span style="background:#dcfce7; color:#166534; border:1px solid #86efac; padding:2px 7px; border-radius:999px; font-size:0.7rem; font-weight:800;">🟢 Steady • ${score}</span>`;
+  }
+
   function renderRoster() {
     updateMedFlagPillCount();
     const uniquePets = getUniqueRosterPets();
@@ -841,7 +857,7 @@ let rosterSearchQuery = "";
       card.innerHTML = `
         <div class="zone-bar" style="cursor:pointer;" title="Click to focus/unfocus this play pen" onclick="focusZoneCluster('${z.zone}')">
           <span>${z.label} <span style="font-weight:600; color:#475569;">• 👤 ${z.staff}</span></span>
-          <span class="zone-meta">Cap: ${z.cap}</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;">${getZoneSupportPill(z, pets)}<span class="zone-meta">Cap: ${z.cap}</span></span>
         </div>
         <div style="padding:7px 12px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; font-size:0.74rem;">
           <span style="color:#334155;"><strong>Next:</strong> ${z.nextTask}</span>
