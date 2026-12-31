@@ -2099,17 +2099,47 @@ function switchStorefrontTab(tabName) {
 
   if (tabName === "ROSTER") {
     const wbCard = document.getElementById("floorWhiteboardCard");
+    const rosterZones = document.getElementById("rosterZonesContainer");
+    const reliefStrip = document.getElementById("liveShiftReliefStrip");
     if (rosterCard) rosterCard.style.setProperty("display", "block", "important");
-    if (wbCard) wbCard.style.display = "block";
-    if (regimensView) regimensView.style.display = "none";
-    if (nextDayView) nextDayView.style.display = "none";
+    if (wbCard) wbCard.style.setProperty("display", "block", "important");
+    if (rosterZones) rosterZones.style.setProperty("display", "grid", "important");
+    if (reliefStrip) reliefStrip.style.setProperty("display", "block", "important");
+    document.querySelectorAll("[data-prev-display]").forEach(el => {
+      el.style.display = el.dataset.prevDisplay || "";
+      delete el.dataset.prevDisplay;
+    });
+    if (regimensView) regimensView.style.setProperty("display", "none", "important");
+    if (nextDayView) nextDayView.style.setProperty("display", "none", "important");
+    if (typeof renderRoster === "function") renderRoster();
   } else if (tabName === "REGIMENS") {
     const wbCard = document.getElementById("floorWhiteboardCard");
+    const rosterZones = document.getElementById("rosterZonesContainer");
+    const reliefStrip = document.getElementById("liveShiftReliefStrip");
     if (rosterCard) rosterCard.style.setProperty("display", "none", "important");
-    if (wbCard) wbCard.style.display = "none";
+    if (wbCard) wbCard.style.setProperty("display", "none", "important");
+    if (rosterZones) rosterZones.style.setProperty("display", "none", "important");
+    if (reliefStrip) reliefStrip.style.setProperty("display", "none", "important");
+    // Hide any Live Operational Roster header or directory filter bar outside #regimensView
+    document.querySelectorAll(".card, section, div").forEach(el => {
+      if (el.closest("#regimensView") || el.id === "regimensView" || el.contains(regimensView)) return;
+      const txt = (el.innerText || "");
+      if (el.id && /roster|directory|station|pack/i.test(el.id) && !/navTab/i.test(el.id)) {
+        el.dataset.prevDisplay = el.style.display || "";
+        el.style.setProperty("display", "none", "important");
+      } else if (el.classList.contains("card") && txt.includes("Live Operational Roster")) {
+        el.dataset.prevDisplay = el.style.display || "";
+        el.style.setProperty("display", "none", "important");
+      }
+    });
     if (typeof setTab === "function") setTab("REGIMENS");
-    if (regimensView) regimensView.style.setProperty("display", "block", "important");
-    if (nextDayView) nextDayView.style.display = "none";
+    if (regimensView) {
+      regimensView.style.setProperty("display", "block", "important");
+      const dd = document.getElementById("dailyChecklistDropdown");
+      if (dd) dd.open = true;
+    }
+    if (nextDayView) nextDayView.style.setProperty("display", "none", "important");
+    if (typeof renderRegimenChecklist === "function") renderRegimenChecklist();
     if (typeof renderEmployeeRegimenCards === "function") renderEmployeeRegimenCards();
   } else if (tabName === "NEXTDAY") {
     if (rosterCard) rosterCard.style.setProperty("display", "none", "important");
