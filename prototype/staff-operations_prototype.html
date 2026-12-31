@@ -1022,22 +1022,45 @@ let rosterSearchQuery = "";
   <div class="card" id="regimensView" style="display:none; margin-bottom:1rem; padding:16px;">
     <div id="regimenGrowthGoalsCard"></div>
 
-    <div style="margin-top:14px; padding-top:14px; border-top:1px solid #e2e8f0;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+    <details id="dailyChecklistDropdown" open style="margin-top:14px; border:1px solid #cbd5e1; border-radius:10px; background:#ffffff; overflow:hidden;">
+      <summary style="list-style:none; cursor:pointer; padding:11px 14px; background:#f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
-          <strong style="font-size:0.96rem; color:#0f172a;">📋 Daily Assigned Floor Regiments &amp; Biosecurity Checklist (Sat, Dec 13)</strong>
-          <div style="font-size:0.78rem; color:#64748b;">Check off completed Float Risk, Care/Med, and Sanitation tasks to update employee progress &amp; Float Risk % telemetry live</div>
+          <strong style="font-size:0.95rem; color:#0f172a;">📋 Daily Assigned Floor Regiments &amp; Biosecurity Checklist (Sat, Dec 13) ▾</strong>
+          <div style="font-size:0.76rem; color:#475569;">Click to expand/collapse • Focused strictly on critical Float Risk protocols &amp; IL § 25.120 sanitation sign-offs</div>
         </div>
-        <select id="regimenStaffFilter" onchange="renderRegimenChecklist()" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem; font-weight:600;">
-          <option value="ALL">All Floor Staff (4)</option>
-          <option value="Maya R.">Maya R. (STF-01 • Yard A / Suites / Groom)</option>
-          <option value="Devon T.">Devon T. (STF-02 • Yard B / C / Shadow)</option>
-          <option value="Carlos M.">Carlos M. (STF-04 • Van #02 / PM Yard B)</option>
-          <option value="Elena S.">Elena S. (STF-03 • PM Float / Puppy / Lobby)</option>
-        </select>
+        <span id="checklistDropdownCount" style="background:#0f172a; color:#ffffff; font-size:0.74rem; font-weight:700; padding:3px 10px; border-radius:999px;">Actionable Regimens</span>
+      </summary>
+
+      <div style="padding:12px 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <select id="regimenStaffFilter" onchange="renderRegimenChecklist()" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem; font-weight:600;">
+            <option value="ALL">All Floor Staff (4)</option>
+            <option value="Maya R.">Maya R. (STF-01 • Yard A / Suites / Groom)</option>
+            <option value="Devon T.">Devon T. (STF-02 • Yard B / C / Shadow)</option>
+            <option value="Carlos M.">Carlos M. (STF-04 • Van #02 / PM Yard B)</option>
+            <option value="Elena S.">Elena S. (STF-03 • PM Float / Puppy / Lobby)</option>
+          </select>
+          <span style="font-size:0.74rem; color:#64748b;">Routine daycare/boarding pet rows stay in Live Operational Roster</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; padding:9px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+          <select id="newRegStaff" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; font-weight:600; background:#fff;">
+            <option value="Maya R.">Maya R. (STF-01)</option>
+            <option value="Devon T.">Devon T. (STF-02)</option>
+            <option value="Carlos M.">Carlos M. (STF-04)</option>
+            <option value="Elena S.">Elena S. (STF-03)</option>
+          </select>
+          <select id="newRegType" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; font-weight:600; background:#fff;">
+            <option value="ALERT">🚨 Float Risk (Med / Alert / Airlock)</option>
+            <option value="SANITATION">🧼 Biosecurity Sanitation (IL § 25.120)</option>
+          </select>
+          <input type="text" id="newRegTitle" placeholder="Add critical floor regimen or sanitation sign-off..." onkeydown="if(event.key==='Enter') addRegimenTask()" style="flex:1; min-width:200px; padding:5px 9px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem;" />
+          <button type="button" onclick="addRegimenTask()" style="background:#0f172a; color:#ffffff; border:none; border-radius:6px; padding:5px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">+ Add Regimen</button>
+        </div>
+
+        <div id="regimenChecklistContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
       </div>
-      <div id="regimenChecklistContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
-    </div>
+    </details>
   </div>
 
   <div id="nextDayView" style="display:none;" style="display:none;">
@@ -1484,27 +1507,35 @@ let rosterSearchQuery = "";
 
   function renderRegimenChecklist() {
     const box = document.getElementById("regimenChecklistContainer");
+    const countBadge = document.getElementById("checklistDropdownCount");
     if (!box) return;
     const filterVal = document.getElementById("regimenStaffFilter")?.value || "ALL";
+
+    // Exclude non-critical routine pet rows; show only Float Risk protocols & IL § 25.120 Sanitation regimens
+    const criticalOnly = (window.regimenTasksData || []).filter(t =>
+      t.type === "ALERT" || t.type === "SANITATION" || /med|rimadyl|apoquel|airlock|pickup|sanit|disinfect/i.test(t.title)
+    );
+
     const list = filterVal === "ALL"
-      ? window.regimenTasksData
-      : window.regimenTasksData.filter(t => t.staff === filterVal);
+      ? criticalOnly
+      : criticalOnly.filter(t => t.staff === filterVal);
+
+    const doneCnt = list.filter(t => t.done).length;
+    if (countBadge) countBadge.textContent = `${doneCnt}/${list.length} Verified`;
 
     box.innerHTML = list.map(t => {
-      const isRisk = t.type === "ALERT" || /med|rimadyl|apoquel|photo|airlock|pickup/i.test(t.title);
-      const badge = isRisk
-        ? '<span style="font-size:0.7rem; font-weight:700; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:2px 7px; border-radius:5px;">🚨 Float Risk</span>'
-        : (t.type === "SANITATION"
-            ? '<span style="font-size:0.7rem; font-weight:700; background:#fffbeb; color:#92400e; border:1px solid #fde68a; padding:2px 7px; border-radius:5px;">🧼 Sanitation</span>'
-            : '<span style="font-size:0.7rem; font-weight:700; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:2px 7px; border-radius:5px;">🐾 Care</span>');
+      const isSan = t.type === "SANITATION";
+      const badge = isSan
+        ? '<span style="font-size:0.7rem; font-weight:700; background:#fffbeb; color:#92400e; border:1px solid #fde68a; padding:2px 7px; border-radius:5px; white-space:nowrap;">🧼 Sanitation</span>'
+        : '<span style="font-size:0.7rem; font-weight:700; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:2px 7px; border-radius:5px; white-space:nowrap;">🚨 Float Risk</span>';
 
       return `
-        <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border:1px solid ${t.done ? '#cbd5e1' : '#e2e8f0'}; border-radius:8px; background:${t.done ? '#f8fafc' : '#ffffff'}; cursor:pointer;">
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 11px; border:1px solid ${t.done ? '#cbd5e1' : '#e2e8f0'}; border-radius:8px; background:${t.done ? '#f8fafc' : '#ffffff'}; cursor:pointer;">
           <div style="display:flex; align-items:center; gap:9px;">
             <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleRegimenTask('${t.id}')" style="width:16px; height:16px; cursor:pointer;" />
             <div>
-              <div style="font-size:0.83rem; font-weight:600; color:${t.done ? '#64748b' : '#0f172a'}; text-decoration:${t.done ? 'line-through' : 'none'};">${t.title}</div>
-              <div style="font-size:0.72rem; color:#64748b; margin-top:2px;">👤 <strong>${t.staff}</strong> • 📍 ${t.zone}</div>
+              <div style="font-size:0.82rem; font-weight:600; color:${t.done ? '#64748b' : '#0f172a'}; text-decoration:${t.done ? 'line-through' : 'none'};">${t.title}</div>
+              <div style="font-size:0.71rem; color:#64748b; margin-top:2px;">👤 <strong>${t.staff}</strong> • 📍 ${t.zone}</div>
             </div>
           </div>
           ${badge}
@@ -1890,20 +1921,20 @@ function switchStorefrontTab(tabName) {
 
   if (tabName === "ROSTER") {
     const wbCard = document.getElementById("floorWhiteboardCard");
-    if (rosterCard) rosterCard.style.display = "block";
+    if (rosterCard) rosterCard.style.setProperty("display", "block", "important");
     if (wbCard) wbCard.style.display = "block";
     if (regimensView) regimensView.style.display = "none";
     if (nextDayView) nextDayView.style.display = "none";
   } else if (tabName === "REGIMENS") {
     const wbCard = document.getElementById("floorWhiteboardCard");
-    if (rosterCard) rosterCard.style.display = "none";
+    if (rosterCard) rosterCard.style.setProperty("display", "none", "important");
     if (wbCard) wbCard.style.display = "none";
     if (typeof setTab === "function") setTab("REGIMENS");
-    if (regimensView) regimensView.style.display = "block";
+    if (regimensView) regimensView.style.setProperty("display", "block", "important");
     if (nextDayView) nextDayView.style.display = "none";
     if (typeof renderEmployeeRegimenCards === "function") renderEmployeeRegimenCards();
   } else if (tabName === "NEXTDAY") {
-    if (rosterCard) rosterCard.style.display = "none";
+    if (rosterCard) rosterCard.style.setProperty("display", "none", "important");
     if (typeof setTab === "function") setTab("NEXTDAY");
     if (regimensView) regimensView.style.display = "none";
     if (nextDayView) nextDayView.style.display = "block";
