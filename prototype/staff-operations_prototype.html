@@ -1541,10 +1541,10 @@ let rosterSearchQuery = "";
     if (countBadge) countBadge.textContent = `${totalDone}/${criticalOnly.length} Verified`;
 
     const employees = [
-      { id: "STF-01", name: "Maya R.", zones: "Yard A • Quiet Suites • Grooming" },
-      { id: "STF-02", name: "Devon T.", zones: "Yard B • Yard C • 12 PM Shadow" },
-      { id: "STF-04", name: "Carlos M.", zones: "Van #02 Airlock Bay • PM Yard B" },
-      { id: "STF-03", name: "Elena S.", zones: "PM Float • Puppy Pen • Lobby Airlock" }
+      { id: "STF-01", name: "Maya R.", zones: "Yard A • Quiet Suites • Grooming", cap: "8/15 Pets" },
+      { id: "STF-02", name: "Devon T.", zones: "Yard B • Yard C • 12 PM Shadow", cap: "17/22 Pets" },
+      { id: "STF-04", name: "Carlos M.", zones: "Van #02 Airlock Bay • PM Yard B", cap: "3/6 Crates" },
+      { id: "STF-03", name: "Elena S.", zones: "PM Float • Puppy Pen • Lobby Airlock", cap: "4/6 Pups" }
     ];
 
     const highWorkloadNames = ["Devon T.", "Maya R."];
@@ -1605,7 +1605,8 @@ let rosterSearchQuery = "";
               ${workloadBadge}
               <span style="font-size:0.74rem; color:#475569;">• ${emp.zones}</span>
             </div>
-            <div style="display:inline-flex; align-items:center; gap:8px;">
+            <div style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="zone-meta" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; padding:2px 8px; border-radius:999px; font-size:0.71rem; font-weight:700;">Cap: ${emp.cap || "Active"}</span>
               ${statusPill}
               <span style="font-size:0.8rem; font-weight:800; color:#64748b;">▾</span>
             </div>
