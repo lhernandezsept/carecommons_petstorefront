@@ -1400,12 +1400,15 @@ const rosterData = [
 
 function setTab(t) {
   const isReg = t === 'REGIMENS';
-  const isRos = t === 'ROSTER';
   const isNext = t === 'NEXTDAY';
-  document.getElementById('regimensView').style.display = isReg ? 'block' : 'none';
-  document.getElementById('nextDayView').style.display = isNext ? 'block' : 'none';
-  document.getElementById('tabRegimens').className = isReg ? 'btn btn-dark' : 'btn btn-outline';
-  document.getElementById('tabNextDay').className = isNext ? 'btn btn-dark' : 'btn btn-outline';
+  const regEl = document.getElementById('regimensView');
+  const nextEl = document.getElementById('nextDayView');
+  const btnReg = document.getElementById('tabRegimens');
+  const btnNext = document.getElementById('tabNextDay');
+  if (regEl) regEl.style.display = isReg ? 'block' : 'none';
+  if (nextEl) nextEl.style.display = isNext ? 'block' : 'none';
+  if (btnReg) btnReg.className = isReg ? 'btn btn-dark' : 'btn btn-outline';
+  if (btnNext) btnNext.className = isNext ? 'btn btn-dark' : 'btn btn-outline';
 }
 
 function renderRoster() {
@@ -1746,14 +1749,19 @@ function switchStorefrontTab(tabName) {
   });
 
   if (tabName === "ROSTER") {
+    const wbCard = document.getElementById("floorWhiteboardCard");
     if (rosterCard) rosterCard.style.display = "block";
+    if (wbCard) wbCard.style.display = "block";
     if (regimensView) regimensView.style.display = "none";
     if (nextDayView) nextDayView.style.display = "none";
   } else if (tabName === "REGIMENS") {
+    const wbCard = document.getElementById("floorWhiteboardCard");
     if (rosterCard) rosterCard.style.display = "none";
+    if (wbCard) wbCard.style.display = "none";
     if (typeof setTab === "function") setTab("REGIMENS");
     if (regimensView) regimensView.style.display = "block";
     if (nextDayView) nextDayView.style.display = "none";
+    if (typeof renderEmployeeRegimenCards === "function") renderEmployeeRegimenCards();
   } else if (tabName === "NEXTDAY") {
     if (rosterCard) rosterCard.style.display = "none";
     if (typeof setTab === "function") setTab("NEXTDAY");
