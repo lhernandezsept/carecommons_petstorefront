@@ -51,8 +51,8 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
 ### Key Deliverables & Architecture
 * **Single Source of Truth ([`data/daily_ops_log.csv`](data/daily_ops_log.csv)):** Tracks shift-level status (`GREEN` / `YELLOW` / `RED`), First-Pass Yield (`FPY`), Rework Labor Minutes, and Cost of Poor Quality (`COPQ`) linked directly to `booking_id`, `pet_id`, and `invoice_id`.
 * **Automated Multi-Silo Summaries (`scripts/generate_silo_summaries.py`):** Parses daily operational logs to generate three tailored views without manual re-typing:
-  1. **1. Staff: Live Operations Board (Checkout, Handoff & Holds):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
-  2. **2. Manager: KPI & Quality Pulse:** Flags customer-facing turnaround delays and live progress cutoff alerts.
+  1. **1. Manager: Checkout (Live Operations & Handoff Holds):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
+  2. **2. Manager: Rubric:** Flags customer-facing turnaround delays and live progress cutoff alerts.
   3. **3. Senior: Executive Leadership (SOR Rollup):** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
 * **Margin & Quality Governance View ([`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql)):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
 
