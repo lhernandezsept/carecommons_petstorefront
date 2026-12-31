@@ -506,5 +506,65 @@
     renderQueue();
   </script>
 
+<!-- === RECRUITER CASE STUDY GRID === -->
+<section id="portfolio-case-studies" style="max-width: 1120px; margin: 2rem auto; padding: 0 16px; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #38bdf8;">Governance Baseline • PRJ-104</span>
+      <h2 style="margin: 4px 0; font-size: 1.15rem; color: #ffffff;">Enterprise Operations &amp; Quality Governance Framework</h2>
+      <p style="margin: 0; font-size: 0.85rem; color: #cbd5e1;">4-layer security &amp; regulatory compliance baseline across <strong>n = 190</strong> active profiles and <strong>n = 282</strong> stays under <strong>8 Ill. Adm. Code § 25.120</strong> (0 integrity errors).</p>
+    </div>
+    <a href="prototype/project_charter_overview.html" style="background: #38bdf8; color: #0f172a; text-decoration: none; font-weight: 800; font-size: 0.82rem; padding: 9px 15px; border-radius: 8px;">Launch Project Charter →</a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px;">
+    <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <span style="font-size: 0.72rem; font-weight: 800; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 3px 9px; border-radius: 999px;">CASE STUDY 01 • COPQ &amp; TRIAGE</span>
+        <h3 style="margin: 10px 0; font-size: 1.05rem; color: #0f172a;">Cross-Functional Deviation Triage &amp; COPQ Governance Hub</h3>
+        <p style="margin: 0 0 8px; font-size: 0.85rem; color: #334155;"><strong>Problem:</strong> Siloed floor, support, and leadership communications created handoff blind spots and hid rework labor costs.</p>
+        <p style="margin: 0 0 8px; font-size: 0.85rem; color: #334155;"><strong>Architecture:</strong> Built a Hub-and-Spoke triage console (<code>daily_ops_log.csv</code> + <code>sql/daily_ops_governance.sql</code>) generating tailored Frontline, QA/Manager, and Executive SOR views.</p>
+        <p style="margin: 0 0 14px; font-size: 0.85rem; color: #0f172a;"><strong>Impact:</strong> Automated multi-silo summaries without manual re-entry and quantified <strong>First-Pass Yield (FPY)</strong> and <strong>Cost of Poor Quality (COPQ)</strong>.</p>
+      </div>
+      <a href="prototype/manager-queue_ops_escalation_hub.html" style="text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 9px 14px; border-radius: 8px;">Launch Escalation Hub →</a>
+    </article>
+
+    <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <span style="font-size: 0.72rem; font-weight: 800; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 999px;">CASE STUDY 02 • FLOOR COMPLIANCE</span>
+        <h3 style="margin: 10px 0; font-size: 1.05rem; color: #0f172a;">24/7 Shift Handoff, Biosecurity &amp; Workload Risk Console</h3>
+        <p style="margin: 0 0 8px; font-size: 0.85rem; color: #334155;"><strong>Problem:</strong> Static paper checklists failed to prioritize urgent medication routes, statutory sanitation logs, and staff workload spikes.</p>
+        <p style="margin: 0 0 8px; font-size: 0.85rem; color: #334155;"><strong>Architecture:</strong> Engineered a risk-tiered shift console (<code>sql/08_staff_shift_regimens.sql</code>) with live Support Pressure scoring, High Workload vs. Steady Level floater dispatch, and check-in gates.</p>
+        <p style="margin: 0 0 14px; font-size: 0.85rem; color: #0f172a;"><strong>Impact:</strong> Enforced <strong>8 Ill. Adm. Code § 25.120</strong> compliance across <strong>282 stays</strong>, catching <strong>8 vaccine flags</strong> and <strong>250 med/handling alerts</strong> with <strong>0 integrity errors</strong>.</p>
+      </div>
+      <a href="prototype/staff-operations_prototype.html" style="text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 9px 14px; border-radius: 8px;">Launch Storefront Console →</a>
+    </article>
+
+    <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <span style="font-size: 0.72rem; font-weight: 800; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 3px 9px; border-radius: 999px;">CASE STUDY 03 • TRACEABILITY</span>
+        <h3 style="margin: 10px 0; font-size: 1.05rem; color: #0f172a;">End-to-End Milestone Traceability &amp; Stage Cutoff System</h3>
+        <p style="margin: 0 0 8px; font-size: 0.85rem; color: #334155;"><strong>Problem:</strong> Ad-hoc mid-service client add-on requests disrupted floor schedules, caused unbilled scope creep, and required repetitive manual updates.</p>
+        <p style="margin: 0 0 8px; font-size: 0.85rem; color: #334155;"><strong>Architecture:</strong> Built an audit-locked schema (<code>sql/service_progress_schema.sql</code> with <code>ON DELETE RESTRICT</code>) powering a synchronized Client/Staff milestone tracker (20% → 100%).</p>
+        <p style="margin: 0 0 14px; font-size: 0.85rem; color: #0f172a;"><strong>Impact:</strong> Eliminated late-stage bottlenecks via automated <code>DECLINED_CUTOFF</code> enforcement and reconciled live add-on billing (e.g., <strong>$52.00 → $74.00</strong>).</p>
+      </div>
+      <a href="prototype/pet_progress_prototype.html" style="text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 9px 14px; border-radius: 8px;">Launch Service Progress →</a>
+    </article>
+
+    <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <span style="font-size: 0.72rem; font-weight: 800; background: #faf5ff; color: #6d28d9; border: 1px solid #ddd6fe; padding: 3px 9px; border-radius: 999px;">CASE STUDY 04 • ROUTE &amp; STATS QA</span>
+        <h3 style="margin: 10px 0; font-size: 1.05rem; color: #0f172a;">Automated Route Compliance &amp; Statistical Variance Analytics</h3>
+        <p style="margin: 0 0 8px; font-size: 0.85rem; color: #334155;"><strong>Problem:</strong> Unstructured neighborhood pickup sequences and manual vehicle loading risked crate over-capacity and missed 15-minute SLA windows.</p>
+        <p style="margin: 0 0 8px; font-size: 0.85rem; color: #334155;"><strong>Architecture:</strong> Paired a pre-departure manifest-locked dispatch console (<code>sql/07_transport_routing.sql</code>) with a Python statistical sequence audit pipeline (<code>analyze_transport_sequence.py</code>).</p>
+        <p style="margin: 0 0 14px; font-size: 0.85rem; color: #0f172a;"><strong>Impact:</strong> Enforced hard crate limits (<strong>4/6 crates</strong>) and validated cohort capacity caps via hypothesis testing (<strong>r = -0.236, p &lt; 0.0001</strong> across <strong>n = 282 stays</strong>).</p>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <a href="prototype/driver_route_prototype.html" style="flex: 1; text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 9px 10px; border-radius: 8px;">Launch Transport Console →</a>
+        <a href="diagrams/19_transport_sequence_validation.png" style="flex: 1; text-align: center; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 9px 10px; border-radius: 8px;">View Statistical Chart →</a>
+      </div>
+    </article>
+  </div>
+</section>
 </body>
 </html>
