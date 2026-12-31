@@ -56,7 +56,7 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
   3. **3. Senior: Executive Leadership (SOR Rollup):** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
 * **Margin & Quality Governance View ([`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql)):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
 
-## Live Pet Service Progress & Client Request Module (2026)
+## 2. Pet Services — Live Milestone Traceability & Cutoff Module (2026)
 
 Upgrades static end-of-day pet care reports into an **interactive, milestone-driven progress bar** embedded in client pet profiles. Staff log standard care tasks once, automatically advancing client visibility while enabling structured mid-service check-ins (photo requests, eligible add-on services, and care notes) governed by stage-based cutoff rules.
 
@@ -83,7 +83,7 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 | **Mateo** (`BKG-2026-103`) | Boarding | Stage 4 (`80%`) | Senior mobility ramp log + `CARE_NOTE_UPDATE` | **`$78.00`** |
 | **Cleo** (`BKG-2026-104`) | Transport | Stage 3 (`60%`) | Enforces `DECLINED_CUTOFF` on ineligible add-ons | **`$40.00`** |
 
-## Daily Pet Transport & Driver Dispatch Module (2026)
+## 3. Van Route — Daily Transport & Route Compliance Module (2026)
 
 End-to-end route optimization and driver dispatch workflow anchored at our **Portage Park, Chicago (`60641`)** hub. Calculates capacity-constrained pickup/dropoff manifests, locks dispatch schedules prior to departure, and equips drivers with a mobile-ready sequential stop tracker that triggers real-time owner status alerts.
 
@@ -113,7 +113,7 @@ Interactive mobile-ready driver dispatch console with pre-departure manifest loc
 
 > **How to Test:** Inspect locked vehicle crate capacity (`Van #02`, `4/6` crates), step through sequential neighborhood stops (`Irving Park` → `Logan Square` → `Avondale` → `Portage Park Hub`), and test pre-departure manifest lock governance.
 
-## staff-operations_prototype Module (2026)
+## 1. Storefront Logistics — Float Board & Floor Compliance Module (2026)
 
 Role-based operational execution and biosecurity compliance tracker built for our **3,500 Sq. Ft. Portage Park facility** under **8 Ill. Adm. Code § 25.120**. Tracks floor staff shift completion progress bars alongside a manager oversight console for assigning sanitation regimens, broadcasting urgent care alerts, and auditing shift sign-offs.
 
