@@ -876,6 +876,41 @@ let rosterSearchQuery = "";
     });
   }
 
+  const PET_SERVICE_STAGES = {
+    "Daycare":  ["Checked In", "AM Playgroup", "Lunch & Enrichment", "PM Playgroup", "Ready for Pickup"],
+    "Boarding": ["Checked In", "Suite Settled", "Feeding & Meds", "Evening Rest", "Checkout Ready"],
+    "Grooming": ["Checked In", "Bath & Wash", "Low-Heat Coat Dry", "Nail Grind & Trim", "Ready for Pickup"],
+    "Transit":  ["Manifest Locked", "En Route Pickup", "In Van #02 Crate", "Arrived Hub / Stop", "Handoff Complete"]
+  };
+
+  const petProgressState = {};
+
+  function getPetStageIndex(pet) {
+    if (petProgressState[pet.id] !== undefined) return petProgressState[pet.id];
+    if (pet.preStageEta) return 3; // 80% Ready soon
+    if (pet.serviceCategory === "Grooming") return 2; // 60% Low-Heat Dry
+    if (pet.serviceCategory === "Boarding") return 2; // 60% Feeding & Meds
+    return 2; // Default Stage 3 (60%)
+  }
+
+  function advancePetServiceStage(petId) {
+    const pet = ROSTER_PETS.find(x => x.id === petId);
+    if (!pet) return;
+    const curr = getPetStageIndex(pet);
+    petProgressState[petId] = curr < 4 ? curr + 1 : 0;
+    openPetProfile(petId);
+  }
+
+  function fulfillPetPhotoRequest(petId) {
+    const pet = ROSTER_PETS.find(x => x.id === petId);
+    if (!pet) return;
+    pet.photoRequested = false;
+    const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    pet.lastOwnerUpdate = `${now} — 📸 Chispa 360° photo check-in sent to owner.`;
+    renderRoster();
+    openPetProfile(petId);
+  }
+
   function openPetProfile(id, event) {
     if (event) event.stopPropagation();
     const pet = ROSTER_PETS.find(x => x.id === id);
@@ -896,7 +931,37 @@ let rosterSearchQuery = "";
       ? `<div class="detail-box"><h4>Transportation Dispatch Address</h4><div>📍 ${pet.transitAddress}</div></div>`
       : "";
 
+    const stages = PET_SERVICE_STAGES[pet.serviceCategory] || PET_SERVICE_STAGES["Daycare"];
+    const stageIdx = getPetStageIndex(pet);
+    const pct = (stageIdx + 1) * 20;
+    const currentStageLabel = stages[stageIdx];
+    const nextStageLabel = stageIdx < 4 ? stages[stageIdx + 1] : "Restart Cycle";
+
+    const photoActionHtml = pet.photoRequested
+      ? `<div style="margin-top:8px; padding:7px 9px; background:#fff7ed; border:1px solid #fdba74; border-radius:6px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+           <span style="font-size:0.76rem; font-weight:700; color:#9a3412;">📸 Active Owner Photo Request</span>
+           <button type="button" onclick="fulfillPetPhotoRequest('${pet.id}')" style="background:#ea580c; color:#fff; border:none; border-radius:5px; padding:4px 9px; font-size:0.74rem; font-weight:700; cursor:pointer;">✓ Send Photo</button>
+         </div>`
+      : `<div style="margin-top:6px; font-size:0.74rem; color:#059669; font-weight:600;">✔ No pending client photo/add-on requests</div>`;
+
     content.innerHTML = `
+      <div class="detail-box" style="background:#f0f9ff; border-color:#7dd3fc;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h4 style="margin:0; color:#0369a1;">🐾 Chispa 360° Live Service Progress</h4>
+          <span style="font-size:0.74rem; font-weight:800; color:#0369a1;">Stage ${stageIdx + 1}/5 (${pct}%)</span>
+        </div>
+        <div style="width:100%; height:8px; background:#bae6fd; border-radius:999px; overflow:hidden; margin-bottom:6px;">
+          <div style="width:${pct}%; height:100%; background:#0284c7; transition:width 0.25s ease;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:0.78rem; font-weight:700; color:#0f172a;">Current: ${currentStageLabel}</span>
+          <button type="button" onclick="advancePetServiceStage('${pet.id}')" style="background:#0284c7; color:#ffffff; border:none; border-radius:6px; padding:4px 10px; font-size:0.74rem; font-weight:700; cursor:pointer;">Advance → ${nextStageLabel}</button>
+        </div>
+        ${photoActionHtml}
+        <div style="margin-top:8px; padding-top:6px; border-top:1px dashed #bae6fd; text-align:right;">
+          <a href="pet_progress_prototype.html" style="font-size:0.74rem; font-weight:700; color:#0369a1; text-decoration:none;">Open Full Client Portal View →</a>
+        </div>
+      </div>
       <div class="detail-box">
         <h4>Identity &amp; Physical Specs</h4>
         <div><strong>Service Plan:</strong> ${pet.serviceCategory === "Transit" ? "Transportation" : pet.serviceCategory} (<code>${pet.serviceId}</code>)</div>
