@@ -32,8 +32,13 @@ SELECT
     ROUND(
         100.0 * COUNT(*) FILTER (WHERE item_status = 'COMPLETED') / NULLIF(COUNT(*), 0), 1
     ) AS completion_pct,
+    COUNT(*) FILTER (WHERE item_type = 'CARE_MED' AND item_status = 'COMPLETED') AS care_completed,
+    COUNT(*) FILTER (WHERE item_type = 'CARE_MED') AS care_total,
     COUNT(*) FILTER (WHERE item_type = 'SANITATION' AND item_status = 'COMPLETED') AS sanitation_completed,
     COUNT(*) FILTER (WHERE item_type = 'SANITATION') AS sanitation_total,
+    ROUND(
+        100.0 * COUNT(*) FILTER (WHERE item_type = 'SANITATION') / NULLIF(COUNT(*), 0), 1
+    ) AS sanitation_share_pct,
     COUNT(*) FILTER (WHERE item_type = 'ALERT' AND item_status <> 'COMPLETED') AS open_urgent_alerts
 FROM staff_shift_regimens
 GROUP BY service_date, shift_block, facility_zone, assigned_staff_id
