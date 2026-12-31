@@ -26,10 +26,10 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 | :--- | :--- | :--- | :--- |
 | **0. Project Charter (`PRJ-104`)** | **[Launch Project Charter](https://github.io)** | `projects` • `objectives` • `milestones` • `stakeholders` | `PRJ-104` Governance Baseline |
 
-| **1. Storefront Logistics** *(Float Board & Floor Compliance)* | **[Launch Storefront Console](https://github.io)** | `sql/08_staff_shift_regimens.sql` | `floor_shift_roster_2026_12_13.csv` |
-| **2. Pet Services** *(Milestone Traceability & Stage Cutoffs)* | **[Launch Service Progress](https://github.io)** | `sql/service_progress_schema.sql` | `data/progress_samples/` |
-| **3. Van Route** *(Driver Dispatch & Route Compliance)* | **[Launch Transport Console](https://github.io)** • **[View Statistical Chart](https://github.com)** | `sql/07_transport_routing.sql` • `scripts/analyze_transport_sequence.py` | `data/transport_samples/transport_route_performance_eval.csv` |
-| **4. Manager Console** *(1. Manager: Checkout & 2. Manager: Rubric)* | **[Launch Escalation Hub](https://github.io)** | `sql/daily_ops_governance.sql` | `data/daily_ops_log.csv` |
+| **1. Storefront Logistics** *(Float Board & Floor Compliance)* | **[Launch Storefront Console](https://github.io/prototype/staff-operations_prototype.html)** | `sql/08_staff_shift_regimens.sql` | `floor_shift_roster_2026_12_13.csv` |
+| **2. Pet Services** *(Milestone Traceability & Stage Cutoffs)* | **[Launch Service Progress](https://github.io/prototype/pet_progress_prototype.html)** | `sql/service_progress_schema.sql` | `data/progress_samples/` |
+| **3. Van Route** *(Driver Dispatch & Route Compliance)* | **[Launch Transport Console](https://github.io/prototype/driver_route_prototype.html)** • **[View Statistical Chart](https://github.com/diagrams/19_transport_sequence_validation.png)** | `sql/07_transport_routing.sql` • `scripts/analyze_transport_sequence.py` | `data/transport_samples/transport_route_performance_eval.csv` |
+| **4. Manager Console** *(1. Manager: Checkout & 2. Manager: Rubric)* | **[Launch Escalation Hub](https://github.io/prototype/manager-queue_ops_escalation_hub.html)** | `sql/daily_ops_governance.sql` | `data/daily_ops_log.csv` |
 
 ---
 
