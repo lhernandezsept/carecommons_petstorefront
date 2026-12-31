@@ -1736,6 +1736,7 @@ function jumpToPulsePet(petId) {
 
 <script id="storefront-three-tab-controller">
 function switchStorefrontTab(tabName) {
+    if (tabName === 'REGIMENS' && typeof renderEmployeeRegimenCards === 'function') setTimeout(renderEmployeeRegimenCards, 10);
   const rosterCard = document.getElementById("liveOperationalRosterCard");
   const regimensView = document.getElementById("regimensView");
   const nextDayView = document.getElementById("nextDayView") || Array.from(document.querySelectorAll("div")).find(d =>
