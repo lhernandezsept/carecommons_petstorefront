@@ -1020,9 +1020,7 @@ let rosterSearchQuery = "";
 
   
   <div class="card" id="regimensView" style="display:none; margin-bottom:1rem; padding:16px;">
-    <div id="regimenGrowthGoalsCard"></div>
-
-    <details id="dailyChecklistDropdown" open style="margin-top:14px; border:1px solid #cbd5e1; border-radius:10px; background:#ffffff; overflow:hidden;">
+    <details id="dailyChecklistDropdown" open style="margin-bottom:14px; border:1px solid #cbd5e1; border-radius:10px; background:#ffffff; overflow:hidden;">
       <summary style="list-style:none; cursor:pointer; padding:11px 14px; background:#f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
           <strong style="font-size:0.95rem; color:#0f172a;">📋 Daily Assigned Floor Regiments &amp; Biosecurity Checklist (Sat, Dec 13) ▾</strong>
@@ -1061,6 +1059,8 @@ let rosterSearchQuery = "";
         <div id="regimenChecklistContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
       </div>
     </details>
+
+    <div id="regimenGrowthGoalsCard"></div>
   </div>
 
   <div id="nextDayView" style="display:none;" style="display:none;">
@@ -1238,7 +1238,7 @@ let rosterSearchQuery = "";
       cardWrap = document.createElement("div");
       cardWrap.id = "regimenGrowthGoalsCard";
       cardWrap.style.cssText = "margin-bottom:14px; padding:14px 16px; border-radius:10px; background:#f8fafc; border:1px solid #cbd5e1; font-size:0.82rem; color:#0f172a;";
-      regimensContainer.insertBefore(cardWrap, regimensContainer.firstChild);
+      regimensContainer.appendChild(cardWrap);
     }
 
     const staffRoster = [
