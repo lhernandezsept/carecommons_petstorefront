@@ -1179,12 +1179,11 @@ let rosterSearchQuery = "";
       regimensContainer.insertBefore(cardWrap, regimensContainer.firstChild);
     }
 
-    // Each employee's baseline tasks split across Float Risk (Meds/Alerts/Airlock/Photos), Routine Care, and Sanitation
     const staffRoster = [
-      { id: "STF-01", name: "Maya R.", zones: "Yard A • Quiet Suites • Grooming", fallbackFloat:, fallbackCare:, fallbackSan:, fallbackAlert: 0 },
-      { id: "STF-02", name: "Devon T.", zones: "Yard B • Yard C • 12 PM Yard A Shadow", fallbackFloat:, fallbackCare:, fallbackSan:, fallbackAlert: 0 },
-      { id: "STF-04", name: "Carlos M.", zones: "Van #02 Airlock Bay • PM Yard B", fallbackFloat:, fallbackCare:, fallbackSan:, fallbackAlert: 1 },
-      { id: "STF-03", name: "Elena S.", zones: "PM Float • Puppy Pen • Lobby Airlock", fallbackFloat:, fallbackCare:, fallbackSan:, fallbackAlert: 0 }
+      { id: "STF-01", name: "Maya R.", zones: "Yard A • Quiet Suites • Grooming", fDone: 2, fTot: 3, cDone: 2, cTot: 2, sDone: 1, sTot: 2, alertCnt: 0 },
+      { id: "STF-02", name: "Devon T.", zones: "Yard B • Yard C • 12 PM Yard A Shadow", fDone: 1, fTot: 2, cDone: 2, cTot: 3, sDone: 1, sTot: 2, alertCnt: 0 },
+      { id: "STF-04", name: "Carlos M.", zones: "Van #02 Airlock Bay • PM Yard B", fDone: 1, fTot: 2, cDone: 1, cTot: 2, sDone: 2, sTot: 3, alertCnt: 1 },
+      { id: "STF-03", name: "Elena S.", zones: "PM Float • Puppy Pen • Lobby Airlock", fDone: 1, fTot: 2, cDone: 2, cTot: 2, sDone: 1, sTot: 1, alertCnt: 0 }
     ];
 
     const liveItems = typeof items !== "undefined" && Array.isArray(items) ? items : [];
@@ -1195,10 +1194,10 @@ let rosterSearchQuery = "";
         (it.assigned_staff_id && it.assigned_staff_id === stf.id)
       );
 
-      let floatDone = stf.fallbackFloat[0], floatTot = stf.fallbackFloat[1];
-      let careDone = stf.fallbackCare[0], careTot = stf.fallbackCare[1];
-      let sanDone = stf.fallbackSan[0], sanTot = stf.fallbackSan[1];
-      let openAlerts = stf.fallbackAlert;
+      let floatDone = stf.fDone, floatTot = stf.fTot;
+      let careDone = stf.cDone, careTot = stf.cTot;
+      let sanDone = stf.sDone, sanTot = stf.sTot;
+      let openAlerts = stf.alertCnt;
 
       if (matched.length > 0) {
         const isFloatRiskItem = (x) => {
@@ -1211,18 +1210,9 @@ let rosterSearchQuery = "";
         const careItems = matched.filter(x => !isFloatRiskItem(x) && (x.type || "").toUpperCase() !== "SANITATION");
         const alertItems = matched.filter(x => (x.type || "").toUpperCase() === "ALERT");
 
-        if (floatItems.length > 0) {
-          floatTot = floatItems.length;
-          floatDone = floatItems.filter(x => x.done).length;
-        }
-        if (careItems.length > 0) {
-          careTot = careItems.length;
-          careDone = careItems.filter(x => x.done).length;
-        }
-        if (sanItems.length > 0) {
-          sanTot = sanItems.length;
-          sanDone = sanItems.filter(x => x.done).length;
-        }
+        if (floatItems.length > 0) { floatTot = floatItems.length; floatDone = floatItems.filter(x => x.done).length; }
+        if (careItems.length > 0) { careTot = careItems.length; careDone = careItems.filter(x => x.done).length; }
+        if (sanItems.length > 0) { sanTot = sanItems.length; sanDone = sanItems.filter(x => x.done).length; }
         openAlerts = alertItems.filter(x => !x.done).length;
       }
 
@@ -1230,7 +1220,6 @@ let rosterSearchQuery = "";
       const totalTasks = floatTot + careTot + sanTot;
       const compPct = totalTasks > 0 ? Math.round((totalDone / totalTasks) * 100) : 100;
 
-      // Percent breakdown of each employee's assigned regiments by Float Risk vs. Routine Care vs. Sanitation
       const floatSharePct = totalTasks > 0 ? Math.round((floatTot / totalTasks) * 100) : 0;
       const careSharePct = totalTasks > 0 ? Math.round((careTot / totalTasks) * 100) : 0;
       const sanSharePct = Math.max(0, 100 - floatSharePct - careSharePct);
@@ -1250,7 +1239,6 @@ let rosterSearchQuery = "";
             <span style="font-size:0.75rem; font-weight:800; color:${barCol}; background:#f1f5f9; padding:2px 8px; border-radius:999px;">${compPct}% (${totalDone}/${totalTasks})</span>
           </div>
 
-          <!-- Overall Shift Completion Bar -->
           <div>
             <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:#475569; margin-bottom:2px;">
               <span>Overall Shift Regimen Progress</span>
@@ -1261,16 +1249,15 @@ let rosterSearchQuery = "";
             </div>
           </div>
 
-          <!-- Regimen Mix Breakdown Bar (% Float Risk vs. % Care vs. % Sanitation) -->
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:7px 8px;">
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.71rem; font-weight:700; margin-bottom:4px;">
               <span style="color:#0f172a;">Regimen Mix Breakdown</span>
               <span style="background:${riskBadgeBg}; color:${riskBadgeCol}; padding:1px 6px; border-radius:4px; font-weight:800;">🚨 ${floatSharePct}% Float Risk</span>
             </div>
             <div style="display:flex; width:100%; height:8px; border-radius:999px; overflow:hidden; background:#e2e8f0;">
-              <div style="width:${floatSharePct}%; background:#dc2626;" title="Float Risk (Meds/Alerts/Pickups/Photos): ${floatSharePct}%"></div>
-              <div style="width:${careSharePct}%; background:#2563eb;" title="Routine Care & Playgroup: ${careSharePct}%"></div>
-              <div style="width:${sanSharePct}%; background:#f59e0b;" title="Facility Sanitation: ${sanSharePct}%"></div>
+              <div style="width:${floatSharePct}%; background:#dc2626;" title="Float Risk: ${floatSharePct}%"></div>
+              <div style="width:${careSharePct}%; background:#2563eb;" title="Routine Care: ${careSharePct}%"></div>
+              <div style="width:${sanSharePct}%; background:#f59e0b;" title="Sanitation: ${sanSharePct}%"></div>
             </div>
             <div style="display:flex; justify-content:space-between; font-size:0.69rem; color:#475569; margin-top:4px; font-weight:600;">
               <span style="color:#b91c1c;">■ Risk: ${floatSharePct}% (${floatDone}/${floatTot})</span>
