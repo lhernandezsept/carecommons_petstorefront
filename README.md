@@ -24,12 +24,12 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 | Operational Module | Live Web App | Relational Schema & Audit SQL | Sample Dataset |
 | :--- | :--- | :--- | :--- |
-| **0. Project Charter (`PRJ-104`)** | [**Launch Project Charter**](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/project_charter_overview.html) | `projects` • `objectives` • `milestones` • `stakeholders` | `PRJ-104` Governance Baseline |
-| **1. Cross-Functional Deviation Triage & Escalation Hub** | [**Launch Escalation Hub**](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) | [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql) | [`data/daily_ops_log.csv`](data/daily_ops_log.csv) |
-| **3. End-to-End Batch & Milestone Traceability System** | **[Launch Service Progress](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html)** | [`sql/service_progress_schema.sql`](sql/service_progress_schema.sql) | [`data/progress_samples/`](data/progress_samples/) |
-| **4A. Daily Transport & Driver Dispatch Console** | [**Launch Transport Console**](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html) | [`sql/07_transport_routing.sql`](sql/07_transport_routing.sql) | `data/transport_samples/` |
-| **4B. Automated Route Compliance & Variance Analytics** | **[View Statistical Chart](diagrams/19_transport_sequence_validation.png)** | [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py) | [`transport_route_performance_eval.csv`](data/transport_samples/transport_route_performance_eval.csv) |
-| **2. 24/7 Shift Handoff & Floor Compliance Console** | [**Launch Storefront Console**](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html) | [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) | [`floor_shift_roster_2026_12_13.csv`](data/progress_samples/floor_shift_roster_2026_12_13.csv) |
+| **0. Project Charter (`PRJ-104`)** | **[Launch Project Charter](https://github.io)** | `projects` • `objectives` • `milestones` • `stakeholders` | `PRJ-104` Governance Baseline |
+
+| **1. Storefront Logistics** *(Float Board & Floor Compliance)* | **[Launch Storefront Console](https://github.io)** | `sql/08_staff_shift_regimens.sql` | `floor_shift_roster_2026_12_13.csv` |
+| **2. Pet Services** *(Milestone Traceability & Stage Cutoffs)* | **[Launch Service Progress](https://github.io)** | `sql/service_progress_schema.sql` | `data/progress_samples/` |
+| **3. Van Route** *(Driver Dispatch & Route Compliance)* | **[Launch Transport Console](https://github.io)** • **[View Statistical Chart](https://github.com)** | `sql/07_transport_routing.sql` • `scripts/analyze_transport_sequence.py` | `data/transport_samples/transport_route_performance_eval.csv` |
+| **4. Manager Console** *(1. Manager: Checkout & 2. Manager: Rubric)* | **[Launch Escalation Hub](https://github.io)** | `sql/daily_ops_governance.sql` | `data/daily_ops_log.csv` |
 
 ---
 
