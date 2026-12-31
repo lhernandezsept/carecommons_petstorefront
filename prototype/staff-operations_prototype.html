@@ -1001,6 +1001,28 @@ let rosterSearchQuery = "";
   renderRoster();
 </script>
 
+  
+  <div class="card" id="regimensView" style="display:none; margin-bottom:1rem; padding:16px;">
+    <div id="regimenGrowthGoalsCard"></div>
+
+    <div style="margin-top:14px; padding-top:14px; border-top:1px solid #e2e8f0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:0.96rem; color:#0f172a;">📋 Daily Assigned Floor Regiments &amp; Biosecurity Checklist (Sat, Dec 13)</strong>
+          <div style="font-size:0.78rem; color:#64748b;">Check off completed Float Risk, Care/Med, and Sanitation tasks to update employee progress &amp; Float Risk % telemetry live</div>
+        </div>
+        <select id="regimenStaffFilter" onchange="renderRegimenChecklist()" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem; font-weight:600;">
+          <option value="ALL">All Floor Staff (4)</option>
+          <option value="Maya R.">Maya R. (STF-01 • Yard A / Suites / Groom)</option>
+          <option value="Devon T.">Devon T. (STF-02 • Yard B / C / Shadow)</option>
+          <option value="Carlos M.">Carlos M. (STF-04 • Van #02 / PM Yard B)</option>
+          <option value="Elena S.">Elena S. (STF-03 • PM Float / Puppy / Lobby)</option>
+        </select>
+      </div>
+      <div id="regimenChecklistContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
+    </div>
+  </div>
+
   <div id="nextDayView" style="display:none;" style="display:none;">
     <div class="card" style="border-left:5px solid #2563eb;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:0.75rem;">
@@ -1377,6 +1399,74 @@ let rosterSearchQuery = "";
 
   document.addEventListener("DOMContentLoaded", () => setTimeout(initCollapsibleSections, 80));
   setTimeout(initCollapsibleSections, 150);
+</script>
+
+
+<script>
+  window.regimenTasksData = window.regimenTasksData || [
+    { id: "REG-01", staff: "Maya R.", zone: "Yard A", type: "ALERT", title: "12:00 PM Rimadyl 25mg oral dose for Mateo (PET-503) + mobility ramp check", done: true },
+    { id: "REG-02", staff: "Maya R.", zone: "Quiet Suites", type: "CARE_MED", title: "1:00 PM Apoquel 5.4mg for Cleo (PET-504) + post-lunch owner photo check-in", done: true },
+    { id: "REG-03", staff: "Maya R.", zone: "Grooming", type: "CARE_MED", title: "Low-heat coat dry & post-groom photo check-in for Luna (PET-502)", done: false },
+    { id: "REG-04", staff: "Maya R.", zone: "Yard A", type: "SANITATION", title: "Yard A midday turf & water bowl disinfection (10-min Rescue contact time)", done: false },
+    { id: "REG-05", staff: "Devon T.", zone: "Yard B", type: "ALERT", title: "Verify Toby (PET-112) late check-in (+45m) & PRN Trazodone log", done: true },
+    { id: "REG-06", staff: "Devon T.", zone: "Yard B", type: "CARE_MED", title: "12:00 PM Zyrtec 10mg & paw wipe for Finn (PET-214) + Sadie Dasuquin chew", done: false },
+    { id: "REG-07", staff: "Devon T.", zone: "Yard C", type: "CARE_MED", title: "Large-yard hydration rotation & Galliprant 60mg lunch dose for Bear (PET-415)", done: true },
+    { id: "REG-08", staff: "Devon T.", zone: "Yard B", type: "SANITATION", title: "12:00 PM mid-shift sanitation swap & Yard B kennel washdown", done: false },
+    { id: "REG-09", staff: "Carlos M.", zone: "Transit", type: "ALERT", title: "Rear Van #02 Airlock Bay pre-departure safety check & Bella Gate Code #4419", done: true },
+    { id: "REG-10", staff: "Carlos M.", zone: "Yard B", type: "CARE_MED", title: "12:00 PM relief takeover of Yard B medium active playgroup", done: false },
+    { id: "REG-11", staff: "Carlos M.", zone: "Transit", type: "SANITATION", title: "Van #02 crate sanitization & rear airlock bay floor reset", done: true },
+    { id: "REG-12", staff: "Elena S.", zone: "Lobby Airlock", type: "ALERT", title: "Pull arriving Lobby Pickup Queue pets (Barnaby, Riley, Cleo) to airlock", done: false },
+    { id: "REG-13", staff: "Elena S.", zone: "Puppy Pen", type: "CARE_MED", title: "Puppy Pen 60-min potty/nap cadence & Pip first-day photo check-in", done: true },
+    { id: "REG-14", staff: "Elena S.", zone: "Grooming", type: "SANITATION", title: "01:30 PM Grooming Bay dryer & tub biosecurity reset", done: true }
+  ];
+
+  // Sync window.items with window.regimenTasksData so renderEmployeeRegimenCards() uses live tasks
+  window.items = window.regimenTasksData;
+
+  function toggleRegimenTask(taskId) {
+    const t = window.regimenTasksData.find(x => x.id === taskId);
+    if (!t) return;
+    t.done = !t.done;
+    renderRegimenChecklist();
+    if (typeof renderEmployeeRegimenCards === "function") renderEmployeeRegimenCards();
+    if (typeof renderRegimenChecklist === "function") renderRegimenChecklist();
+  }
+
+  function renderRegimenChecklist() {
+    const box = document.getElementById("regimenChecklistContainer");
+    if (!box) return;
+    const filterVal = document.getElementById("regimenStaffFilter")?.value || "ALL";
+    const list = filterVal === "ALL"
+      ? window.regimenTasksData
+      : window.regimenTasksData.filter(t => t.staff === filterVal);
+
+    box.innerHTML = list.map(t => {
+      const isRisk = t.type === "ALERT" || /med|rimadyl|apoquel|photo|airlock|pickup/i.test(t.title);
+      const badge = isRisk
+        ? '<span style="font-size:0.7rem; font-weight:700; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:2px 7px; border-radius:5px;">🚨 Float Risk</span>'
+        : (t.type === "SANITATION"
+            ? '<span style="font-size:0.7rem; font-weight:700; background:#fffbeb; color:#92400e; border:1px solid #fde68a; padding:2px 7px; border-radius:5px;">🧼 Sanitation</span>'
+            : '<span style="font-size:0.7rem; font-weight:700; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:2px 7px; border-radius:5px;">🐾 Care</span>');
+
+      return `
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border:1px solid ${t.done ? '#cbd5e1' : '#e2e8f0'}; border-radius:8px; background:${t.done ? '#f8fafc' : '#ffffff'}; cursor:pointer;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleRegimenTask('${t.id}')" style="width:16px; height:16px; cursor:pointer;" />
+            <div>
+              <div style="font-size:0.83rem; font-weight:600; color:${t.done ? '#64748b' : '#0f172a'}; text-decoration:${t.done ? 'line-through' : 'none'};">${t.title}</div>
+              <div style="font-size:0.72rem; color:#64748b; margin-top:2px;">👤 <strong>${t.staff}</strong> • 📍 ${t.zone}</div>
+            </div>
+          </div>
+          ${badge}
+        </label>
+      `;
+    }).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderRegimenChecklist();
+    if (typeof renderEmployeeRegimenCards === "function") renderEmployeeRegimenCards();
+  });
 </script>
 
 </body>
