@@ -81,8 +81,13 @@
     .board-header { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 0.85rem; color: var(--muted); }
     .legend { display: flex; gap: 12px; font-size: 0.78rem; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
-    .hub-spoke-grid { display: grid; grid-template-columns: 1fr 44px 1.05fr; gap: 12px; align-items: center; }
-    @media (max-width: 720px) { .hub-spoke-grid { grid-template-columns: 1fr; } .connector-col { display: none; } }
+    .hub-spoke-grid { display: grid; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1.05fr); gap: 10px; align-items: stretch; width: 100%; box-sizing: border-box; }
+    .hub-spoke-grid .node, .hub-spoke-grid .spokes-col { min-width: 0; box-sizing: border-box; }
+    @media (max-width: 980px) {
+      .hub-spoke-grid { grid-template-columns: 1fr; }
+      .connector-col { flex-direction: row !important; padding: 6px 0; }
+      .connector-col span { transform: rotate(90deg); }
+    }
     .spokes-col { display: flex; flex-direction: column; gap: 14px; }
     .connector-col { display: flex; flex-direction: column; justify-content: space-around; align-items: center; height: 100%; color: var(--accent); font-weight: bold; }
     .node { background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 14px 16px; cursor: pointer; }
@@ -181,43 +186,54 @@
           <div class="spokes-col">
             <div class="node selected" data-node="roster" tabindex="0" role="button">
               <div class="node-top">
-                <span class="stage-tag">1. Shift Readiness</span>
+                <span class="stage-tag">1. Storefront Logistics</span>
                 <span class="auth-badge auth-rw" id="badge-roster">Read / Shift Ack</span>
               </div>
-              <div class="node-title">Staff Regimens, Roster &amp; Alerts</div>
-              <div class="node-handoff">Sets floor zone coverage, Van #02 dispatch &amp; out-of-window variance/cancellation owner reviews.</div>
-              <div class="node-footer"><span>Feeds roster &rarr;</span><span>Inspect &rarr;</span></div>
+              <div class="node-title">Storefront Logistics</div>
+              <div class="node-handoff">Staff shifts, zone capacity caps, sanitation logs &amp; urgent med alerts.</div>
+              <div class="node-footer"><span style="color:#38bdf8; font-weight:700;">Zone Caps &amp; Med Alerts &rarr;</span><span>Inspect &rarr;</span></div>
             </div>
             <div class="node" data-node="service" tabindex="0" role="button">
               <div class="node-top">
-                <span class="stage-tag">2. Floor Execution</span>
+                <span class="stage-tag">2. Pet Services</span>
                 <span class="auth-badge auth-rw" id="badge-service">Read / Write Log</span>
               </div>
-              <div class="node-title">Client &amp; Staff Service Progress</div>
-              <div class="node-handoff">Tracks live fulfillment, check-in timestamps &amp; floor bottleneck flags.</div>
-              <div class="node-footer"><span>Raises flag &rarr;</span><span>Inspect &rarr;</span></div>
+              <div class="node-title">Pet Services</div>
+              <div class="node-handoff">Live care milestones, check-in timestamps &amp; stage cutoff flags.</div>
+              <div class="node-footer"><span style="color:#38bdf8; font-weight:700;">Stage Delays &amp; Holds &rarr;</span><span>Inspect &rarr;</span></div>
             </div>
             <div class="node" data-node="transport" tabindex="0" role="button">
               <div class="node-top">
-                <span class="stage-tag">3. Route Control</span>
+                <span class="stage-tag">3. Van Route</span>
                 <span class="auth-badge auth-rw" id="badge-transport">Driver Dispatch</span>
               </div>
-              <div class="node-title">Daily Transport &amp; Driver Dispatch</div>
-              <div class="node-handoff">Validates pickup/dropoff route sequence &amp; transit delay variances.</div>
-              <div class="node-footer"><span>Flags delay &rarr;</span><span>Inspect &rarr;</span></div>
+              <div class="node-title">Van Route</div>
+              <div class="node-handoff">Driver stop sequence, vehicle crate locks &amp; 15-min SLA arrival windows.</div>
+              <div class="node-footer"><span style="color:#38bdf8; font-weight:700;">Van ETAs &amp; Crate Loads &rarr;</span><span>Inspect &rarr;</span></div>
             </div>
           </div>
-          <div class="connector-col"><span>&rarr;</span><span>&rarr;</span><span>&rarr;</span></div>
+
+          <div class="connector-col" style="display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:24px 0; border-left:1px dashed rgba(56,189,248,0.35); border-right:1px dashed rgba(56,189,248,0.35);">
+            <span title="Zone Caps & Med Alerts to Manager Console">&rarr;</span>
+            <span title="Stage Delays & Holds to Manager Console">&rarr;</span>
+            <span title="Van ETAs & Crate Loads to Manager Console">&rarr;</span>
+            <span style="color:#34d399; font-size:0.85rem;" title="Float Relief & Approvals back to Operations">&larr;</span>
+          </div>
+
           <div class="node node-hub" data-node="hub" tabindex="0" role="button">
             <div>
               <div class="node-top">
-                <span class="stage-tag">4. Governance Hub</span>
+                <span class="stage-tag">4. Manager Console</span>
                 <span class="auth-badge auth-restricted" id="badge-hub">Read-Only Status</span>
               </div>
-              <div class="node-title">1. Cross-Functional Deviation Triage & Escalation Hub</div>
-              <div class="node-handoff" style="margin-top:8px;">Consolidates Red/Yellow/Green floor status, enforces QA deviation holds, triggers donor-department flexing, and surfaces COPQ trade-offs.</div>
+              <div class="node-title">Manager Console</div>
+              <div class="node-handoff" style="margin-top:8px;">Consolidates live floor status, clears QA holds, dispatches float relief, and tracks First-Pass Yield &amp; COPQ.</div>
+              <div style="margin-top:12px; padding:8px 10px; border-radius:8px; background:rgba(15,23,42,0.65); border:1px solid rgba(56,189,248,0.3); font-size:0.76rem; color:#cbd5e1; line-height:1.45;">
+                <div><strong style="color:#38bdf8;">Inputs (&rarr;):</strong> Zone Caps, Stage Holds &amp; Van ETAs</div>
+                <div style="margin-top:4px;"><strong style="color:#34d399;">Feedback (&larr;):</strong> Float Relief &amp; Hold Clearances</div>
+              </div>
             </div>
-            <div class="node-footer"><span>&larr; Reallocates</span><span>Inspect Hub &rarr;</span></div>
+            <div class="node-footer"><span style="color:#34d399; font-weight:700;">&larr; Float Relief &amp; Approvals</span><span>Inspect Console &rarr;</span></div>
           </div>
         </div>
       </section>
