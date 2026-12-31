@@ -576,47 +576,9 @@ function focusVanStop(lat, lng, seq) {
       </div>
     </div>
 </div>
-    <details id="dailyChecklistDropdown" open style="margin-bottom:14px; border:1px solid #cbd5e1; border-radius:10px; background:#ffffff; overflow:hidden;">
-      <summary style="list-style:none; cursor:pointer; padding:11px 14px; background:#f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div>
-          <strong style="font-size:0.95rem; color:#0f172a;">📋 Daily Assigned Floor Regiments &amp; Biosecurity Checklist (Sat, Dec 13) ▾</strong>
-          <div style="font-size:0.76rem; color:#475569;">Click to expand/collapse • Focused strictly on critical Float Risk protocols &amp; IL § 25.120 sanitation sign-offs</div>
-        </div>
-        <span id="checklistDropdownCount" style="background:#0f172a; color:#ffffff; font-size:0.74rem; font-weight:700; padding:3px 10px; border-radius:999px;">Actionable Regimens</span>
-      </summary>
+    
 
-      <div style="padding:12px 14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <select id="regimenStaffFilter" onchange="renderRegimenChecklist()" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem; font-weight:600;">
-            <option value="ALL">All Floor Staff (4)</option>
-            <option value="Maya R.">Maya R. (STF-01 • Yard A / Suites / Groom)</option>
-            <option value="Devon T.">Devon T. (STF-02 • Yard B / C / Shadow)</option>
-            <option value="Carlos M.">Carlos M. (STF-04 • Van #02 / PM Yard B)</option>
-            <option value="Elena S.">Elena S. (STF-03 • PM Float / Puppy / Lobby)</option>
-          </select>
-          <span style="font-size:0.74rem; color:#64748b;">Routine daycare/boarding pet rows stay in Live Operational Roster</span>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; padding:9px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
-          <select id="newRegStaff" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; font-weight:600; background:#fff;">
-            <option value="Maya R.">Maya R. (STF-01)</option>
-            <option value="Devon T.">Devon T. (STF-02)</option>
-            <option value="Carlos M.">Carlos M. (STF-04)</option>
-            <option value="Elena S.">Elena S. (STF-03)</option>
-          </select>
-          <select id="newRegType" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; font-weight:600; background:#fff;">
-            <option value="ALERT">🚨 Float Risk (Med / Alert / Airlock)</option>
-            <option value="SANITATION">🧼 Biosecurity Sanitation (IL § 25.120)</option>
-          </select>
-          <input type="text" id="newRegTitle" placeholder="Add critical floor regimen or sanitation sign-off..." onkeydown="if(event.key==='Enter') addRegimenTask()" style="flex:1; min-width:200px; padding:5px 9px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem;" />
-          <button type="button" onclick="addRegimenTask()" style="background:#0f172a; color:#ffffff; border:none; border-radius:6px; padding:5px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">+ Add Regimen</button>
-        </div>
-
-        <div id="regimenChecklistContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
-      </div>
-    </details>
-
-    <!-- Duplicate zone grid removed; unified into Daily Assigned Floor Regiments -->
+    <div id="rosterZonesContainer" class="pack-grid"></div>
 
 
 <!-- === PLAY PEN PACK CLUSTERS WITH ZONE PILL FILTERING === -->
@@ -905,41 +867,22 @@ let rosterSearchQuery = "";
         </div>
       `;
 
-      const zoneChecklist = (window.regimenTasksData || []).filter(t =>
-        (t.zone && t.zone.toLowerCase().includes(z.zone.toLowerCase())) ||
-        (z.zone === "Transit" && t.zone && t.zone.toLowerCase().includes("van")) ||
-        (t.staff === z.staff && t.zone === z.zone)
-      );
-
-      const checklistWrap = document.createElement("div");
-      checklistWrap.style.cssText = "padding:8px 10px; display:flex; flex-direction:column; gap:6px; background:#ffffff;";
-
-      if (zoneChecklist.length > 0) {
-        checklistWrap.innerHTML = zoneChecklist.map(t => {
-          const isSan = t.type === "SANITATION";
-          const isMed = t.type === "CARE_MED";
-          const badge = isSan
-            ? `<span style="font-size:0.68rem; font-weight:700; background:#fffbeb; color:#92400e; border:1px solid #fde68a; padding:2px 6px; border-radius:5px; white-space:nowrap;">🧼 IL § 25.120</span>`
-            : (isMed
-              ? `<span style="font-size:0.68rem; font-weight:700; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:2px 6px; border-radius:5px; white-space:nowrap;">💊 Care / Med</span>`
-              : `<span style="font-size:0.68rem; font-weight:700; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:2px 6px; border-radius:5px; white-space:nowrap;">🚨 Float Risk</span>`);
-          return `
-            <label onclick="event.stopPropagation()" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; border:1px solid ${t.done ? "#cbd5e1" : "#e2e8f0"}; border-radius:7px; background:${t.done ? "#f8fafc" : "#ffffff"}; cursor:pointer;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleRegimenTask('${t.id}'); renderRoster();" style="width:15px; height:15px; cursor:pointer;" />
-                <div>
-                  <div style="font-size:0.8rem; font-weight:600; color:${t.done ? "#64748b" : "#0f172a"}; text-decoration:${t.done ? "line-through" : "none"};">${t.title}</div>
-                  <div style="font-size:0.7rem; color:#64748b; margin-top:1px;">👤 Assigned: <strong>${t.staff}</strong> • ${pets.length} active pets in zone</div>
-                </div>
-              </div>
-              ${badge}
-            </label>
-          `;
-        }).join("");
-      } else {
-        checklistWrap.innerHTML = `<div style="font-size:0.76rem; color:#64748b; padding:4px 6px;">✔ All critical regimens clear for ${z.staff} (${pets.length} pets monitored)</div>`;
-      }
-      card.appendChild(checklistWrap);
+      sortPetsByPriority(pets).forEach(pet => {
+        const row = document.createElement("div");
+        row.className = pet.medFlagged ? "pet-row med-flagged-card" : "pet-row";
+        if (pet.medFlagged) {
+          row.style.background = "#fef2f2";
+          row.style.borderColor = "#fca5a5";
+        }
+        row.setAttribute("data-pet-id", pet.id);
+        row.onclick = (e) => openPetProfile(pet.id, e);
+        const med = pet.medFlagged ? `<span class="med-badge">💊 Med Flagged</span>` : "";
+        const preBadge = pet.preStageEta ? `<span style="font-size:0.72rem; font-weight:700; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; padding:2px 7px; border-radius:6px;">${pet.preStageEta}</span>` : "";
+        const photoBadge = pet.photoRequested ? `<span style="font-size:0.72rem; font-weight:700; background:#ffedd5; color:#9a3412; border:1px solid #fdba74; padding:2px 7px; border-radius:6px;">📸 Photo Due</span>` : "";
+        const addr = (pet.zone === "Transit" && pet.transitAddress) ? `<div class="transit-line">📍 ${pet.transitAddress}</div>` : "";
+        row.innerHTML = `<div class="pet-primary"><div class="pet-title-line"><span class="pet-name">${pet.name} (${pet.id})</span>${getServiceBadgeHtml(pet.serviceCategory)}<span class="weight-tag">${pet.weight.toFixed(1)} lbs</span>${med}${preBadge}${photoBadge}</div><div class="owner-line">💬 ${pet.lastOwnerUpdate}</div>${addr}</div><span class="profile-btn">Profile ›</span>`;
+        card.appendChild(row);
+      });
       container.appendChild(card);
     });
   }
@@ -1080,6 +1023,46 @@ let rosterSearchQuery = "";
   
   <div class="card" id="regimensView" style="display:none; margin-bottom:1rem; padding:16px;">
 
+
+    <details id="dailyChecklistDropdown" open style="margin-bottom:14px; border:1px solid #cbd5e1; border-radius:10px; background:#ffffff; overflow:hidden;">
+      <summary style="list-style:none; cursor:pointer; padding:11px 14px; background:#f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <strong style="font-size:0.95rem; color:#0f172a;">📋 Daily Assigned Floor Regiments &amp; Biosecurity Checklist (Sat, Dec 13) ▾</strong>
+          <div style="font-size:0.76rem; color:#475569;">Click to expand/collapse • Focused strictly on critical Float Risk protocols &amp; IL § 25.120 sanitation sign-offs</div>
+        </div>
+        <span id="checklistDropdownCount" style="background:#0f172a; color:#ffffff; font-size:0.74rem; font-weight:700; padding:3px 10px; border-radius:999px;">Actionable Regimens</span>
+      </summary>
+
+      <div style="padding:12px 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <select id="regimenStaffFilter" onchange="renderRegimenChecklist()" style="padding:5px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem; font-weight:600;">
+            <option value="ALL">All Floor Staff (4)</option>
+            <option value="Maya R.">Maya R. (STF-01 • Yard A / Suites / Groom)</option>
+            <option value="Devon T.">Devon T. (STF-02 • Yard B / C / Shadow)</option>
+            <option value="Carlos M.">Carlos M. (STF-04 • Van #02 / PM Yard B)</option>
+            <option value="Elena S.">Elena S. (STF-03 • PM Float / Puppy / Lobby)</option>
+          </select>
+          <span style="font-size:0.74rem; color:#64748b;">Routine daycare/boarding pet rows stay in Live Operational Roster</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; padding:9px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+          <select id="newRegStaff" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; font-weight:600; background:#fff;">
+            <option value="Maya R.">Maya R. (STF-01)</option>
+            <option value="Devon T.">Devon T. (STF-02)</option>
+            <option value="Carlos M.">Carlos M. (STF-04)</option>
+            <option value="Elena S.">Elena S. (STF-03)</option>
+          </select>
+          <select id="newRegType" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; font-weight:600; background:#fff;">
+            <option value="ALERT">🚨 Float Risk (Med / Alert / Airlock)</option>
+            <option value="SANITATION">🧼 Biosecurity Sanitation (IL § 25.120)</option>
+          </select>
+          <input type="text" id="newRegTitle" placeholder="Add critical floor regimen or sanitation sign-off..." onkeydown="if(event.key==='Enter') addRegimenTask()" style="flex:1; min-width:200px; padding:5px 9px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem;" />
+          <button type="button" onclick="addRegimenTask()" style="background:#0f172a; color:#ffffff; border:none; border-radius:6px; padding:5px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">+ Add Regimen</button>
+        </div>
+
+        <div id="regimenChecklistContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
+      </div>
+    </details>
 
     <div id="regimenGrowthGoalsCard"></div>
   </div>
@@ -1744,16 +1727,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-<script>
-  const _prevRenderRoster = window.renderRoster;
-  window.renderRoster = function() {
-    if (typeof _prevRenderRoster === "function") _prevRenderRoster();
-    if (typeof activePackZone === "undefined" || activePackZone !== "AZ") {
-      document.querySelectorAll("#rosterZonesContainer .zone-group .pet-row").forEach(el => el.remove());
-    }
-    if (typeof initCollapsibleSections === "function") initCollapsibleSections();
-  };
-</script>
+
 </body>
 </html>
 <script>
