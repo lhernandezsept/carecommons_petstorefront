@@ -1526,6 +1526,45 @@ let rosterSearchQuery = "";
     if (typeof renderRegimenChecklist === "function") renderRegimenChecklist(); if (typeof renderRoster === "function") renderRoster();
   }
 
+  
+  function getEmployeeMedProfilesHtml(empName) {
+    const pets = typeof getUniqueRosterPets === "function"
+      ? getUniqueRosterPets()
+      : (typeof ROSTER_PETS !== "undefined" ? ROSTER_PETS : []);
+
+    const zoneMap = {
+      "Maya R.": ["Yard A", "Quiet Suites", "Grooming"],
+      "Devon T.": ["Yard B", "Yard C"],
+      "Carlos M.": ["Transit"],
+      "Elena S.": ["Puppy Pen"]
+    };
+    const empZones = zoneMap[empName] || [];
+    const medPets = pets.filter(pet => pet.medFlagged && empZones.includes(pet.zone));
+
+    if (medPets.length === 0) {
+      return `<div style="padding:6px 12px; background:#f8fafc; border-top:1px solid #e2e8f0; font-size:0.72rem; color:#64748b;">💊 Active Medication Profiles: <strong>None scheduled</strong> in assigned zones</div>`;
+    }
+
+    const pills = medPets.map(pet => `
+      <button type="button" onclick="event.stopPropagation(); if(typeof openPetProfile==='function') openPetProfile('${pet.id}', event);"
+        style="display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:6px; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; font-size:0.72rem; font-weight:700; cursor:pointer; text-align:left;"
+        title="Click to inspect ${pet.name}'s medication & care profile">
+        💊 <strong>${pet.name} (${pet.id})</strong> • ${pet.zone}: <span style="font-weight:500;">${pet.medSummary || "Med Protocol"}</span> ›
+      </button>
+    `).join("");
+
+    return `
+      <div style="padding:7px 12px; background:#fffafa; border-top:1px solid #fecaca; display:flex; flex-direction:column; gap:5px;">
+        <div style="font-size:0.71rem; font-weight:800; color:#991b1b; text-transform:uppercase; letter-spacing:0.03em;">
+          💊 Active Medication Profiles (${medPets.length}) — Click to Open Care Card
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          ${pills}
+        </div>
+      </div>
+    `;
+  }
+
   function renderRegimenChecklist() {
     const box = document.getElementById("regimenChecklistContainer");
     const countBadge = document.getElementById("checklistDropdownCount");
@@ -1620,6 +1659,7 @@ let rosterSearchQuery = "";
               "Elena S. @ 01:30 PM (PM Playgroup & Pickup)"
             }</span>
           </div>
+          ${getEmployeeMedProfilesHtml(emp.name)}
           <div style="padding:10px; display:flex; flex-direction:column; gap:7px; border-top:1px solid #e2e8f0; background:#ffffff;">
             ${rowsHtml}
           </div>
@@ -2179,6 +2219,17 @@ document.addEventListener("DOMContentLoaded", () => {
         body.innerHTML = `<div style="font-size:0.76rem; color:#64748b; padding:4px 6px;">✔ All critical regimens clear for <strong>${zoneObj.staff}</strong></div>`;
       }
 
+      const zoneMedPets = (typeof ROSTER_PETS !== "undefined" ? ROSTER_PETS : []).filter(
+        (pet, idx, arr) => pet.medFlagged && pet.zone === zoneObj.zone && arr.findIndex(x => x.id === pet.id) === idx
+      );
+      if (zoneMedPets.length > 0) {
+        const medStrip = document.createElement("div");
+        medStrip.style.cssText = "padding:6px 9px; background:#fef2f2; border:1px solid #fecaca; border-radius:7px; display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:0.72rem;";
+        medStrip.innerHTML = `<strong style="color:#991b1b;">💊 Med Profiles:</strong> ` + zoneMedPets.map(pet =>
+          `<button type="button" onclick="event.stopPropagation(); if(typeof openPetProfile==='function') openPetProfile('${pet.id}', event);" style="background:#ffffff; border:1px solid #fca5a5; color:#991b1b; border-radius:5px; padding:2px 7px; font-size:0.71rem; font-weight:700; cursor:pointer;">${pet.name} (${pet.id}) • ${pet.medSummary || "Med"} ›</button>`
+        ).join("");
+        body.prepend(medStrip);
+      }
       group.appendChild(body);
 
       // Dynamically update the zone sub-header "Next:" status based on open checkboxes
