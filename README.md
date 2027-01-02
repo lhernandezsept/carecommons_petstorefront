@@ -37,7 +37,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 ### Storefront Navigator Preview
 
-[![Storefront Navigator — Executive Portfolio & Governance Hub](diagrams/storefront_navigator_2027.png)](https://lhernandezsept.github.io/carecommons_petstorefront/)
+[![Storefront Navigator — Executive Portfolio & Governance Hub](diagrams/storefront_navigator_live.png)](https://lhernandezsept.github.io/carecommons_petstorefront/)
 
 > **[Launch Live Storefront Navigator →](https://lhernandezsept.github.io/carecommons_petstorefront/)** • Interactive executive hub showcasing real-time compliance KPIs (`0 Audit Breaches`, `$0 Revenue Leak`, `15-Min Route SLA`, `100% COPQ Tracked`) and role-scoped operational prototypes.
 
