@@ -35,14 +35,6 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 | **3. Van Route** *(Driver Dispatch & Route Compliance)* | **[Launch Transport Console](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html)** • **[View Statistical Chart](https://github.com/lhernandezsept/carecommons_petstorefront/blob/main/diagrams/19_transport_sequence_validation.png)** | `sql/07_transport_routing.sql` • `scripts/analyze_transport_sequence.py` | `data/transport_samples/transport_route_performance_eval.csv` |
 | **4. Manager Console** *(1. Manager: Checkout & 2. Manager: Rubric)* | **[Launch Escalation Hub](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html)** | `sql/daily_ops_governance.sql` | `data/daily_ops_log.csv` || **2. Pet Services** *(Milestone Traceability & Stage Cutoffs)* | **[Launch Service Progress](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html)** | `sql/service_progress_schema.sql` | `data/progress_samples/` |
 
-### Storefront Navigator Preview
-
-[![Storefront Navigator — Executive Portfolio & Governance Hub](diagrams/storefront_navigator_live.png)](https://lhernandezsept.github.io/carecommons_petstorefront/)
-
-> **[Launch Live Storefront Navigator →](https://lhernandezsept.github.io/carecommons_petstorefront/)** • Interactive executive hub showcasing real-time compliance KPIs (`0 Audit Breaches`, `$0 Revenue Leak`, `15-Min Route SLA`, `100% COPQ Tracked`) and role-scoped operational prototypes.
-
----
-
 ##  manager-queue_ops_escalation_hub Pipeline (2026)
 
 [![Launch Live manager-queue_ops_escalation_hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/manager-queue_ops_escalation_hub.html)
@@ -52,7 +44,6 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 ### Interactive manager-queue_ops_escalation_hub (Live Web App)
 
 ![Interactive manager-queue_ops_escalation_hub UI Preview](diagrams/22_ops_escalation_hub_ui.png)
-
 
 **Daily Operations Pulse — Siloed Department Visibility & Executive Escalation:**
 
@@ -120,6 +111,17 @@ End-to-end route optimization and driver dispatch workflow anchored at our **Por
 
 [![Launch Live Transport Prototype](https://img.shields.io/badge/Launch_Live_Transport_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/driver_route_prototype.html)
 
+---
+
+### Storefront Navigator Preview
+
+[![Storefront Navigator — Executive Portfolio & Governance Hub](diagrams/storefront_navigator_live.png)](https://lhernandezsept.github.io/carecommons_petstorefront/)
+
+> **[Launch Live Storefront Navigator →](https://lhernandezsept.github.io/carecommons_petstorefront/)** • Interactive executive hub showcasing real-time compliance KPIs (`0 Audit Breaches`, `$0 Revenue Leak`, `15-Min Route SLA`, `100% COPQ Tracked`) and role-scoped operational prototypes.
+
+---
+
+---
 
 ## 1. Storefront Logistics — Float Board & Floor Compliance Module (2026)
 
@@ -143,7 +145,6 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 [![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
 
 *Click the badge or preview image above to launch the live interactive **Storefront View** console.*
-
 
 > **How to Test:** Switch between **Staff View** (check off assigned sanitation regimens and urgent medication alerts to advance shift progress bars) and **Manager View** (assign new zone tasks or urgent alerts to floor staff).
 
