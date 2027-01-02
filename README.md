@@ -68,6 +68,12 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
 
 ## 2. Pet Services — Live Milestone Traceability & Cutoff Module (2026)
 
+#### Pet Services & Stage Cutoff Preview
+
+[![2. Pet Services — Live Milestone Traceability & Stage Cutoff Console](diagrams/17_interactive_progress_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html)
+
+> **[Launch Live Service Progress →](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html)** • Synchronized **Client View / Staff View** milestone tracking (`20% → 100%`), automated `DECLINED_CUTOFF` enforcement past 60%, and real-time invoice reconciliation.
+
 Upgrades static end-of-day pet care reports into an **interactive, milestone-driven progress bar** embedded in client pet profiles. Staff log standard care tasks once, automatically advancing client visibility while enabling structured mid-service check-ins (photo requests, eligible add-on services, and care notes) governed by stage-based cutoff rules.
 
 ### Key Deliverables
@@ -94,6 +100,12 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 | **Cleo** (`BKG-2026-104`) | Transport | Stage 3 (`60%`) | Enforces `DECLINED_CUTOFF` on ineligible add-ons | **`$40.00`** |
 
 ## 3. Van Route — Daily Transport & Route Compliance Module (2026)
+
+#### Van Route Dispatch & Statistical Validation Preview
+
+[![3. Van Route — Transport Sequence & Cohort Care-Density Validation](diagrams/19_transport_sequence_validation.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html)
+
+> **[Launch Live Transport Console →](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html)** • Pre-departure vehicle crate locks (`4/6 crates`), 15-minute curbside SLA tracking, and statistical cohort capacity validation (`r = -0.236, p < 0.0001`).
 
 End-to-end route optimization and driver dispatch workflow anchored at our **Portage Park, Chicago (`60641`)** hub. Calculates capacity-constrained pickup/dropoff manifests, locks dispatch schedules prior to departure, and equips drivers with a mobile-ready sequential stop tracker that triggers real-time owner status alerts.
 
