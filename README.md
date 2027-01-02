@@ -1,24 +1,27 @@
-> **Featured Flagship Case Study:** [Read the Full Manager Console Governance & COPQ Deep-Dive (`CASE_STUDY_MANAGER_CONSOLE.md`)](CASE_STUDY_MANAGER_CONSOLE.md)
+# Storefront Navigator (`PRJ-104`)
+**Relational Data Governance & Operations Suite for Regulated Animal Care**
 
-# Pet Care Operations & Governance
+An end-to-end data governance and operations platform built with **PostgreSQL, Python, and role-based web consoles** for a 3,500 sq. ft. boarding, daycare, and grooming facility governed by **8 Ill. Adm. Code § 25.120**.
 
-* **Project Domain:** Illinois Animal Care Services (Boarding, Daycare & Grooming Operations)
-* **Regulatory Scope:** Illinois Animal Welfare Act (`225 ILCS 605` / `8 Ill. Adm. Code § 25.120`), Illinois Animal Control Act, Illinois Veterinary Confidentiality Principles (`225 ILCS 115/25.17(e)`), and CAN-SPAM Act.
-* **Core Relational Tables:** `portfolio_clients.csv` (`1:N`) → `portfolio_pets.csv` (`1:N`) → `portfolio_service_bookings.csv` & `portfolio_service_billings.csv`
+* **Compliance & Security:** Enforces 4-layer Row-Level Security, automated vaccine check-in gates, and enclosure weight caps (`≤ 25.0 lbs`) across `190` active profiles and `282` stays (`0` integrity errors).
+* **Data-Backed Capacity:** Aggregates operational records into a Zero-PII cohort snapshot (`vw_partner_population_insights`), using statistical testing (`r = -0.236, p < 0.0001`) to set senior/medication staffing ratios and a 50-unit holiday boarding layout.
+* **Live Interactive Hub:** **[Open Storefront Navigator →](https://lhernandezsept.github.io/carecommons_petstorefront/)**
 
-> **Executive Overview — Bridging Illinois Regulatory Governance with Physical Facility Capacity:**  
-> This repository models an end-to-end relational data governance architecture (`PostgreSQL` / `Supabase` + `Python`) built for Illinois animal care operations under **8 Ill. Adm. Code § 25.120**. Beyond enforcing 4-layer Row-Level Security, immunization gates, and enclosure weight caps (`RUN-SM-01 <= 25.0 lbs`), the pipeline aggregates operational records (`n = 190` active pets; `n = 282` stays) into a **Zero-PII 3×3 Weight Tier × Life Stage Snapshot** (`vw_partner_population_insights`). Grounded in statistical care-density testing (`r = -0.236, p < 0.0001`), these metrics directly inform our [3,500 Sq. Ft. Facility Layout & Supply Chain Proposal](deliverables/facility_layout_and_capacity_proposal.md)—optimizing biosecurity play-yard zoning, senior/medication staffing ratios, and a 50-unit holiday boarding layout.
+### Core Governance & Analytics Pipelines
 
----
+| Domain | Data Source | SQL / Python Pipeline |
+| :--- | :--- | :--- |
+| **First-Pass Yield & Bottlenecks** | `data/ops_fpy_bottlenecks.csv` | `sql/10_fpy_bottleneck_analytics.sql` |
+| **Route Sequence Validation** | `data/transport_samples/transport_route_performance_eval.csv` | `scripts/analyze_transport_sequence.py` |
+| **Zero-Slack Capacity & Float Relief** | `data/ops_zero_slack_capacity.csv` | `sql/11_zero_slack_capacity_view.sql` |
+| **COPQ & Margin Governance** | `data/daily_ops_log.csv` | `sql/daily_ops_governance.sql` |
 
-### 🧭 Interactive executive- audit & operational navigator
-> **[Launch Live Workflow & Role-Access Navigator →](https://lhernandezsept.github.io/carecommons_petstorefront/)** *(Cmd + Click or middle-click to open in a new tab)*  
-> Filter operations by **First-Pass Yield**, **Route Sequence**, **Zero-Slack Capacity**, or **COPQ**; simulate **Frontline**, **QA/Compliance**, and **Executive** access scopes; and submit workflow improvement suggestions directly to the Business Owner review queue.
+<details>
+<summary><strong>⚖️ Regulatory Scope & Core Relational Schema Details</strong></summary>
 
-* **First-Pass Yield & Bottlenecks:** [`data/ops_fpy_bottlenecks.csv`](data/ops_fpy_bottlenecks.csv) • [`sql/10_fpy_bottleneck_analytics.sql`](sql/10_fpy_bottleneck_analytics.sql)
-* **Route Sequence Validation:** [`data/transport_samples/transport_route_performance_eval.csv`](data/transport_samples/transport_route_performance_eval.csv) • [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py)
-* **Zero-Slack Capacity & Donor Flex:** [`data/ops_zero_slack_capacity.csv`](data/ops_zero_slack_capacity.csv) • [`sql/11_zero_slack_capacity_view.sql`](sql/11_zero_slack_capacity_view.sql)
-* **COPQ & Margin Governance:** [`data/daily_ops_log.csv`](data/daily_ops_log.csv) • [`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql)
+* **Regulatory Scope:** Illinois Animal Welfare Act (`225 ILCS 605` / `8 Ill. Adm. Code § 25.120`), Illinois Animal Control Act, Illinois Veterinary Confidentiality Principles (`225 ILCS 115/25.17(e)`), and `CAN-SPAM Act`.
+* **Core Relational Tables:** `portfolio_clients.csv` (`1:N`) → `portfolio_pets.csv` (`1:N`) → `portfolio_service_bookings.csv` & `portfolio_service_billings.csv`.
+</details>
 
 ## 🚀 Interactive Operational Prototypes (Quick-Jump Hub)
 
