@@ -144,7 +144,7 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
 
 ---
 
-## 1. Repository Index
+## Repository Index & Data Dictionary
 
 | Entity Folder | Field Specifications | Governance & Visibility Matrix | Illinois Regulatory & QA Rules |
 | :--- | :--- | :--- | :--- |
@@ -159,7 +159,7 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
 
 ---
 
-## 2. 4-Layer Data Governance Architecture
+## 4-Layer Data Governance Architecture
 
 All three core tables enforce a unified **4-layer security boundary model** so public web traffic, email marketing, logged-in pet owners, and internal facility staff only access data authorized for their role:
 
@@ -200,7 +200,7 @@ F --> V4
 
 ---
 
-## 3. Cross-Table Illinois Regulatory QA Joins (`Layer 4`)
+## Cross-Table Illinois Regulatory QA Joins (`Layer 4`)
 
 While single-table checks live in each folder's `03_illinois_qa_rules.md` file, the QA pipeline runs four cross-table join validations before approving bookings for facility operations:
 
@@ -211,7 +211,7 @@ While single-table checks live in each folder's `03_illinois_qa_rules.md` file, 
 | **`XCHK_IL_EMERGENCY_AGENT`** | `service_bookings` ⋈ `clients` | `8 Ill. Adm. Code § 25.120` | Flags active stays where `clients.emergency_agent_phone IS NULL` or equals `clients.primary_phone`. |
 | **`XCHK_FACILITY_ENCLOSURE_CAP`** | `service_bookings` ⋈ `pets` | Facility Safety / Capacity | Flags dogs with `pets.weight_lbs > 25.0` assigned to small enclosures (`station_id = 'RUN-SM-01'`). |
 
-## 4. Pipeline Validation & Governance KPI Snapshot
+## Pipeline Validation & Governance KPI Snapshot
 
 Validated across a synthetic relational dataset generated via Python (`Faker`) and governed in PostgreSQL (Supabase):
 
@@ -228,7 +228,7 @@ Validated across a synthetic relational dataset generated via Python (`Faker`) a
 
 ![QA KPI Snapshot](diagrams/08_qa_kpi_snapshot.png)
 
-## 5. Database Architecture & Operational View Proof
+## Database Architecture & Operational View Proof
 
 ### Relational Schema & Foreign Key Enforcement (Supabase ERD)
 ![Supabase Schema ERD](diagrams/01_supabase_schema_erd.png)
@@ -241,7 +241,7 @@ Validated across a synthetic relational dataset generated via Python (`Faker`) a
 * **Medication & Special Handling Alerts (`vw_medication_and_handling_alerts`):** Isolates active medication routes and disability/safety protocols.
   ![Medication and Handling Alerts View](diagrams/04_vw_medication_and_handling_alerts.png)
 
-## 6. Statistical Operating Markers & Partner Analytics
+## Statistical Operating Markers & Partner Analytics
 
 * **Key Statistical Findings:** Point-biserial correlation confirms smaller/lighter pets (`<= 25 lbs`) carry a statistically significant higher density of medication and mobility/handling alerts (**`r = -0.236, p < 0.0001`**), validating our dedicated `Yard A` small/senior capacity cap (`max_pet_capacity = 8`). Chi-square testing shows attrition (`18` cancelled/no-show bookings) is independent of facility zone (**`chi2 = 1.829, p = 0.6087`**).
 
