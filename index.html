@@ -600,5 +600,27 @@
   </script>
 
 
+
+<style id="drawer-clean-layout">
+  #roleSandboxDetails .workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+  #roleSandboxDetails .side-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    ["alertPulseDetails", "roleSandboxDetails", "suggestionDrawer"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.removeAttribute("open");
+    });
+  });
+</script>
+
 </body>
 </html>
