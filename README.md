@@ -62,8 +62,6 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 - **Relational Schema & Compliance View:** [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) — PostgreSQL DDL enforcing sanitation/alert status constraints and `vw_manager_shift_compliance` progress rollups.
 - **Interactive Staff & Manager Console:** [`prototype/staff-operations_prototype.html`](prototype/staff-operations_prototype.html) — Standalone web app with **Storefront View** operational controls, live completion progress bars, **Live Operational Roster (Saturday, Dec 13, 2026)**, **Next-Day Published Logistics (Sunday, Dec 14, 2026)**, and SQL audit logging.
 
-**How to Test:** Switch between **Staff View** (check off assigned sanitation regimens and urgent medication alerts to advance shift progress bars) and **Manager View** (assign new zone tasks or urgent alerts to floor staff).
-
 ---
 
 ## 2. Pet Services — Live Milestone Traceability & Cutoff Module (2026)
