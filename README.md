@@ -23,19 +23,7 @@ An end-to-end data governance and operations platform built with **PostgreSQL, P
 * **Core Relational Tables:** `portfolio_clients.csv` (`1:N`) → `portfolio_pets.csv` (`1:N`) → `portfolio_service_bookings.csv` & `portfolio_service_billings.csv`.
 </details>
 
-### 📑 Repository Navigation Index
-* [**00. Interactive Operational Prototypes (Quick-Jump Hub)**](#00-quick-jump-hub) *(Always Open)*
-* [**01. End-to-End Database Pipeline Architecture**](#01-pipeline-architecture)
-* [**02. Operational Modules & Live Web Consoles (2.1 – 2.4)**](#02-operational-modules)
-* [**03. 4-Layer Data Governance & Illinois Regulatory QA**](#03-data-governance-qa)
-* [**04. Repository Index & Data Dictionary**](#04-repository-index)
-* [**05. Pipeline Validation & Database Architecture Proof**](#05-pipeline-validation)
-* [**06. Statistical Operating Markers, Floor Plan & 2027 Revenue Forecast**](#06-statistical-analytics)
-
----
-
-<a id="00-quick-jump-hub"></a>
-## 00. 🚀 Interactive Operational Prototypes (Quick-Jump Hub)
+## 🚀 Interactive Operational Prototypes (Quick-Jump Hub)
 
 Explore all four live, browser-based operational workflows hosted on **[GitHub Pages Prototype Hub](https://lhernandezsept.github.io/carecommons_petstorefront/)**:
 
@@ -61,9 +49,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 ---
 
-<a id="01-pipeline-architecture"></a>
-<details>
-<summary><strong>01. End-to-End Database Pipeline Architecture</strong> <em>(Click to expand)</em></summary>
+## End-to-End Database Pipeline Architecture
 
 ```mermaid
 flowchart TD
@@ -91,13 +77,7 @@ flowchart TD
 
 ---
 
-</details>
-<a id="02-operational-modules"></a>
-<details>
-<summary><strong>02. Operational Modules & Live Web Consoles (Modules 2.1 – 2.4)</strong> <em>(Click to expand)</em></summary>
-
-<details>
-<summary><strong>2.1 Storefront Logistics — Float Board & Floor Compliance Module (2026)</strong></summary>
+## 1. Storefront Logistics — Float Board & Floor Compliance Module (2026)
 
 #### Storefront Logistics & Float Board Preview
 
@@ -114,10 +94,7 @@ Role-based operational execution and biosecurity compliance tracker built for ou
 
 ---
 
-</details>
-
-<details>
-<summary><strong>2.2 Pet Services — Live Milestone Traceability & Cutoff Module (2026)</strong></summary>
+## 2. Pet Services — Live Milestone Traceability & Cutoff Module (2026)
 
 #### Pet Services & Stage Cutoff Preview
 
@@ -150,10 +127,7 @@ Upgrades static end-of-day pet care reports into an **interactive, milestone-dri
 | **Mateo** (`BKG-2026-103`) | Boarding | Stage 4 (`80%`) | Senior mobility ramp log + `CARE_NOTE_UPDATE` | **`$78.00`** |
 | **Cleo** (`BKG-2026-104`) | Transport | Stage 3 (`60%`) | Enforces `DECLINED_CUTOFF` on ineligible add-ons | **`$40.00`** |
 
-</details>
-
-<details>
-<summary><strong>2.3 Van Route — Daily Transport & Route Compliance Module (2026)</strong></summary>
+## 3. Van Route — Daily Transport & Route Compliance Module (2026)
 
 #### Van Route Dispatch & Statistical Validation Preview
 
@@ -176,10 +150,7 @@ End-to-end route optimization and driver dispatch workflow anchored at our **Por
 
 ---
 
-</details>
-
-<details>
-<summary><strong>2.4 Manager Console — Deviation Triage, Checkout & Quality Rubric (2026)</strong></summary>
+## 4. Manager Console — Deviation Triage, Checkout & Quality Rubric (2026)
 
 [![Launch Live manager-queue_ops_escalation_hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/manager-queue_ops_escalation_hub.html)
 
@@ -203,13 +174,7 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
 
 ---
 
-</details>
-
-</details>
-
-<a id="04-repository-index"></a>
-<details>
-<summary><strong>04. Repository Index & Data Dictionary</strong> <em>(Click to expand)</em></summary>
+## Repository Index & Data Dictionary
 
 | Entity Folder | Field Specifications | Governance & Visibility Matrix | Illinois Regulatory & QA Rules |
 | :--- | :--- | :--- | :--- |
@@ -224,9 +189,7 @@ To eliminate handoff blind spots across noisy floor environments, support teams,
 
 ---
 
-<a id="03-data-governance-qa"></a>
-<details>
-<summary><strong>03. 4-Layer Data Governance & Illinois Regulatory QA</strong> <em>(Click to expand)</em></summary>
+## 4-Layer Data Governance Architecture
 
 All three core tables enforce a unified **4-layer security boundary model** so public web traffic, email marketing, logged-in pet owners, and internal facility staff only access data authorized for their role:
 
@@ -267,7 +230,7 @@ F --> V4
 
 ---
 
-### Cross-Table Illinois Regulatory QA Joins (`Layer 4`)
+## Cross-Table Illinois Regulatory QA Joins (`Layer 4`)
 
 While single-table checks live in each folder's `03_illinois_qa_rules.md` file, the QA pipeline runs four cross-table join validations before approving bookings for facility operations:
 
@@ -278,14 +241,7 @@ While single-table checks live in each folder's `03_illinois_qa_rules.md` file, 
 | **`XCHK_IL_EMERGENCY_AGENT`** | `service_bookings` ⋈ `clients` | `8 Ill. Adm. Code § 25.120` | Flags active stays where `clients.emergency_agent_phone IS NULL` or equals `clients.primary_phone`. |
 | **`XCHK_FACILITY_ENCLOSURE_CAP`** | `service_bookings` ⋈ `pets` | Facility Safety / Capacity | Flags dogs with `pets.weight_lbs > 25.0` assigned to small enclosures (`station_id = 'RUN-SM-01'`). |
 
-</details>
-
-</details>
-<a id="05-pipeline-validation"></a>
-<details>
-<summary><strong>05. Pipeline Validation & Database Architecture Proof</strong> <em>(Click to expand)</em></summary>
-
-### Governance KPI Snapshot
+## Pipeline Validation & Governance KPI Snapshot
 
 Validated across a synthetic relational dataset generated via Python (`Faker`) and governed in PostgreSQL (Supabase):
 
@@ -302,7 +258,7 @@ Validated across a synthetic relational dataset generated via Python (`Faker`) a
 
 ![QA KPI Snapshot](diagrams/08_qa_kpi_snapshot.png)
 
-### Database Architecture & Operational View Proof
+## Database Architecture & Operational View Proof
 
 ### Relational Schema & Foreign Key Enforcement (Supabase ERD)
 ![Supabase Schema ERD](diagrams/01_supabase_schema_erd.png)
@@ -315,11 +271,7 @@ Validated across a synthetic relational dataset generated via Python (`Faker`) a
 * **Medication & Special Handling Alerts (`vw_medication_and_handling_alerts`):** Isolates active medication routes and disability/safety protocols.
   ![Medication and Handling Alerts View](diagrams/04_vw_medication_and_handling_alerts.png)
 
-</details>
-
-<a id="06-statistical-analytics"></a>
-<details>
-<summary><strong>06. Statistical Operating Markers, Floor Plan & 2027 Revenue Forecast</strong> <em>(Click to expand)</em></summary>
+## Statistical Operating Markers & Partner Analytics
 
 * **Key Statistical Findings:** Point-biserial correlation confirms smaller/lighter pets (`<= 25 lbs`) carry a statistically significant higher density of medication and mobility/handling alerts (**`r = -0.236, p < 0.0001`**), validating our dedicated `Yard A` small/senior capacity cap (`max_pet_capacity = 8`). Chi-square testing shows attrition (`18` cancelled/no-show bookings) is independent of facility zone (**`chi2 = 1.829, p = 0.6087`**).
 
@@ -343,5 +295,3 @@ Generated via [`scripts/analyze_operations_kpis.py`](scripts/analyze_operations_
   ![2026 vs. 2027 Growth Forecast](diagrams/16_yoy_2026_vs_2027_growth_forecast.png)
 
 ---
-
-</details>
