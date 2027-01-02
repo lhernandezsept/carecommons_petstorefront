@@ -125,6 +125,12 @@ Interactive mobile-ready driver dispatch console with pre-departure manifest loc
 
 ## 1. Storefront Logistics — Float Board & Floor Compliance Module (2026)
 
+#### Storefront Logistics & Float Board Preview
+
+[![1. Storefront Logistics — Float Board & Floor Compliance Console](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
+
+> **[Launch Live Storefront Console (`Float Board`) →](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)** • Real-time Support Pressure scoring, **High Workload vs. Steady Level** floater dispatch, and **8 Ill. Adm. Code § 25.120** sanitation & medication sign-offs.
+
 Role-based operational execution and biosecurity compliance tracker built for our **3,500 Sq. Ft. Portage Park facility** under **8 Ill. Adm. Code § 25.120**. Tracks floor staff shift completion progress bars alongside a manager oversight console for assigning sanitation regimens, broadcasting urgent care alerts, and auditing shift sign-offs.
 
 ### Key Deliverables
