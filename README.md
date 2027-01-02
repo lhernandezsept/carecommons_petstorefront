@@ -37,7 +37,7 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 ### Storefront Navigator Preview
 
-[![Storefront Navigator — Executive Portfolio & Governance Hub](diagrams/storefront_navigator_preview.png)](https://lhernandezsept.github.io/carecommons_petstorefront/)
+[![Storefront Navigator — Executive Portfolio & Governance Hub](diagrams/21_hub_and_spoke_ops_governance.png)](https://lhernandezsept.github.io/carecommons_petstorefront/)
 
 > **[Launch Live Storefront Navigator →](https://lhernandezsept.github.io/carecommons_petstorefront/)** • Interactive executive hub showcasing real-time compliance KPIs (`0 Audit Breaches`, `$0 Revenue Leak`, `15-Min Route SLA`, `100% COPQ Tracked`) and role-scoped operational prototypes.
 
@@ -120,20 +120,6 @@ End-to-end route optimization and driver dispatch workflow anchored at our **Por
 
 [![Launch Live Transport Prototype](https://img.shields.io/badge/Launch_Live_Transport_Prototype-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/driver_route_prototype.html)
 
-![Daily Transport & Driver Dispatch UI Preview](diagrams/18_transport_dispatch_ui.png)
-
-### [Drivers View](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html)
-
-Interactive mobile-ready driver dispatch console with pre-departure manifest locks, crate capacity telemetry, and sequential stop execution (`ARRIVED` → `PET_BOARDED` → `COMPLETED`).
-
-![Transport Sequence Validation Chart](diagrams/19_transport_sequence_validation.png)
-
-*Click the badge or preview image above to launch the live interactive **Driver Route & Dispatch Console**.*
-
-- **Transport Sequence Validation:** [`scripts/analyze_transport_sequence.py`](scripts/analyze_transport_sequence.py) — Statistical validation of sequential stop execution (`data/transport_samples/transport_route_performance_eval.csv`).
-
-
-> **How to Test:** Inspect locked vehicle crate capacity (`Van #02`, `4/6` crates), step through sequential neighborhood stops (`Irving Park` → `Logan Square` → `Avondale` → `Portage Park Hub`), and test pre-departure manifest lock governance.
 
 ## 1. Storefront Logistics — Float Board & Floor Compliance Module (2026)
 
