@@ -121,6 +121,12 @@
     .queue-actions { display: flex; gap: 8px; margin-top: 8px; }
     .mini-btn { font-size: 0.74rem; padding: 4px 9px; border-radius: 6px; background: var(--surface-alt); color: var(--accent); border: 1px solid var(--border); cursor: pointer; text-decoration: none; }
   </style>
+
+<style id="mobile-overflow-fix">
+  #alertPulseDetails, #roleSandboxDetails { overflow-x: hidden; box-sizing: border-box; }
+  #alertPulseDetails a, #alertPulseDetails div { max-width: 100%; box-sizing: border-box; word-break: break-word; }
+</style>
+
 </head>
 <body>
 <!-- === RECRUITER CASE STUDY GRID === -->
