@@ -1,7 +1,7 @@
 # Case Study: Reducing Cost of Poor Quality (COPQ) & Handoff Blind Spots via Single-Source Deviation Triage
 
 **Module:** `4. Manager Console` (`1. Manager: Checkout` & `2. Manager: Rubric`)  
-**Live Prototype:** [Launch Manager Console (`manager-queue_ops_escalation_hub.html`)](https://github.io)  
+**Live Prototype:** [Launch Manager Console (`manager-queue_ops_escalation_hub.html`)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html)  
 **Core Artifacts:** `sql/daily_ops_governance.sql` • `scripts/generate_silo_summaries.py` • `data/daily_ops_log.csv`  
 **Governance Baseline:** `PRJ-104` • **8 Ill. Adm. Code § 25.120** (`n = 190` active profiles • `n = 282` stays • `0` referential integrity errors)
 
@@ -66,7 +66,7 @@ Across the sanitized evaluation baseline (`n = 190` profiles; `n = 282` stays), 
 
 ## 5. How to Inspect & Run Locally
 
-1. **Explore the Live Interactive Console:** Open [Manager Console (`manager-queue_ops_escalation_hub.html`)](https://github.io) and toggle between **`1. Manager: Checkout`** and **`2. Manager: Rubric`**.
+1. **Explore the Live Interactive Console:** Open [Manager Console (`manager-queue_ops_escalation_hub.html`)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) and toggle between **`1. Manager: Checkout`** and **`2. Manager: Rubric`**.
 2. **Inspect the Governance SQL:** Review `sql/daily_ops_governance.sql` for the `vw_daily_ops_financial_impact` and First-Pass Yield view definitions.
 3. **Run the Python Summary Pipeline:**
    ```bash
