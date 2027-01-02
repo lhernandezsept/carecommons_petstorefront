@@ -35,27 +35,44 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 | **3. Van Route** *(Driver Dispatch & Route Compliance)* | **[Launch Transport Console](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/driver_route_prototype.html)** • **[View Statistical Chart](https://github.com/lhernandezsept/carecommons_petstorefront/blob/main/diagrams/19_transport_sequence_validation.png)** | `sql/07_transport_routing.sql` • `scripts/analyze_transport_sequence.py` | `data/transport_samples/transport_route_performance_eval.csv` |
 | **4. Manager Console** *(1. Manager: Checkout & 2. Manager: Rubric)* | **[Launch Escalation Hub](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html)** | `sql/daily_ops_governance.sql` | `data/daily_ops_log.csv` || **2. Pet Services** *(Milestone Traceability & Stage Cutoffs)* | **[Launch Service Progress](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/pet_progress_prototype.html)** | `sql/service_progress_schema.sql` | `data/progress_samples/` |
 
-##  manager-queue_ops_escalation_hub Pipeline (2026)
+---
 
-[![Launch Live manager-queue_ops_escalation_hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/manager-queue_ops_escalation_hub.html)
+### Storefront Navigator Preview
 
-![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png)
+[![Storefront Navigator — Executive Portfolio & Governance Hub](diagrams/storefront_navigator_live.png)](https://lhernandezsept.github.io/carecommons_petstorefront/)
 
-### Interactive manager-queue_ops_escalation_hub (Live Web App)
+> **[Launch Live Storefront Navigator →](https://lhernandezsept.github.io/carecommons_petstorefront/)** • Interactive executive hub showcasing real-time compliance KPIs (`0 Audit Breaches`, `$0 Revenue Leak`, `15-Min Route SLA`, `100% COPQ Tracked`) and role-scoped operational prototypes.
 
-![Interactive manager-queue_ops_escalation_hub UI Preview](diagrams/22_ops_escalation_hub_ui.png)
+---
 
-**Daily Operations Pulse — Siloed Department Visibility & Executive Escalation:**
+---
 
-To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
+## 1. Storefront Logistics — Float Board & Floor Compliance Module (2026)
 
-### Key Deliverables & Architecture
-* **Single Source of Truth ([`data/daily_ops_log.csv`](data/daily_ops_log.csv)):** Tracks shift-level status (`GREEN` / `YELLOW` / `RED`), First-Pass Yield (`FPY`), Rework Labor Minutes, and Cost of Poor Quality (`COPQ`) linked directly to `booking_id`, `pet_id`, and `invoice_id`.
-* **Automated Multi-Silo Summaries (`scripts/generate_silo_summaries.py`):** Parses daily operational logs to generate three tailored views without manual re-typing:
-  1. **1. Manager: Checkout (Live Operations & Handoff Holds):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
-  2. **2. Manager: Rubric:** Flags customer-facing turnaround delays and live progress cutoff alerts.
-  3. **3. Senior: Executive Leadership (SOR Rollup):** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
-* **Margin & Quality Governance View ([`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql)):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
+#### Storefront Logistics & Float Board Preview
+
+[![1. Storefront Logistics — Float Board & Floor Compliance Console](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
+
+> **[Launch Live Storefront Console (`Float Board`) →](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)** • Real-time Support Pressure scoring, **High Workload vs. Steady Level** floater dispatch, and **8 Ill. Adm. Code § 25.120** sanitation & medication sign-offs.
+
+Role-based operational execution and biosecurity compliance tracker built for our **3,500 Sq. Ft. Portage Park facility** under **8 Ill. Adm. Code § 25.120**. Tracks floor staff shift completion progress bars alongside a manager oversight console for assigning sanitation regimens, broadcasting urgent care alerts, and auditing shift sign-offs.
+
+### Key Deliverables
+
+- **Relational Schema & Compliance View:** [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) — PostgreSQL DDL enforcing sanitation/alert status constraints and `vw_manager_shift_compliance` progress rollups.
+- **Interactive Staff & Manager Console:** [`prototype/staff-operations_prototype.html`](prototype/staff-operations_prototype.html) — Standalone web app with **Storefront View** operational controls, live completion progress bars, **Live Operational Roster (Saturday, Dec 13, 2026)**, **Next-Day Published Logistics (Sunday, Dec 14, 2026)**, and SQL audit logging.
+
+### Interactive staff-operations_prototype Console (Live Web App)
+
+[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/staff-operations_prototype.html)
+
+[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
+
+*Click the badge or preview image above to launch the live interactive **Storefront View** console.*
+
+> **How to Test:** Switch between **Staff View** (check off assigned sanitation regimens and urgent medication alerts to advance shift progress bars) and **Manager View** (assign new zone tasks or urgent alerts to floor staff).
+
+---
 
 ## 2. Pet Services — Live Milestone Traceability & Cutoff Module (2026)
 
@@ -113,40 +130,27 @@ End-to-end route optimization and driver dispatch workflow anchored at our **Por
 
 ---
 
-### Storefront Navigator Preview
+## 4. Manager Console — Deviation Triage, Checkout & Quality Rubric (2026)
 
-[![Storefront Navigator — Executive Portfolio & Governance Hub](diagrams/storefront_navigator_live.png)](https://lhernandezsept.github.io/carecommons_petstorefront/)
+[![Launch Live manager-queue_ops_escalation_hub](https://img.shields.io/badge/Launch_Live_Ops_%26_Escalation_Hub-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/manager-queue_ops_escalation_hub.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/manager-queue_ops_escalation_hub.html)
 
-> **[Launch Live Storefront Navigator →](https://lhernandezsept.github.io/carecommons_petstorefront/)** • Interactive executive hub showcasing real-time compliance KPIs (`0 Audit Breaches`, `$0 Revenue Leak`, `15-Min Route SLA`, `100% COPQ Tracked`) and role-scoped operational prototypes.
+![Hub-and-Spoke Operational Visibility Architecture](diagrams/21_hub_and_spoke_ops_governance.png)
 
----
+### Interactive manager-queue_ops_escalation_hub (Live Web App)
 
----
+![Interactive manager-queue_ops_escalation_hub UI Preview](diagrams/22_ops_escalation_hub_ui.png)
 
-## 1. Storefront Logistics — Float Board & Floor Compliance Module (2026)
+**Daily Operations Pulse — Siloed Department Visibility & Executive Escalation:**
 
-#### Storefront Logistics & Float Board Preview
+To eliminate handoff blind spots across noisy floor environments, support teams, storefront staff, and senior leadership, this repository includes a **Hub-and-Spoke Operational Governance System** anchored to a single source of truth.
 
-[![1. Storefront Logistics — Float Board & Floor Compliance Console](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
-
-> **[Launch Live Storefront Console (`Float Board`) →](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)** • Real-time Support Pressure scoring, **High Workload vs. Steady Level** floater dispatch, and **8 Ill. Adm. Code § 25.120** sanitation & medication sign-offs.
-
-Role-based operational execution and biosecurity compliance tracker built for our **3,500 Sq. Ft. Portage Park facility** under **8 Ill. Adm. Code § 25.120**. Tracks floor staff shift completion progress bars alongside a manager oversight console for assigning sanitation regimens, broadcasting urgent care alerts, and auditing shift sign-offs.
-
-### Key Deliverables
-
-- **Relational Schema & Compliance View:** [`sql/08_staff_shift_regimens.sql`](sql/08_staff_shift_regimens.sql) — PostgreSQL DDL enforcing sanitation/alert status constraints and `vw_manager_shift_compliance` progress rollups.
-- **Interactive Staff & Manager Console:** [`prototype/staff-operations_prototype.html`](prototype/staff-operations_prototype.html) — Standalone web app with **Storefront View** operational controls, live completion progress bars, **Live Operational Roster (Saturday, Dec 13, 2026)**, **Next-Day Published Logistics (Sunday, Dec 14, 2026)**, and SQL audit logging.
-
-### Interactive staff-operations_prototype Console (Live Web App)
-
-[![Launch Live Storefront Console](https://img.shields.io/badge/Launch_Live_Storefront_Console-1f883d?style=for-the-badge)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html) [![View HTML Source](https://img.shields.io/badge/View_HTML_Source-0969da?style=for-the-badge)](prototype/staff-operations_prototype.html)
-
-[![Staff Regimens & Manager Oversight UI Preview](diagrams/20_staff_manager_ui.png)](https://lhernandezsept.github.io/carecommons_petstorefront/prototype/staff-operations_prototype.html)
-
-*Click the badge or preview image above to launch the live interactive **Storefront View** console.*
-
-> **How to Test:** Switch between **Staff View** (check off assigned sanitation regimens and urgent medication alerts to advance shift progress bars) and **Manager View** (assign new zone tasks or urgent alerts to floor staff).
+### Key Deliverables & Architecture
+* **Single Source of Truth ([`data/daily_ops_log.csv`](data/daily_ops_log.csv)):** Tracks shift-level status (`GREEN` / `YELLOW` / `RED`), First-Pass Yield (`FPY`), Rework Labor Minutes, and Cost of Poor Quality (`COPQ`) linked directly to `booking_id`, `pet_id`, and `invoice_id`.
+* **Automated Multi-Silo Summaries (`scripts/generate_silo_summaries.py`):** Parses daily operational logs to generate three tailored views without manual re-typing:
+  1. **1. Manager: Checkout (Live Operations & Handoff Holds):** Isolates active `YELLOW` and `RED` holds with assigned owners and clearance ETAs.
+  2. **2. Manager: Rubric:** Flags customer-facing turnaround delays and live progress cutoff alerts.
+  3. **3. Senior: Executive Leadership (SOR Rollup):** Summarizes throughput, FPY %, rework labor hours, and COPQ leakage alongside Situation-Options-Recommendation (SOR) escalation triggers.
+* **Margin & Quality Governance View ([`sql/daily_ops_governance.sql`](sql/daily_ops_governance.sql)):** Joins `daily_ops_log` with `portfolio_service_billings` and `portfolio_pets` (`vw_daily_ops_financial_impact`) to measure net margin after rework and service-recovery credits.
 
 ---
 
