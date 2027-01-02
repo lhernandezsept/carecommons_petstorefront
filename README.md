@@ -1,3 +1,5 @@
+> **Featured Flagship Case Study:** [Read the Full Manager Console Governance & COPQ Deep-Dive (`CASE_STUDY_MANAGER_CONSOLE.md`)](CASE_STUDY_MANAGER_CONSOLE.md)
+
 # Pet Care Operations & Governance
 
 * **Project Domain:** Illinois Animal Care Services (Boarding, Daycare & Grooming Operations)
