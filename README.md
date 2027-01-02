@@ -47,6 +47,36 @@ Explore all four live, browser-based operational workflows hosted on **[GitHub P
 
 ---
 
+---
+
+## End-to-End Database Pipeline Architecture
+
+```mermaid
+flowchart TD
+    DB[("<b>PostgreSQL Core</b><br/>Clients • Pets • Bookings • Invoices")]
+
+    DB --> M1["<b>1. Storefront Logistics</b><br/>Shift Roster &amp; Health Gates"]
+    DB --> M2["<b>2. Pet Services</b><br/>Milestones &amp; Stage Cutoffs"]
+    DB --> M3["<b>3. Van Route</b><br/>Crate Locks &amp; Route QA"]
+
+    M1 & M2 & M3 --> HUB["<b>4. Manager Console</b><br/>Checkout Triage • Quality Rubric • COPQ"]
+
+    style DB fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    style M1 fill:#1e293b,stroke:#475569,color:#f8fafc
+    style M2 fill:#1e293b,stroke:#475569,color:#f8fafc
+    style M3 fill:#1e293b,stroke:#475569,color:#f8fafc
+    style HUB fill:#0f172a,stroke:#fbbf24,stroke-width:2px,color:#f8fafc
+```
+
+| Operational Module | Upstream Source Tables | Module Schema / SQL View | Downstream Governance Output |
+| :--- | :--- | :--- | :--- |
+| **1. Storefront Logistics** | `portfolio_pets`, `portfolio_service_bookings` | `sql/08_staff_shift_regimens.sql` (`vw_vaccine_compliance_audit`) | Enforces check-in vaccine holds, `≤ 25.0 lbs` enclosure caps & Float Board relief |
+| **2. Pet Services** | `portfolio_service_bookings`, `portfolio_service_billings` | `sql/service_progress_schema.sql` (`vw_pet_active_progress`) | Locks stage history (`ON DELETE RESTRICT`), enforces `60%` cutoffs & syncs add-on billing |
+| **3. Van Route** | `portfolio_pets`, `portfolio_service_bookings` | `sql/07_transport_routing.sql` + `analyze_transport_sequence.py` | Enforces `4/6` vehicle crate locks & validates 15-min curbside SLA variance |
+| **4. Manager Console** | All 3 Modules + `portfolio_service_billings` | `sql/daily_ops_governance.sql` (`vw_daily_ops_financial_impact`) | Consolidates `GREEN/YELLOW/RED` triage into **First-Pass Yield (FPY)** & **COPQ** |
+
+---
+
 ## 1. Storefront Logistics — Float Board & Floor Compliance Module (2026)
 
 #### Storefront Logistics & Float Board Preview
