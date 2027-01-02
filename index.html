@@ -130,7 +130,7 @@
 </head>
 <body>
 <!-- === RECRUITER CASE STUDY GRID === -->
-<section style="max-width: 1180px; margin: 0 auto 1.25rem; padding: 0 20px;"><details id="alertPulseDetails" style="background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 11px 16px; color: #f8fafc;"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; font-weight: 700;"><span>⚡ Live Operational Telemetry Pulse <span style="color:#94a3b8; font-weight:500;">• 3 Variances • Van #02 On Schedule • Suites 50%</span></span><span style="font-size: 0.75rem; color: #38bdf8;">Inspect Live Alerts ▾</span></summary><div style="margin-top: 12px;">
+<section style="max-width: 1180px; margin: 0 auto 1.25rem; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif;"><details id="activeAlertPulseDrawer" style="background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 11px 16px; color: #f8fafc;"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; font-weight: 700;"><span>⚡ Active Service Alert Pulse <span style="color:#94a3b8; font-weight:500;">• 3 Variances • Van #02 On Schedule • Suites 50%</span></span><span style="font-size: 0.75rem; color: #38bdf8;">Expand Alerts ▾</span></summary><div style="margin-top: 12px;">
   <div style="background: #1e293b; color: #f8fafc; border-radius: 12px; padding: 18px 22px; margin-bottom: 16px; border: 1px solid #334155;">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
       <div>
@@ -622,5 +622,17 @@
   });
 </script>
 
+<script>
+(function() {
+  var closePulse = function() {
+    ["activeAlertPulseDrawer", "alertPulseDetails", "roleSandboxDetails", "suggestionDrawer"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.open = false; el.removeAttribute("open"); }
+    });
+  };
+  closePulse();
+  document.addEventListener("DOMContentLoaded", closePulse);
+})();
+</script>
 </body>
 </html>
