@@ -127,6 +127,15 @@
   #alertPulseDetails a, #alertPulseDetails div { max-width: 100%; box-sizing: border-box; word-break: break-word; }
 </style>
 
+
+<style id="viewport-fit-fix">
+  html, body { max-width: 100%; overflow-x: hidden; margin: 0; }
+  #portfolio-case-studies, #portfolio-case-studies * { box-sizing: border-box; max-width: 100%; }
+  #portfolio-case-studies > div:last-child {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) !important;
+  }
+</style>
+
 </head>
 <body>
 <!-- === RECRUITER CASE STUDY GRID === -->
@@ -203,6 +212,10 @@
     </article>
   </div>
 </section>
+
+<div style="max-width: 1180px; margin: 0 auto 12px; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; box-sizing: border-box;"><details id="activeAlertPulseDrawer" style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px 18px; color: #f8fafc;"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.86rem; font-weight: 700;"><span>⚡ Active Service Alert Pulse <span style="color:#94a3b8; font-weight:500;">• 3 Variances • Van #02 On Schedule • Suites 50%</span></span><span style="font-size: 0.76rem; color: #38bdf8;">Inspect Live Alerts ▾</span></summary><div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem;"><div style="padding: 8px 12px; border-radius: 8px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); color: #fcd34d;"><strong>LATE CHECK-IN (+45m):</strong> Toby (PET-112) • Sched 08:00 AM → Arrived 08:45 AM</div><div style="padding: 8px 12px; border-radius: 8px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); color: #fcd34d;"><strong>EARLY PICKUP (-90m):</strong> Bella (PET-084) • Sched 05:30 PM → Requested 04:00 PM</div><div style="padding: 8px 12px; border-radius: 8px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5;"><strong>SAME-DAY CANCELLATION:</strong> Rocky (PET-140) • Cancelled 07:10 AM</div><a href="prototype/driver_route_prototype.html" style="padding: 8px 12px; border-radius: 8px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; text-decoration: none;"><strong>🚐 Route SLA Status (VAN-02 • RTE-2026-02):</strong> ✅ On Schedule (Within 15m SLA) • Crates: 4/6 →</a><a href="prototype/staff-operations_prototype.html" style="padding: 8px 12px; border-radius: 8px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; text-decoration: none;"><strong>🩺 Med, Grooming &amp; Quiet Suites (2/4 • 50%):</strong> Luna (Grooming Stn 1) • Cleo (Quiet Suite) • 2 Buffer Held →</a></div></details></div>
+
+
 
 
       <aside class="side-panel">
