@@ -136,6 +136,18 @@
   }
 </style>
 
+
+<style id="storefront-navigator-clean">
+  html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; background: #0b1120; }
+  #portfolio-case-studies { max-width: 1140px; width: 100%; margin: 1.5rem auto; padding: 0 18px; box-sizing: border-box; }
+  #portfolio-case-studies * { box-sizing: border-box; min-width: 0; }
+  @media (max-width: 680px) {
+    #portfolio-case-studies [style*="repeat(2, minmax(0, 1fr))"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 <!-- === RECRUITER CASE STUDY GRID === -->
@@ -145,7 +157,7 @@
       <div><div style="font-size: 0.85rem; font-weight: 700; color: #38bdf8; margin-bottom: 3px;">Lisbeth Hernandez <span style="color:#64748b; margin: 0 5px;">•</span> <span style="color:#cbd5e1; font-weight: 600;">Operations Governance &amp; Quality Analytics</span></div><h1 style="margin: 0; font-size: 1.35rem; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Storefront Navigator <span style="font-size: 0.76rem; font-weight: 700; color: #94a3b8; margin-left: 8px;">PRJ-104 • 8 Ill. Adm. Code § 25.120</span></h1></div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;"><a href="prototype/project_charter_overview.html" style="background: #38bdf8; color: #0f172a; text-decoration: none; font-weight: 800; font-size: 0.8rem; padding: 8px 14px; border-radius: 8px; white-space: nowrap;">Project Charter →</a><a href="https://github.com/lhernandezsept/carecommons_petstorefront" target="_blank" style="background: #0f172a; color: #e2e8f0; border: 1px solid #334155; text-decoration: none; font-weight: 700; font-size: 0.8rem; padding: 8px 14px; border-radius: 8px; white-space: nowrap;">GitHub Repo ↗</a></div>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; padding-top: 12px; border-top: 1px solid #334155;">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 12px; border-top: 1px solid #334155;">
       <div style="background: #0f172a; padding: 10px 12px; border-radius: 8px; border-left: 3px solid #38bdf8;"><div style="font-size: 1.02rem; font-weight: 800; color: #ffffff;">0 Audit Breaches</div><div style="font-size: 0.74rem; color: #94a3b8;">8 vaccine holds &amp; 250 med alerts caught</div></div>
       <div style="background: #0f172a; padding: 10px 12px; border-radius: 8px; border-left: 3px solid #34d399;"><div style="font-size: 1.02rem; font-weight: 800; color: #ffffff;">100% Scope Capture</div><div style="font-size: 0.74rem; color: #94a3b8;">Automated cutoffs + live invoice sync</div></div>
       <div style="background: #0f172a; padding: 10px 12px; border-radius: 8px; border-left: 3px solid #c084fc;"><div style="font-size: 1.02rem; font-weight: 800; color: #ffffff;">15-Min SLA &amp; Crate Lock</div><div style="font-size: 0.74rem; color: #94a3b8;">4/6 capacity gate • r = -0.236 (p &lt; 0.0001)</div></div>
