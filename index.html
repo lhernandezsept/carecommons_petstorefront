@@ -634,5 +634,18 @@
   document.addEventListener("DOMContentLoaded", closePulse);
 })();
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("section, div").forEach(function(el) {
+    if (el.closest("#activeAlertPulseDrawer")) return;
+    if ((el.textContent || "").includes("LATE CHECK-IN (+45m)") && (el.textContent || "").includes("SAME-DAY CANCELLATION")) {
+      var host = el.closest("section") || el;
+      if (!host.querySelector("#activeAlertPulseDrawer") && !host.querySelector("#roleSandboxDetails")) {
+        host.remove();
+      }
+    }
+  });
+});
+</script>
 </body>
 </html>
